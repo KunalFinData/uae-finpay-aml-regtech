@@ -1,0 +1,378 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "22000000000000000021",
+  "position": {
+    "x": 48,
+    "y": 336,
+    "z": 3001,
+    "height": 288,
+    "width": 904,
+    "tabOrder": 3001
+  },
+  "visual": {
+    "visualType": "STANDALONEdeneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rule"
+                    }
+                  },
+                  "Property": "Rule Name"
+                }
+              },
+              "nativeQueryRef": "Rule Name",
+              "active": true,
+              "queryRef": "Rule.Rule Name"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rule"
+                    }
+                  },
+                  "Property": "Alert Rule Count"
+                }
+              },
+              "nativeQueryRef": "Alert Rule Count",
+              "queryRef": "Rule.Alert Rule Count"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"autosize\":{\"contains\":\"padding\",\"type\":\"fit\"}}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.1'"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"description\":\"Ranked AML alert rules\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":{\"left\":10,\"right\":24,\"bottom\":12,\"top\":10},\"transform\":[{\"sort\":[{\"field\":\"Alert Rule Count\",\"order\":\"descending\"}],\"window\":[{\"as\":\"rank\",\"op\":\"row_number\"}]},{\"as\":\"label\",\"calculate\":\"format(datum[\\u0027Alert Rule Count\\u0027], \\u0027,\\u0027)\"}],\"encoding\":{\"x\":{\"field\":\"Alert Rule Count\",\"scale\":{\"nice\":false,\"zero\":true},\"axis\":{\"gridColor\":\"#E5E9F0\",\"domain\":false,\"ticks\":false,\"grid\":true,\"title\":null,\"labels\":false},\"type\":\"quantitative\"},\"y\":{\"field\":\"Rule Name\",\"axis\":{\"labelLimit\":220,\"labelFontSize\":12,\"title\":null,\"labelColor\":\"#0F2747\",\"ticks\":false,\"domain\":false,\"labelFont\":\"Segoe UI\",\"labelFontWeight\":600},\"sort\":{\"field\":\"Alert Rule Count\",\"order\":\"descending\"},\"type\":\"nominal\"}},\"layer\":[{\"mark\":{\"cornerRadiusEnd\":2,\"height\":{\"band\":0.44},\"type\":\"bar\",\"color\":\"#1A365D\"},\"encoding\":{\"tooltip\":[{\"field\":\"Rule Name\",\"title\":\"Rule\",\"type\":\"nominal\"},{\"field\":\"Alert Rule Count\",\"title\":\"Rule triggers\",\"format\":\",\",\"type\":\"quantitative\"}]}},{\"mark\":{\"filled\":true,\"size\":100,\"type\":\"point\",\"color\":\"#10B981\"}},{\"mark\":{\"baseline\":\"middle\",\"dx\":10,\"color\":\"#0F2747\",\"align\":\"left\",\"fontWeight\":600,\"type\":\"text\",\"font\":\"Segoe UI\",\"fontSize\":12},\"encoding\":{\"text\":{\"field\":\"label\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"}}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9E0EA'"
+                    }
+                  }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F2747'"
+                    }
+                  }
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Detection Rule Concentration'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F2747'"
+                    }
+                  }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rule triggers across the AML alert population; counts overlap, do not sum as unique alerts'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B7280'"
+                    }
+                  }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

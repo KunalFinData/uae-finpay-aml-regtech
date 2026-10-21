@@ -1,0 +1,229 @@
+table fct_aml_transaction_alerts
+	lineageTag: 7cb9c047-8542-4289-af0e-58c4c20a09ba
+
+	measure 'Total Alerts' = COUNTROWS(fct_aml_transaction_alerts)
+		formatString: 0
+		lineageTag: e8c8b949-935f-4b8d-ba49-15cb347749a2
+
+	measure 'Total AED Exposure' = SUMX(fct_aml_transaction_alerts, fct_aml_transaction_alerts[amount] * 3.67)
+		formatString: "AED"#,0.00;-"AED"#,0.00;"AED"#,0.00
+		lineageTag: 4fab1cea-32db-4b88-87d4-3c64bedf63de
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-AE"}
+
+	measure 'Critical Alerts' = CALCULATE([Total Alerts], fct_aml_transaction_alerts[alert_risk_level] = "CRITICAL")
+		formatString: 0
+		lineageTag: be99d307-2565-4f22-929d-0ed7b630eaf3
+
+	measure 'Critical Alert Rate %' = DIVIDE([Critical Alerts], [Total Alerts], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c54fe5da-a201-482b-b842-293a1b9cdc52
+
+	measure 'Monitored Transactions' = COUNTROWS('stg_paysim_transactions')
+		formatString: #,0
+
+	measure 'High Alerts' = CALCULATE([Total Alerts], fct_aml_transaction_alerts[alert_risk_level] = "HIGH")
+		formatString: #,0
+
+	measure 'Medium Alerts' = CALCULATE([Total Alerts], fct_aml_transaction_alerts[alert_risk_level] = "MEDIUM")
+		formatString: #,0
+
+	measure 'Alert Rule Count - Balance Inconsistency' = SUM(fct_aml_transaction_alerts[rule_balance_inconsistency])
+		formatString: #,0
+		displayFolder: AML Alert Rule Concentration
+		lineageTag: 2136fdf9-e150-4e8a-8d67-555c107d410b
+
+	measure 'Alert Rule Count - High Value' = SUM(fct_aml_transaction_alerts[rule_high_value])
+		formatString: #,0
+		displayFolder: AML Alert Rule Concentration
+		lineageTag: b1a64934-98b7-43e4-b727-5305ec7dcc45
+
+	measure 'Alert Rule Count - High Risk Type' = SUM(fct_aml_transaction_alerts[rule_high_risk_transaction_type])
+		formatString: #,0
+		displayFolder: AML Alert Rule Concentration
+		lineageTag: 84bdee43-d888-436d-bb2e-45887d4c1924
+
+	measure 'Alert Rule Count - Balance Depletion' = SUM(fct_aml_transaction_alerts[rule_balance_depletion])
+		formatString: #,0
+		displayFolder: AML Alert Rule Concentration
+		lineageTag: 281cb40e-adcd-4f37-854a-baf339dfbf04
+
+	measure 'Alert Rule Count - Fraud Linked' = SUM(fct_aml_transaction_alerts[rule_fraud_linked])
+		formatString: #,0
+		displayFolder: AML Alert Rule Concentration
+		lineageTag: d82da304-2f85-4eb6-9b29-ea3f0d73d05a
+
+	column step
+		dataType: int64
+		formatString: 0
+		lineageTag: 72d8678b-bd30-4e52-96a0-8b0e82e108a1
+		summarizeBy: sum
+		sourceColumn: step
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_type
+		dataType: string
+		lineageTag: 3ad8044e-c558-4e9c-9b25-90d46f752fda
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: 3d11c6bc-4406-4edd-a30b-ea399f8a104e
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column originator_account
+		dataType: string
+		lineageTag: 07202a24-0142-4c57-ad5f-780c893bac27
+		summarizeBy: none
+		sourceColumn: originator_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column beneficiary_account
+		dataType: string
+		lineageTag: d35900af-d986-4ec9-91d6-c61a1e3b5592
+		summarizeBy: none
+		sourceColumn: beneficiary_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_direction
+		dataType: string
+		lineageTag: 5326d1a2-9f45-4de8-b1ec-b2cdde98e5c5
+		summarizeBy: none
+		sourceColumn: transaction_direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_band
+		dataType: string
+		lineageTag: aecf854a-4cd7-4392-8bc1-7928fb6026b5
+		summarizeBy: none
+		sourceColumn: amount_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column aml_risk_score
+		dataType: int64
+		formatString: 0
+		lineageTag: a9f58ab0-6820-4afb-bece-9dfbb91b169e
+		summarizeBy: sum
+		sourceColumn: aml_risk_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_high_value
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ad9b45a-835f-45ef-8f23-4de4dd51e149
+		summarizeBy: sum
+		sourceColumn: rule_high_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_high_risk_transaction_type
+		dataType: int64
+		formatString: 0
+		lineageTag: db34aa7f-d4c8-490a-83ee-47aaa5f6709a
+		summarizeBy: sum
+		sourceColumn: rule_high_risk_transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_balance_depletion
+		dataType: int64
+		formatString: 0
+		lineageTag: de98d626-21f6-41f5-8835-8f12dae73762
+		summarizeBy: sum
+		sourceColumn: rule_balance_depletion
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_balance_inconsistency
+		dataType: int64
+		formatString: 0
+		lineageTag: 529a256e-f782-488b-98b4-bceab124e905
+		summarizeBy: sum
+		sourceColumn: rule_balance_inconsistency
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_fraud_linked
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ed9919e-5b70-4469-9b7e-18374389d9df
+		summarizeBy: sum
+		sourceColumn: rule_fraud_linked
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_high_value_high_risk
+		dataType: int64
+		formatString: 0
+		lineageTag: e7940c3d-cc14-4785-9e14-abbf1cae7f86
+		summarizeBy: sum
+		sourceColumn: rule_high_value_high_risk
+
+		annotation SummarizationSetBy = Automatic
+
+	column alert_risk_level
+		dataType: string
+		lineageTag: e018608b-aeb6-4472-be2f-694d424878fb
+		summarizeBy: none
+		sourceColumn: alert_risk_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column rules_triggered
+		dataType: int64
+		formatString: 0
+		lineageTag: 058341fd-d3e1-46e5-8a5f-07eb7982550c
+		summarizeBy: sum
+		sourceColumn: rules_triggered
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Monitoring Day' = ROUNDUP(fct_aml_transaction_alerts[step] / 24, 0)
+		lineageTag: 54986d0f-f0e7-4f40-8d04-8ae60b23b5b9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Monitoring Date' = ```
+			DATE(2026, 8, 1) + fct_aml_transaction_alerts[Monitoring Day] - 1 
+			```
+		formatString: dd-MMM-yyyy
+		lineageTag: 20d3dc1c-270b-4c5b-92fb-3e375730f025
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 630fb487-50c4-4e92-8864-a7f2fad6bec7
+			defaultHierarchy: LocalDateTable_0f77484f-51dc-4bd9-ad38-cbbadfa28e65.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	partition fct_aml_transaction_alerts = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml_db"),
+				    dbt_dev_fct_aml_transaction_alerts = Source{[Schema="dbt_dev",Item="fct_aml_transaction_alerts"]}[Data]
+				in
+				    dbt_dev_fct_aml_transaction_alerts
+
+	annotation PBI_ResultType = Table
+

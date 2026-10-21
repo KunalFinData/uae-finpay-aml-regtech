@@ -1,0 +1,118 @@
+table fct_regulatory_flags
+	lineageTag: 142a7f8f-a105-4b00-a85f-608a715cb5c6
+
+	measure 'Total STR Candidates' = CALCULATE(COUNTROWS(fct_regulatory_flags), fct_regulatory_flags[goaml_str_candidate] = TRUE)
+		formatString: 0
+		lineageTag: 3e9e319d-88fd-4037-a80e-016c825d193e
+
+	measure 'VARA Flagged Txns' = CALCULATE(COUNTROWS(fct_regulatory_flags), fct_regulatory_flags[vara_virtual_asset_flag] = TRUE)
+		formatString: 0
+		lineageTag: a22db590-f290-4977-8548-646cc0427f2a
+
+	measure 'VARA Exposure AED' = CALCULATE(SUMX(fct_regulatory_flags, fct_regulatory_flags[amount] * 3.67), fct_regulatory_flags[vara_virtual_asset_flag] = TRUE)
+		lineageTag: 28ca040d-97b8-4d85-afe8-c5367d0ff8c9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Regulatory Exposure AED' = SUMX(fct_regulatory_flags, fct_regulatory_flags[amount] * 3.67)
+		lineageTag: 6ab09719-a979-40f2-ba92-e0bc9042592a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column step
+		dataType: int64
+		formatString: 0
+		lineageTag: 44ccc730-add4-4e8f-b717-f8983e9ca9ba
+		summarizeBy: sum
+		sourceColumn: step
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_type
+		dataType: string
+		lineageTag: f8c0d45c-0fbf-481a-b925-ce252ed8451a
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: 22a45c2d-2fb3-4447-9fd0-b69a501fbe86
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column originator_account
+		dataType: string
+		lineageTag: 7e89d297-76b1-46db-986d-a43989bad972
+		summarizeBy: none
+		sourceColumn: originator_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column beneficiary_account
+		dataType: string
+		lineageTag: 998597b4-e267-45b3-934c-bd9ddec8eae6
+		summarizeBy: none
+		sourceColumn: beneficiary_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column alert_risk_level
+		dataType: string
+		lineageTag: 810015fc-fc4e-4354-8124-286c848527f8
+		summarizeBy: none
+		sourceColumn: alert_risk_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column aml_risk_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 2436381f-1f87-49d7-95d5-340a65214c48
+		summarizeBy: sum
+		sourceColumn: aml_risk_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column regulation_reference
+		dataType: string
+		lineageTag: b06959e1-cb53-4ef6-989c-6971cd4c2e9a
+		summarizeBy: none
+		sourceColumn: regulation_reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column goaml_str_candidate
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 98470ed2-c683-4d24-8c45-2cb74eaf66fe
+		summarizeBy: none
+		sourceColumn: goaml_str_candidate
+
+		annotation SummarizationSetBy = Automatic
+
+	column vara_virtual_asset_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f3560948-f038-40e6-bd23-bb37be87946c
+		summarizeBy: none
+		sourceColumn: vara_virtual_asset_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_regulatory_flags = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml_db"),
+				    dbt_dev_fct_regulatory_flags = Source{[Schema="dbt_dev",Item="fct_regulatory_flags"]}[Data]
+				in
+				    dbt_dev_fct_regulatory_flags
+
+	annotation PBI_ResultType = Table
+

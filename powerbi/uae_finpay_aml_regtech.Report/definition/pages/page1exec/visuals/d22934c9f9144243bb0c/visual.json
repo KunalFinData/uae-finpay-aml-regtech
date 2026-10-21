@@ -1,0 +1,378 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "d22934c9f9144243bb0c",
+  "position": {
+    "x": 48,
+    "y": 516,
+    "z": 3000,
+    "height": 404,
+    "width": 592,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "STANDALONEdeneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_aml_transaction_alerts"
+                    }
+                  },
+                  "Property": "alert_risk_level"
+                }
+              },
+              "queryRef": "fct_aml_transaction_alerts.alert_risk_level",
+              "nativeQueryRef": "alert_risk_level",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_aml_transaction_alerts"
+                    }
+                  },
+                  "Property": "Total Alerts"
+                }
+              },
+              "queryRef": "fct_aml_transaction_alerts.Total Alerts",
+              "nativeQueryRef": "Total Alerts"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.1'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"description\":\"Alerts by Risk Level - explicit CRITICAL, HIGH, MEDIUM order\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":{\"left\":4,\"right\":4,\"top\":6,\"bottom\":6},\"transform\":[{\"calculate\":\"upper(datum[\\\"alert_risk_level\\\"])\",\"as\":\"risk\"},{\"window\":[{\"op\":\"sum\",\"field\":\"Total Alerts\",\"as\":\"all_alerts\"}],\"frame\":[null,null]},{\"calculate\":\"datum[\\\"Total Alerts\\\"] / datum.all_alerts\",\"as\":\"share\"},{\"calculate\":\"format(datum[\\\"Total Alerts\\\"], \\\",\\\")\",\"as\":\"cl\"},{\"calculate\":\"format(datum.share, \\\".1%\\\")\",\"as\":\"sl\"}],\"encoding\":{\"y\":{\"field\":\"risk\",\"type\":\"nominal\",\"sort\":[\"CRITICAL\",\"HIGH\",\"MEDIUM\"],\"scale\":{\"paddingInner\":0.55,\"paddingOuter\":0.2},\"axis\":{\"title\":null,\"ticks\":false,\"domain\":false,\"labelPadding\":16,\"labelFontSize\":16,\"labelFontWeight\":600,\"labelColor\":\"#0F2747\",\"labelFont\":\"Segoe UI\"}},\"x\":{\"field\":\"Total Alerts\",\"type\":\"quantitative\",\"axis\":null,\"scale\":{\"zero\":true,\"nice\":false,\"range\":[0,{\"signal\":\"width - 250\"}]}}},\"layer\":[{\"mark\":{\"type\":\"rule\",\"stroke\":\"#B8C3D2\",\"strokeWidth\":1},\"encoding\":{\"x\":{\"datum\":0},\"y\":null}},{\"mark\":{\"type\":\"bar\",\"size\":44,\"cornerRadiusEnd\":2},\"encoding\":{\"color\":{\"field\":\"risk\",\"type\":\"nominal\",\"legend\":null,\"scale\":{\"domain\":[\"CRITICAL\",\"HIGH\",\"MEDIUM\"],\"range\":[\"#D0314E\",\"#F59E0B\",\"#C9A84C\"]}},\"tooltip\":[{\"field\":\"risk\",\"type\":\"nominal\",\"title\":\"Risk level\"},{\"field\":\"Total Alerts\",\"type\":\"quantitative\",\"title\":\"Alerts\",\"format\":\",\"},{\"field\":\"share\",\"type\":\"quantitative\",\"title\":\"Share of alerts\",\"format\":\".1%\"}]}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"middle\",\"dx\":12,\"fontSize\":16,\"fontWeight\":600,\"color\":\"#0F2747\",\"font\":\"Segoe UI\"},\"encoding\":{\"text\":{\"field\":\"cl\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"right\",\"baseline\":\"middle\",\"fontSize\":14,\"color\":\"#6B7280\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"width\"}},\"text\":{\"field\":\"sl\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"}}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"autosize\":{\"contains\":\"padding\",\"type\":\"fit\"}}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9E0EA'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F2747'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Alerts by Risk Level'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F2747'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Alert count and share of all alerts'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B7280'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

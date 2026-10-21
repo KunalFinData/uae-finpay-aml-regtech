@@ -1,0 +1,41 @@
+# ── Power BI (PBIP) ─────────────────────────────────────────────
+# The data cache can exceed 1 GB and GitHub rejects files over 100 MB. Never commit it.
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/editorSettings.json
+*.abf
+*.pbix.bak
+*.before_variation_fix
+
+# ── Secrets and credentials ────────────────────────────────────
+.env
+*.env
+profiles.yml
+secrets.*
+*.pem
+*.key
+
+# ── dbt ────────────────────────────────────────────────────────
+target/
+dbt_packages/
+logs/
+
+# ── Python / Jupyter ───────────────────────────────────────────
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# ── Large raw data (keep out of git; add paths here as needed) ─
+data/raw/
+*.parquet
+
+# ── OS / editor / temp ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+~$*
+.vscode/

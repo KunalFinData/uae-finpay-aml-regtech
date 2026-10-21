@@ -1,0 +1,46 @@
+relationship AutoDetected_666c0677-c266-4953-b3a1-15e49970f76a
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fct_ml_aml_scores.transaction_id
+	toColumn: stg_ieee_fraud_transactions.transaction_id
+
+relationship AutoDetected_cbea72e2-8993-423a-90a6-9aba157721e4
+	crossFilteringBehavior: bothDirections
+	fromColumn: int_paysim_aml_rules.beneficiary_account
+	toColumn: dim_account.beneficiary_account
+
+relationship AutoDetected_a495dce1-aa80-459b-9bdd-06f0614009ff
+	crossFilteringBehavior: bothDirections
+	fromColumn: fct_aml_transaction_alerts.beneficiary_account
+	toColumn: dim_account.beneficiary_account
+
+relationship AutoDetected_1f31eab2-5fd2-4435-a487-b882b788b68a
+	crossFilteringBehavior: bothDirections
+	fromColumn: stg_paysim_transactions.beneficiary_account
+	toColumn: dim_account.beneficiary_account
+
+relationship AutoDetected_1f518261-4daa-43e6-9efa-1c23263021fd
+	crossFilteringBehavior: bothDirections
+	fromColumn: fct_regulatory_flags.beneficiary_account
+	toColumn: dim_account.beneficiary_account
+
+relationship AutoDetected_954a4bc8-5baf-42d4-a03c-d67214cf6b9c
+	crossFilteringBehavior: bothDirections
+	fromColumn: fct_dormant_reactivation.beneficiary_account
+	toColumn: dim_account.beneficiary_account
+
+relationship AutoDetected_d27bad37-b905-4500-ad86-5b3464fa362d
+	crossFilteringBehavior: bothDirections
+	fromColumn: fct_structuring_alerts.beneficiary_account
+	toColumn: dim_account.beneficiary_account
+
+relationship AutoDetected_3a035b68-6444-48a1-8b80-55273be66401
+	crossFilteringBehavior: bothDirections
+	fromColumn: fct_velocity_anomalies.beneficiary_account
+	toColumn: dim_account.beneficiary_account
+
+relationship 630fb487-50c4-4e92-8864-a7f2fad6bec7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_aml_transaction_alerts.'Monitoring Date'
+	toColumn: LocalDateTable_0f77484f-51dc-4bd9-ad38-cbbadfa28e65.Date
+

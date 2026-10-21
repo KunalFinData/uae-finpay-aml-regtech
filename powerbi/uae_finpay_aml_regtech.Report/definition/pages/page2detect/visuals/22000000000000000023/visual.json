@@ -1,0 +1,378 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "22000000000000000023",
+  "position": {
+    "x": 48,
+    "y": 640,
+    "z": 4001,
+    "height": 288,
+    "width": 904,
+    "tabOrder": 4001
+  },
+  "visual": {
+    "visualType": "STANDALONEdeneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_structuring_alerts"
+                    }
+                  },
+                  "Property": "txn_day"
+                }
+              },
+              "nativeQueryRef": "txn_day",
+              "active": true,
+              "queryRef": "fct_structuring_alerts.txn_day"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_structuring_alerts"
+                    }
+                  },
+                  "Property": "Structuring Records"
+                }
+              },
+              "queryRef": "fct_structuring_alerts.Structuring Records",
+              "nativeQueryRef": "Structuring Records"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"autosize\":{\"contains\":\"padding\",\"type\":\"fit\"}}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.1'"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"description\":\"Multi-transaction beneficiary-days over transaction days\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":{\"left\":14,\"right\":20,\"bottom\":12,\"top\":14},\"transform\":[{\"filter\":\"isValid(datum.txn_day)\"},{\"sort\":[{\"field\":\"txn_day\",\"order\":\"ascending\"}]}],\"layer\":[{\"mark\":{\"type\":\"area\",\"color\":\"#FDECC8\",\"opacity\":0.85,\"line\":{\"strokeWidth\":2,\"color\":\"#F59E0B\"}},\"encoding\":{\"x\":{\"field\":\"txn_day\",\"type\":\"quantitative\",\"scale\":{\"domain\":[0,28]},\"axis\":{\"title\":\"Transaction Day (0 - 28)\",\"titleFontSize\":10.5,\"titleColor\":\"#4B5A70\",\"titleFont\":\"Segoe UI\",\"labelFontSize\":10,\"labelColor\":\"#6B7280\",\"domain\":true,\"domainColor\":\"#D9E0EA\",\"ticks\":true,\"tickCount\":15,\"grid\":false}},\"y\":{\"field\":\"Structuring Records\",\"type\":\"quantitative\",\"scale\":{\"zero\":true},\"axis\":{\"title\":\"Beneficiary-days\",\"titleFontSize\":10.5,\"titleColor\":\"#4B5A70\",\"titleFont\":\"Segoe UI\",\"labelFontSize\":10,\"labelColor\":\"#6B7280\",\"grid\":true,\"gridColor\":\"#EDF1F6\"}},\"tooltip\":[{\"field\":\"txn_day\",\"title\":\"Transaction Day\",\"type\":\"quantitative\"},{\"field\":\"Structuring Records\",\"title\":\"Beneficiary-days\",\"type\":\"quantitative\",\"format\":\",\"}]}},{\"mark\":{\"type\":\"rule\",\"color\":\"#B8C3D2\",\"strokeDash\":[4,4]},\"encoding\":{\"y\":{\"field\":\"Structuring Records\",\"aggregate\":\"mean\",\"type\":\"quantitative\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"}}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9E0EA'"
+                    }
+                  }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F2747'"
+                    }
+                  }
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Multi-Transaction Beneficiary-Days Over Time'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F2747'"
+                    }
+                  }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Eligible beneficiary-days per day (3+ CASH_OUT/TRANSFER transactions); none meet the current structuring flag'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B7280'"
+                    }
+                  }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

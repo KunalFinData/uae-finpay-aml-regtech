@@ -1,0 +1,221 @@
+table int_paysim_aml_rules
+	lineageTag: e1fc8891-ac1c-4a61-9396-9f21274813dd
+
+	measure 'Rule High Value Triggers' = SUM(int_paysim_aml_rules[rule_high_value])
+		formatString: 0
+		lineageTag: e12badac-b393-4e9d-9792-e781852f4c4c
+
+	measure 'Rule High Risk Type Triggers' = SUM(int_paysim_aml_rules[rule_high_risk_transaction_type])
+		formatString: 0
+		lineageTag: 6a8cc500-8002-4840-9c1b-3e4f50c8d7cf
+
+	measure 'Rule Balance Depletion Triggers' = SUM(int_paysim_aml_rules[rule_balance_depletion])
+		formatString: 0
+		lineageTag: d451765a-33bc-477c-95e1-e6abbaeaa60f
+
+	measure 'Rule Balance Inconsistency Triggers' = SUM(int_paysim_aml_rules[rule_balance_inconsistency])
+		formatString: 0
+		lineageTag: 79868a48-8e9e-46dd-bfa6-42bd2043dccb
+
+	measure 'Rule Fraud Linked Triggers' = SUM(int_paysim_aml_rules[rule_fraud_linked])
+		formatString: 0
+		lineageTag: 8434e494-48f6-43b2-b239-009b099177f9
+
+	column step
+		dataType: int64
+		formatString: 0
+		lineageTag: 13e0f4bb-e327-42a1-bd2d-ba41783d6fce
+		summarizeBy: sum
+		sourceColumn: step
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_type
+		dataType: string
+		lineageTag: 296b7c43-76f7-4546-b8af-bfc3c03515d9
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: 541609c8-5564-4e2e-87c9-ccecc5251b20
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column originator_account
+		dataType: string
+		lineageTag: 4c12f131-5e8f-4f1b-9914-fe88ebb9915e
+		summarizeBy: none
+		sourceColumn: originator_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column beneficiary_account
+		dataType: string
+		lineageTag: 1b6393ce-8c00-4669-91c8-b8a06d9861a0
+		summarizeBy: none
+		sourceColumn: beneficiary_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column originator_balance_before
+		dataType: double
+		lineageTag: 6c917371-4b42-4db1-96ec-b509ba7e98be
+		summarizeBy: sum
+		sourceColumn: originator_balance_before
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column originator_balance_after
+		dataType: double
+		lineageTag: ec2714c7-2bf4-436b-b266-bf096c16c15b
+		summarizeBy: sum
+		sourceColumn: originator_balance_after
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column originator_balance_change
+		dataType: double
+		lineageTag: 60b449a3-bb55-492d-8400-c09cffca9f5b
+		summarizeBy: sum
+		sourceColumn: originator_balance_change
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_to_balance_ratio
+		dataType: double
+		lineageTag: df7259bf-ce9c-45f4-8b32-2a12e2d7262b
+		summarizeBy: sum
+		sourceColumn: amount_to_balance_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column amount_band
+		dataType: string
+		lineageTag: cb0a5d32-f86b-40a3-acc8-1461f6f1bc8c
+		summarizeBy: none
+		sourceColumn: amount_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_direction
+		dataType: string
+		lineageTag: d5636b0e-bd16-4dae-b0ea-300334ebcc90
+		summarizeBy: none
+		sourceColumn: transaction_direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_high_value
+		dataType: int64
+		formatString: 0
+		lineageTag: a5dc2515-0d35-4608-baaf-aedc52e7b4b4
+		summarizeBy: sum
+		sourceColumn: is_high_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_high_risk_transaction_type
+		dataType: int64
+		formatString: 0
+		lineageTag: c85ae07d-d8dd-4547-b899-e0b49adc15d8
+		summarizeBy: sum
+		sourceColumn: is_high_risk_transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_fraud
+		dataType: int64
+		formatString: 0
+		lineageTag: efb42e02-b150-49ec-86a4-4db2c5b51c42
+		summarizeBy: sum
+		sourceColumn: is_fraud
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_high_value
+		dataType: int64
+		formatString: 0
+		lineageTag: e78533da-2e2d-40b8-875e-ad0312075b88
+		summarizeBy: sum
+		sourceColumn: rule_high_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_high_risk_transaction_type
+		dataType: int64
+		formatString: 0
+		lineageTag: e08507d4-377c-4fca-a8d9-b630165e8525
+		summarizeBy: sum
+		sourceColumn: rule_high_risk_transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_balance_depletion
+		dataType: int64
+		formatString: 0
+		lineageTag: 06aeb895-e552-4375-9278-0937ab43b38e
+		summarizeBy: sum
+		sourceColumn: rule_balance_depletion
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_balance_inconsistency
+		dataType: int64
+		formatString: 0
+		lineageTag: 660cd1bd-12e2-4b15-b8c8-d2b18fda6917
+		summarizeBy: sum
+		sourceColumn: rule_balance_inconsistency
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_fraud_linked
+		dataType: int64
+		formatString: 0
+		lineageTag: 41ced3c4-af67-4aaa-908b-278e34849c6e
+		summarizeBy: sum
+		sourceColumn: rule_fraud_linked
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_high_value_high_risk
+		dataType: int64
+		formatString: 0
+		lineageTag: e324de71-2bae-471e-b0c9-2ecd1e12ac2b
+		summarizeBy: sum
+		sourceColumn: rule_high_value_high_risk
+
+		annotation SummarizationSetBy = Automatic
+
+	column aml_risk_score
+		dataType: int64
+		formatString: 0
+		lineageTag: ddb2063f-addf-476d-aa5c-55f5690fc320
+		summarizeBy: sum
+		sourceColumn: aml_risk_score
+
+		annotation SummarizationSetBy = Automatic
+
+	partition int_paysim_aml_rules = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml_db"),
+				    dbt_dev_int_paysim_aml_rules = Source{[Schema="dbt_dev",Item="int_paysim_aml_rules"]}[Data]
+				in
+				    dbt_dev_int_paysim_aml_rules
+

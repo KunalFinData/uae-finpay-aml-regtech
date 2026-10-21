@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "page1exec",
+  "displayName": "Executive AML Overview",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#EDF1F6'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "1d236b41ac0c48869085",
+      "target": "89946c3ad0e24071b53d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b060ff3411414908932d",
+      "target": "89946c3ad0e24071b53d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b0a596729fed4352922a",
+      "target": "89946c3ad0e24071b53d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1d236b41ac0c48869085",
+      "target": "c18d4217a7c240028fbe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b060ff3411414908932d",
+      "target": "c18d4217a7c240028fbe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b0a596729fed4352922a",
+      "target": "c18d4217a7c240028fbe",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1d236b41ac0c48869085",
+      "target": "6fbd622d76ab4a839ac6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b060ff3411414908932d",
+      "target": "6fbd622d76ab4a839ac6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b0a596729fed4352922a",
+      "target": "6fbd622d76ab4a839ac6",
+      "type": "NoFilter"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../uae_finpay_aml_regtech.SemanticModel"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+table stg_ieee_fraud_transactions
+	lineageTag: a0589c79-b856-44a0-b68c-879dc52d2981
+
+	column transaction_id
+		dataType: int64
+		formatString: 0
+		lineageTag: d0e2aa10-3c8a-418f-8ab4-e1fc2706c451
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_fraud
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e986bc7-26e9-4c84-b5df-cbc3c9224a9b
+		summarizeBy: sum
+		sourceColumn: is_fraud
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_dt
+		dataType: int64
+		formatString: 0
+		lineageTag: 486c9bae-be7c-4c2b-9e5d-877678c3b01e
+		summarizeBy: sum
+		sourceColumn: transaction_dt
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_amount
+		dataType: double
+		lineageTag: b97a8bb2-8439-4c22-8d4e-9ab08f4e344f
+		summarizeBy: sum
+		sourceColumn: transaction_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column card1
+		dataType: int64
+		formatString: 0
+		lineageTag: da72cc68-57c6-47c5-b5ea-5fd886063815
+		summarizeBy: sum
+		sourceColumn: card1
+
+		annotation SummarizationSetBy = Automatic
+
+	column card2
+		dataType: double
+		lineageTag: 64480f36-2c4d-4165-a4fc-f3b654f6a715
+		summarizeBy: sum
+		sourceColumn: card2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column card3
+		dataType: double
+		lineageTag: bf1c37e6-e06d-4c15-aa22-a20dc5f059ef
+		summarizeBy: sum
+		sourceColumn: card3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column card4
+		dataType: string
+		lineageTag: d75f6345-e2ce-4f69-8c7c-6f4e0796f918
+		summarizeBy: none
+		sourceColumn: card4
+
+		annotation SummarizationSetBy = Automatic
+
+	partition stg_ieee_fraud_transactions = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml_db"),
+				    dbt_dev_stg_ieee_fraud_transactions = Source{[Schema="dbt_dev",Item="stg_ieee_fraud_transactions"]}[Data]
+				in
+				    dbt_dev_stg_ieee_fraud_transactions
+

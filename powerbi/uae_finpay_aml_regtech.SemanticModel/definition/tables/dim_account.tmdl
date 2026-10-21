@@ -1,0 +1,20 @@
+table dim_account
+	lineageTag: 4daaac7a-c5d6-4900-987e-8c98c7cef824
+
+	column beneficiary_account
+		dataType: string
+		lineageTag: cc9ef3e4-6cde-4dad-adbd-a92d738c69fa
+		summarizeBy: none
+		sourceColumn: beneficiary_account
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_account = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml_db"),
+				    dbt_dev_dim_account = Source{[Schema="dbt_dev",Item="dim_account"]}[Data]
+				in
+				    dbt_dev_dim_account
+

@@ -1,0 +1,88 @@
+table fct_dormant_reactivation
+	lineageTag: a329975d-2c76-4330-ad48-3622a801070e
+
+	measure 'Proliferation Financing Flags' = CALCULATE(COUNTROWS(fct_dormant_reactivation), fct_dormant_reactivation[proliferation_financing_red_flag] = TRUE)
+		formatString: 0
+		lineageTag: 75da6610-fc2f-4d2d-b175-ebac1dedf8e2
+
+	measure 'Dormant Reactivations' = CALCULATE(COUNTROWS(fct_dormant_reactivation), fct_dormant_reactivation[is_dormant_reactivation_flag] = TRUE)
+		formatString: 0
+		lineageTag: 6abe9edc-2d93-4f13-9778-4aa56512cfc7
+
+	measure 'Avg Alerts per Flagged Account' = DIVIDE([Total Alerts], DISTINCTCOUNT(fct_aml_transaction_alerts[beneficiary_account]))
+		formatString: #,0.0
+
+	column beneficiary_account
+		dataType: string
+		lineageTag: 4f86be89-cdee-4b7d-ade2-ec09cbdd655f
+		summarizeBy: none
+		sourceColumn: beneficiary_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column step
+		dataType: int64
+		formatString: 0
+		lineageTag: f70db1c2-6ee1-468f-8d5a-fc0b7ef44300
+		summarizeBy: sum
+		sourceColumn: step
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_aed
+		dataType: double
+		lineageTag: 1e124ed4-df6d-427d-9550-ff144e427d80
+		summarizeBy: sum
+		sourceColumn: amount_aed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prev_step
+		dataType: int64
+		formatString: 0
+		lineageTag: 3657c490-b100-461a-b163-f8adb3fee712
+		summarizeBy: sum
+		sourceColumn: prev_step
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_since_prior_txn
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a95a06e-4b4e-409c-a8ba-1ab839bca0f0
+		summarizeBy: sum
+		sourceColumn: days_since_prior_txn
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_dormant_reactivation_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6c8ab503-1610-4c5a-b720-4b97e327c5fc
+		summarizeBy: none
+		sourceColumn: is_dormant_reactivation_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column proliferation_financing_red_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bd2eec9c-e354-4781-be5f-5badc16d3146
+		summarizeBy: none
+		sourceColumn: proliferation_financing_red_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_dormant_reactivation = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml_db"),
+				    dbt_dev_fct_dormant_reactivation = Source{[Schema="dbt_dev",Item="fct_dormant_reactivation"]}[Data]
+				in
+				    dbt_dev_fct_dormant_reactivation
+
+	annotation PBI_ResultType = Table
+

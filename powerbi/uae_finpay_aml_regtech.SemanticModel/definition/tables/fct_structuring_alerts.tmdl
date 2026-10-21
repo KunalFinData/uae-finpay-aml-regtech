@@ -1,0 +1,85 @@
+table fct_structuring_alerts
+	lineageTag: e0c1bde1-89f2-44ae-8bba-52454ce8fd6f
+
+	measure 'Structuring Alerts' = COUNTROWS(fct_structuring_alerts)
+		formatString: #,0
+		lineageTag: 4e2c49d5-b01f-48a6-af19-55c6ce55a025
+
+	measure 'Structuring Records' = COUNTROWS(fct_structuring_alerts)
+		formatString: 0
+		lineageTag: 35fb5dee-ae2c-4610-8e0b-396bc3d24935
+
+	column beneficiary_account
+		dataType: string
+		lineageTag: 8e96ccd7-9fb3-4e20-997a-233ebac5d720
+		summarizeBy: none
+		sourceColumn: beneficiary_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column txn_day
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b5beafe-3564-4bb0-ad4a-7eda9760eb2f
+		summarizeBy: sum
+		sourceColumn: txn_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column txn_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a80fdac-7d73-4fb8-be32-70e264f73393
+		summarizeBy: sum
+		sourceColumn: txn_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_amount
+		dataType: double
+		lineageTag: 625a9f61-8d8f-4ce0-ac49-7befc368d899
+		summarizeBy: sum
+		sourceColumn: total_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_aed
+		dataType: double
+		lineageTag: 2c70cb45-3d9a-4931-91d8-48c5e2cb30ce
+		summarizeBy: sum
+		sourceColumn: total_aed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_structuring_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 09f2a0f6-88a6-41e2-8e0c-c24c268a49a2
+		summarizeBy: none
+		sourceColumn: is_structuring_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_reference
+		dataType: string
+		lineageTag: 2e5e6246-60a1-4731-b120-d970a703e782
+		summarizeBy: none
+		sourceColumn: rule_reference
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_structuring_alerts = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml_db"),
+				    dbt_dev_fct_structuring_alerts = Source{[Schema="dbt_dev",Item="fct_structuring_alerts"]}[Data]
+				in
+				    dbt_dev_fct_structuring_alerts
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,386 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "22000000000000000022",
+  "position": {
+    "x": 968,
+    "y": 336,
+    "z": 3002,
+    "height": 288,
+    "width": 904,
+    "tabOrder": 3002
+  },
+  "visual": {
+    "visualType": "STANDALONEdeneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_aml_transaction_alerts"
+                    }
+                  },
+                  "Property": "alert_risk_level"
+                }
+              },
+              "nativeQueryRef": "alert_risk_level",
+              "active": true,
+              "queryRef": "fct_aml_transaction_alerts.alert_risk_level"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_aml_transaction_alerts"
+                    }
+                  },
+                  "Property": "transaction_type"
+                }
+              },
+              "nativeQueryRef": "transaction_type",
+              "active": true,
+              "queryRef": "fct_aml_transaction_alerts.transaction_type"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_aml_transaction_alerts"
+                    }
+                  },
+                  "Property": "Total Alerts"
+                }
+              },
+              "nativeQueryRef": "Total Alerts",
+              "queryRef": "fct_aml_transaction_alerts.Total Alerts"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"autosize\":{\"contains\":\"padding\",\"type\":\"fit\"}}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.1'"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"description\":\"Risk by transaction type heatmap\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":{\"left\":12,\"right\":16,\"bottom\":12,\"top\":12},\"transform\":[{\"as\":\"risk\",\"calculate\":\"upper(datum['alert_risk_level'])\"},{\"as\":\"label\",\"calculate\":\"datum['Total Alerts'] >= 1000000 ? format(datum['Total Alerts']/1e6, '.2f') + 'M' : datum['Total Alerts'] >= 1000 ? format(datum['Total Alerts']/1e3, '.1f') + 'K' : format(datum['Total Alerts'], 'd')\"}],\"encoding\":{\"y\":{\"field\":\"risk\",\"type\":\"nominal\",\"sort\":[\"CRITICAL\",\"HIGH\",\"MEDIUM\"],\"axis\":{\"ticks\":false,\"domain\":false,\"labelColor\":\"#0F2747\",\"labelFont\":\"Segoe UI\",\"labelFontWeight\":600,\"labelFontSize\":12,\"labelAlign\":\"right\",\"labelPadding\":10,\"title\":null}},\"x\":{\"field\":\"transaction_type\",\"type\":\"nominal\",\"axis\":{\"ticks\":false,\"domain\":false,\"labelColor\":\"#0F2747\",\"labelFont\":\"Segoe UI\",\"labelFontSize\":11,\"labelAngle\":0,\"labelLimit\":140,\"title\":null}}},\"layer\":[{\"mark\":{\"type\":\"rect\",\"cornerRadius\":2},\"encoding\":{\"color\":{\"field\":\"Total Alerts\",\"type\":\"quantitative\",\"scale\":{\"scheme\":\"blues\"},\"legend\":null},\"tooltip\":[{\"field\":\"risk\",\"title\":\"Risk level\",\"type\":\"nominal\"},{\"field\":\"transaction_type\",\"title\":\"Transaction type\",\"type\":\"nominal\"},{\"field\":\"Total Alerts\",\"title\":\"Alerts\",\"type\":\"quantitative\",\"format\":\",\"}]}},{\"mark\":{\"type\":\"text\",\"font\":\"Segoe UI\",\"fontWeight\":600,\"fontSize\":11},\"encoding\":{\"text\":{\"field\":\"label\"},\"color\":{\"condition\":{\"test\":\"datum['Total Alerts'] > 200000\",\"value\":\"#FFFFFF\"},\"value\":\"#0F2747\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"}}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9E0EA'"
+                    }
+                  }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F2747'"
+                    }
+                  }
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Risk Pressure Heatmap'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F2747'"
+                    }
+                  }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Alert distribution across risk level and transaction typology • Blank = no alerts in this combination'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B7280'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

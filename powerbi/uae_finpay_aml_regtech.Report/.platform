@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "uae_finpay_aml_regtech"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7ba9a68c-e717-48b9-b926-79aa789d5484"
+  }
+}

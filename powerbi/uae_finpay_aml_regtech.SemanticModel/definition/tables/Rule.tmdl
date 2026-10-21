@@ -1,0 +1,88 @@
+table Rule
+	lineageTag: db4d1a7b-8392-4c77-aeaf-4c68cca60c69
+
+	measure 'Rule Alert Count' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Rule[Rule Name]),
+			    "Balance Inconsistency", [Rule Balance Inconsistency Triggers],
+			    "High Value", [Rule High Value Triggers],
+			    "High Risk Type", [Rule High Risk Type Triggers],
+			    "Balance Depletion", [Rule Balance Depletion Triggers],
+			    "Fraud Linked", [Rule Fraud Linked Triggers]
+			)
+		formatString: 0
+		lineageTag: 08efc9db-b213-4321-a955-23b335b7cd77
+
+	measure 'Rule Cumulative %' =
+			
+			VAR CurrentRuleCount = [Rule Alert Count]
+			VAR TotalAllRules = SUMX(ALL(Rule), [Rule Alert Count])
+			VAR CumulativeCount =
+			    SUMX(
+			        FILTER(ALL(Rule), [Rule Alert Count] >= CurrentRuleCount),
+			        [Rule Alert Count]
+			    )
+			RETURN DIVIDE(CumulativeCount, TotalAllRules)
+		lineageTag: e77a4a3b-f458-4eb3-a35f-bbd79764f939
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Alert Rule Count' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Rule[Rule Name]),
+			    "Balance Inconsistency", [Alert Rule Count - Balance Inconsistency],
+			    "High Value", [Alert Rule Count - High Value],
+			    "High Risk Type", [Alert Rule Count - High Risk Type],
+			    "Balance Depletion", [Alert Rule Count - Balance Depletion],
+			    "Fraud Linked", [Alert Rule Count - Fraud Linked]
+			)
+		formatString: #,0
+		displayFolder: AML Alert Rule Concentration
+		lineageTag: 4e4a2bc2-2a0b-486c-9a8a-96c8725693bf
+
+	measure 'Alert Rule Cumulative %' =
+			
+			VAR CurrentRule = SELECTEDVALUE(Rule[Rule Name])
+			VAR CurrentCount = [Alert Rule Count]
+			VAR TotalAllRules = SUMX(ALL(Rule), [Alert Rule Count])
+			VAR CumulativeCount =
+			    SUMX(
+			        FILTER(
+			            ALL(Rule),
+			            VAR ThisCount = [Alert Rule Count]
+			            RETURN ThisCount > CurrentCount
+			                || (ThisCount = CurrentCount && Rule[Rule Name] <= CurrentRule)
+			        ),
+			        [Alert Rule Count]
+			    )
+			RETURN DIVIDE(CumulativeCount, TotalAllRules)
+		formatString: 0.0%
+		displayFolder: AML Alert Rule Concentration
+		lineageTag: ce5cfa36-4c2f-47ad-ad1f-80915a2e4686
+
+	column 'Rule Name'
+		lineageTag: 31de2976-deb3-47c5-8073-4fda0f7f00b8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Rule Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Rule = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Rule Name", STRING,
+				    {
+				        {"Balance Inconsistency"},
+				        {"High Value"},
+				        {"High Risk Type"},
+				        {"Balance Depletion"},
+				        {"Fraud Linked"}
+				    }
+				)
+
+	annotation PBI_Id = 46a22d536bbe4ea08cebbdda02597a1d
+

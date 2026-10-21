@@ -1,0 +1,392 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "0c95195600339ba8673d",
+  "position": {
+    "x": 664,
+    "y": 516,
+    "z": 3001,
+    "height": 404,
+    "width": 1208,
+    "tabOrder": 3001
+  },
+  "visual": {
+    "visualType": "STANDALONEdeneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rule"
+                    }
+                  },
+                  "Property": "Rule Name"
+                }
+              },
+              "queryRef": "Rule.Rule Name",
+              "nativeQueryRef": "Rule Name",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rule"
+                    }
+                  },
+                  "Property": "Alert Rule Count"
+                }
+              },
+              "queryRef": "Rule.Alert Rule Count",
+              "nativeQueryRef": "Alert Rule Count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rule"
+                    }
+                  },
+                  "Property": "Alert Rule Cumulative %"
+                }
+              },
+              "queryRef": "Rule.Alert Rule Cumulative %",
+              "nativeQueryRef": "Alert Rule Cumulative %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.1'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"description\":\"Alert Rule Concentration - rule triggers within the AML alert population (Pareto)\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":{\"left\":10,\"right\":10,\"top\":28,\"bottom\":48},\"transform\":[{\"window\":[{\"op\":\"row_number\",\"as\":\"rank\"}],\"sort\":[{\"field\":\"Alert Rule Count\",\"order\":\"descending\"},{\"field\":\"Rule Name\",\"order\":\"ascending\"}]},{\"joinaggregate\":[{\"op\":\"max\",\"field\":\"Alert Rule Count\",\"as\":\"maxc\"}]},{\"calculate\":\"pow(10, floor(log(max(datum.maxc, 1) / 4) / LN10))\",\"as\":\"p\"},{\"calculate\":\"(max(datum.maxc, 1) / 4) / datum.p\",\"as\":\"r\"},{\"calculate\":\"4 * datum.p * (datum.r <= 1 ? 1 : datum.r <= 1.5 ? 1.5 : datum.r <= 2 ? 2 : datum.r <= 2.5 ? 2.5 : datum.r <= 3 ? 3 : datum.r <= 4 ? 4 : datum.r <= 5 ? 5 : datum.r <= 6 ? 6 : datum.r <= 8 ? 8 : 10)\",\"as\":\"axmax\"},{\"calculate\":\"datum[\\\"Alert Rule Count\\\"] / datum.axmax\",\"as\":\"bf\"},{\"calculate\":\"datum[\\\"Alert Rule Cumulative %\\\"] < datum.bf\",\"as\":\"inbar\"},{\"calculate\":\"datum[\\\"Alert Rule Cumulative %\\\"] < datum.bf && datum[\\\"Alert Rule Cumulative %\\\"] > datum.bf - 0.16\",\"as\":\"near\"}],\"resolve\":{\"scale\":{\"y\":\"independent\"}},\"layer\":[{\"layer\":[{\"transform\":[{\"aggregate\":[{\"op\":\"max\",\"field\":\"axmax\",\"as\":\"axmax\"}]},{\"calculate\":\"sequence(5)\",\"as\":\"i\"},{\"flatten\":[\"i\"]},{\"calculate\":\"datum.i * datum.axmax / 4\",\"as\":\"tv\"},{\"calculate\":\"datum.i / 4\",\"as\":\"tp\"},{\"calculate\":\"replace(format(datum.tv, \\\"~s\\\"), \\\"k\\\", \\\"K\\\")\",\"as\":\"tl\"},{\"calculate\":\"format(datum.tp, \\\".0%\\\")\",\"as\":\"tpl\"}],\"layer\":[{\"mark\":{\"type\":\"rule\",\"strokeWidth\":1},\"encoding\":{\"y\":{\"field\":\"tv\",\"type\":\"quantitative\",\"scale\":{\"zero\":true,\"nice\":false},\"axis\":null},\"color\":{\"condition\":{\"test\":\"datum.i === 0\",\"value\":\"#B8C3D2\"},\"value\":\"#E5E9F0\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"right\",\"baseline\":\"middle\",\"fontSize\":12,\"color\":\"#6B7280\",\"font\":\"Segoe UI\"},\"encoding\":{\"y\":{\"field\":\"tv\",\"type\":\"quantitative\",\"axis\":null},\"x\":{\"value\":-12},\"text\":{\"field\":\"tl\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"middle\",\"fontSize\":12,\"color\":\"#6B7280\",\"font\":\"Segoe UI\"},\"encoding\":{\"y\":{\"field\":\"tv\",\"type\":\"quantitative\",\"axis\":null},\"x\":{\"value\":{\"expr\":\"width + 12\"}},\"text\":{\"field\":\"tpl\"}}}]},{\"mark\":{\"type\":\"bar\",\"color\":\"#1A365D\",\"cornerRadiusTopLeft\":2,\"cornerRadiusTopRight\":2,\"width\":{\"band\":0.56}},\"encoding\":{\"x\":{\"field\":\"Rule Name\",\"type\":\"nominal\",\"sort\":{\"field\":\"rank\",\"op\":\"min\"},\"axis\":{\"title\":null,\"ticks\":false,\"domain\":false,\"labelAngle\":0,\"labelPadding\":12,\"labelFontSize\":14,\"labelFontWeight\":600,\"labelColor\":\"#0F2747\",\"labelFont\":\"Segoe UI\",\"labelLimit\":300}},\"y\":{\"field\":\"Alert Rule Count\",\"type\":\"quantitative\",\"scale\":{\"zero\":true,\"nice\":false},\"axis\":null},\"tooltip\":[{\"field\":\"Rule Name\",\"type\":\"nominal\",\"title\":\"Rule\"},{\"field\":\"Alert Rule Count\",\"type\":\"quantitative\",\"title\":\"Alerts triggering the rule\",\"format\":\",\"},{\"field\":\"Alert Rule Cumulative %\",\"type\":\"quantitative\",\"title\":\"Cumulative % of rule triggers\",\"format\":\".1%\"}]}},{\"transform\":[{\"calculate\":\"format(datum[\\\"Alert Rule Count\\\"], \\\",\\\")\",\"as\":\"cl\"}],\"layer\":[{\"transform\":[{\"filter\":\"datum.bf > 0.14\"}],\"mark\":{\"type\":\"text\",\"align\":\"center\",\"baseline\":\"bottom\",\"dy\":-10,\"fontSize\":14,\"fontWeight\":600,\"color\":\"#FFFFFF\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"field\":\"Rule Name\",\"type\":\"nominal\",\"sort\":{\"field\":\"rank\",\"op\":\"min\"}},\"y\":{\"value\":{\"expr\":\"height\"}},\"text\":{\"field\":\"cl\"}}},{\"transform\":[{\"filter\":\"datum.bf <= 0.14\"}],\"mark\":{\"type\":\"text\",\"align\":\"center\",\"baseline\":\"bottom\",\"dy\":-8,\"fontSize\":14,\"fontWeight\":600,\"color\":\"#0F2747\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"field\":\"Rule Name\",\"type\":\"nominal\",\"sort\":{\"field\":\"rank\",\"op\":\"min\"}},\"y\":{\"field\":\"Alert Rule Count\",\"type\":\"quantitative\",\"axis\":null},\"text\":{\"field\":\"cl\"}}}]},{\"data\":{\"values\":[{\"k\":1}]},\"mark\":{\"type\":\"text\",\"align\":\"center\",\"baseline\":\"middle\",\"angle\":270,\"fontSize\":13,\"fontWeight\":600,\"color\":\"#4B5A70\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":-76},\"y\":{\"value\":{\"expr\":\"height / 2\"}},\"text\":{\"value\":\"Alerts triggering the rule\"}}},{\"data\":{\"values\":[{\"k\":1}]},\"mark\":{\"type\":\"text\",\"align\":\"center\",\"baseline\":\"middle\",\"angle\":90,\"fontSize\":13,\"fontWeight\":600,\"color\":\"#4B5A70\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"width + 76\"}},\"y\":{\"value\":{\"expr\":\"height / 2\"}},\"text\":{\"value\":\"Cumulative % of rule triggers\"}}},{\"data\":{\"values\":[{\"k\":1}]},\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"angle\":0,\"fontSize\":12,\"fontWeight\":400,\"color\":\"#6B7280\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":-84},\"y\":{\"value\":{\"expr\":\"height + 34\"}},\"text\":{\"value\":\"An alert can trigger several rules; rule counts overlap and must not be summed as unique alerts.\"}}}]},{\"encoding\":{\"x\":{\"field\":\"Rule Name\",\"type\":\"nominal\",\"sort\":{\"field\":\"rank\",\"op\":\"min\"}},\"y\":{\"field\":\"Alert Rule Cumulative %\",\"type\":\"quantitative\",\"scale\":{\"domain\":[0,1],\"nice\":false},\"axis\":null},\"order\":{\"field\":\"rank\",\"type\":\"quantitative\"}},\"layer\":[{\"mark\":{\"type\":\"line\",\"color\":\"#FFFFFF\",\"strokeWidth\":8,\"strokeCap\":\"round\",\"strokeJoin\":\"round\"}},{\"mark\":{\"type\":\"line\",\"color\":\"#0D9488\",\"strokeWidth\":3,\"strokeCap\":\"round\",\"strokeJoin\":\"round\"}},{\"mark\":{\"type\":\"point\",\"filled\":true,\"fill\":\"#FFFFFF\",\"stroke\":\"#0D9488\",\"strokeWidth\":2.5,\"size\":130,\"opacity\":1},\"encoding\":{\"tooltip\":[{\"field\":\"Rule Name\",\"type\":\"nominal\",\"title\":\"Rule\"},{\"field\":\"Alert Rule Count\",\"type\":\"quantitative\",\"title\":\"Alerts triggering the rule\",\"format\":\",\"},{\"field\":\"Alert Rule Cumulative %\",\"type\":\"quantitative\",\"title\":\"Cumulative % of rule triggers\",\"format\":\".1%\"}]}},{\"transform\":[{\"calculate\":\"format(datum[\\\"Alert Rule Cumulative %\\\"], \\\".1%\\\")\",\"as\":\"pl\"},{\"filter\":\"!datum.near\"}],\"mark\":{\"type\":\"text\",\"align\":\"center\",\"baseline\":\"bottom\",\"dy\":-13,\"fontSize\":13,\"fontWeight\":600,\"font\":\"Segoe UI\"},\"encoding\":{\"text\":{\"field\":\"pl\"},\"color\":{\"condition\":{\"test\":\"datum.inbar\",\"value\":\"#FFFFFF\"},\"value\":\"#0F766E\"}}},{\"transform\":[{\"calculate\":\"format(datum[\\\"Alert Rule Cumulative %\\\"], \\\".1%\\\")\",\"as\":\"pl\"},{\"filter\":\"datum.near\"}],\"mark\":{\"type\":\"text\",\"align\":\"center\",\"baseline\":\"top\",\"dy\":13,\"fontSize\":13,\"fontWeight\":600,\"font\":\"Segoe UI\"},\"encoding\":{\"text\":{\"field\":\"pl\"},\"color\":{\"condition\":{\"test\":\"datum.inbar\",\"value\":\"#FFFFFF\"},\"value\":\"#0F766E\"}}}]}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"}}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"autosize\":{\"contains\":\"padding\",\"type\":\"fit\"}}'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9E0EA'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F2747'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Alert Rule Concentration'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F2747'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'AML alert population by triggered rule'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B7280'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

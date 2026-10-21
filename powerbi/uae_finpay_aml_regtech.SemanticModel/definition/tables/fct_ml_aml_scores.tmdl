@@ -1,0 +1,62 @@
+table fct_ml_aml_scores
+	lineageTag: 5c7824ab-a87b-435a-8c37-f02264794b98
+
+	measure 'High Risk ML Transactions' = CALCULATE(COUNTROWS(fct_ml_aml_scores), fct_ml_aml_scores[ml_risk_tier] = "High")
+		formatString: 0
+		lineageTag: c8f8b286-b60d-46bc-a163-bcd2fbcdc9ec
+
+	measure 'Medium Risk ML Transactions' = CALCULATE(COUNTROWS(fct_ml_aml_scores), fct_ml_aml_scores[ml_risk_tier] = "Medium")
+		formatString: 0
+		lineageTag: e6c5c08a-8777-4514-854a-ffd5333aa44f
+
+	measure 'Low Risk ML Transactions' = CALCULATE(COUNTROWS(fct_ml_aml_scores), fct_ml_aml_scores[ml_risk_tier] = "Low")
+		formatString: 0
+		lineageTag: d244f674-7e8c-4026-a69c-50f7e77ffa9e
+
+	measure 'ML Scored Transactions' = COUNTROWS(fct_ml_aml_scores)
+		formatString: #,0
+		lineageTag: 10a1f74b-6410-4d94-80e4-54c2ad58f10b
+
+	measure 'Avg ML Fraud Score' = AVERAGE(fct_ml_aml_scores[ml_fraud_score])
+		lineageTag: d9af1802-9b8b-4ab9-847e-891c4caa0bad
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column transaction_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8504e7f5-dea0-485d-ba01-f6221028814e
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ml_fraud_score
+		dataType: double
+		lineageTag: 5733967b-b978-436f-9972-b3a2e51f5b80
+		summarizeBy: sum
+		sourceColumn: ml_fraud_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ml_risk_tier
+		dataType: string
+		lineageTag: 0b9658ec-fdff-4e2a-90a6-457c7a1c2feb
+		summarizeBy: none
+		sourceColumn: ml_risk_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_ml_aml_scores = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml_db"),
+				    dbt_dev_fct_ml_aml_scores = Source{[Schema="dbt_dev",Item="fct_ml_aml_scores"]}[Data]
+				in
+				    dbt_dev_fct_ml_aml_scores
+
+	annotation PBI_ResultType = Table
+

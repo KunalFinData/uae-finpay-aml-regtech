@@ -1,0 +1,399 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "44000000000000000021",
+  "position": {
+    "x": 48,
+    "y": 336,
+    "z": 3001,
+    "height": 288,
+    "width": 904,
+    "tabOrder": 3001
+  },
+  "visual": {
+    "visualType": "STANDALONEdeneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_regulatory_flags"
+                    }
+                  },
+                  "Property": "regulation_reference"
+                }
+              },
+              "nativeQueryRef": "regulation_reference",
+              "active": true,
+              "queryRef": "fct_regulatory_flags.regulation_reference"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_regulatory_flags"
+                    }
+                  },
+                  "Property": "Total STR Candidates"
+                }
+              },
+              "nativeQueryRef": "Total STR Candidates",
+              "queryRef": "fct_regulatory_flags.Total STR Candidates"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_regulatory_flags"
+                    }
+                  },
+                  "Property": "VARA Flagged Txns"
+                }
+              },
+              "nativeQueryRef": "VARA Flagged Txns",
+              "queryRef": "fct_regulatory_flags.VARA Flagged Txns"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fct_regulatory_flags"
+                    }
+                  },
+                  "Property": "Regulatory Exposure AED"
+                }
+              },
+              "nativeQueryRef": "Regulatory Exposure AED",
+              "queryRef": "fct_regulatory_flags.Regulatory Exposure AED"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"autosize\":{\"contains\":\"padding\",\"type\":\"fit\"}}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.1'"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"description\":\"STR candidates by project rule category (illustrative regulatory association)\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":{\"left\":10,\"right\":24,\"bottom\":8,\"top\":8},\"transform\":[{\"as\":\"regLabel\",\"calculate\":\"datum['regulation_reference'] == 'Federal_Decree_Law_10_2025_Balance_Inconsistency' ? 'Balance Inconsistency' : datum['regulation_reference'] == 'Federal_Decree_Law_10_2025_Balance_Depletion' ? 'Balance Depletion' : datum['regulation_reference'] == 'Federal_Decree_Law_10_2025_Fraud_Linked' ? 'Fraud-Linked' : replace(datum['regulation_reference'], /_/g, ' ')\"},{\"as\":\"strLabel\",\"calculate\":\"format(datum['Total STR Candidates'], ',')\"},{\"as\":\"barWidthValue\",\"calculate\":\"datum['Total STR Candidates']\"}],\"encoding\":{\"y\":{\"field\":\"regLabel\",\"type\":\"nominal\",\"sort\":{\"field\":\"Total STR Candidates\",\"order\":\"descending\"},\"axis\":{\"labelLimit\":400,\"labelFontSize\":12,\"title\":null,\"labelColor\":\"#0F2747\",\"ticks\":false,\"domain\":false,\"labelFont\":\"Segoe UI\",\"labelFontWeight\":600}}},\"layer\":[{\"mark\":{\"type\":\"bar\",\"cornerRadiusEnd\":2,\"height\":{\"band\":0.42},\"color\":\"#1A365D\"},\"encoding\":{\"x\":{\"field\":\"barWidthValue\",\"type\":\"quantitative\",\"axis\":null,\"scale\":{\"zero\":true,\"nice\":false}},\"tooltip\":[{\"field\":\"regLabel\",\"title\":\"Rule category\",\"type\":\"nominal\"},{\"field\":\"Total STR Candidates\",\"title\":\"STR candidates\",\"format\":\",\",\"type\":\"quantitative\"},{\"field\":\"VARA Flagged Txns\",\"title\":\"VARA flagged (modelled)\",\"format\":\",\",\"type\":\"quantitative\"},{\"field\":\"Regulatory Exposure AED\",\"title\":\"Regulatory exposure AED\",\"format\":\",.0f\",\"type\":\"quantitative\"}]}},{\"mark\":{\"type\":\"text\",\"baseline\":\"middle\",\"dx\":8,\"color\":\"#0F2747\",\"align\":\"left\",\"fontWeight\":600,\"font\":\"Segoe UI\",\"fontSize\":12},\"encoding\":{\"x\":{\"field\":\"barWidthValue\",\"type\":\"quantitative\"},\"text\":{\"field\":\"strLabel\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"}}'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9E0EA'"
+                    }
+                  }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outer'"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F2747'"
+                    }
+                  }
+                }
+              }
+            },
+            "shadowSpread": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            },
+            "preset": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custom'"
+                }
+              }
+            },
+            "shadowBlur": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "angle": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "shadowDistance": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'STR Candidates by Rule Category'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F2747'"
+                    }
+                  }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Project rule categories with an illustrative association to Federal Decree-Law 10 of 2025; not article-level mappings'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B7280'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

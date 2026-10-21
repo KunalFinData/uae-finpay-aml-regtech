@@ -1,0 +1,86 @@
+table stg_paysim_transactions
+	lineageTag: 5f88d422-c136-48ac-9dbb-f656fbaababb
+
+	column step
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b058cdd-fa1a-43af-89eb-fc06ca952e69
+		summarizeBy: sum
+		sourceColumn: step
+
+		annotation SummarizationSetBy = Automatic
+
+	column transaction_type
+		dataType: string
+		lineageTag: 6c4ce446-770c-49c2-a8ac-c48528805cd5
+		summarizeBy: none
+		sourceColumn: transaction_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: 3802dab7-be9a-4a62-aa58-1bc126aeb7da
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column originator_account
+		dataType: string
+		lineageTag: bd8748fe-2393-4e26-b56f-e5e3f94a0bdc
+		summarizeBy: none
+		sourceColumn: originator_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column originator_balance_before
+		dataType: double
+		lineageTag: 8e3dec65-887d-4354-862a-2dd73a2912b7
+		summarizeBy: sum
+		sourceColumn: originator_balance_before
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column originator_balance_after
+		dataType: double
+		lineageTag: 7f59ead8-e3ec-4131-bd87-19e17b3ac3c0
+		summarizeBy: sum
+		sourceColumn: originator_balance_after
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column beneficiary_account
+		dataType: string
+		lineageTag: c6f9ca5a-713b-425d-bb69-70471f750c34
+		summarizeBy: none
+		sourceColumn: beneficiary_account
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_fraud
+		dataType: int64
+		formatString: 0
+		lineageTag: 555b29c7-b99d-4884-a834-50a65ca20e0c
+		summarizeBy: sum
+		sourceColumn: is_fraud
+
+		annotation SummarizationSetBy = Automatic
+
+	partition stg_paysim_transactions = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml_db"),
+				    dbt_dev_stg_paysim_transactions = Source{[Schema="dbt_dev",Item="stg_paysim_transactions"]}[Data]
+				in
+				    dbt_dev_stg_paysim_transactions
+
+	annotation PBI_ResultType = Table
+
