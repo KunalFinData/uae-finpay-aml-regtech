@@ -39,3 +39,8 @@ desktop.ini
 *.bak
 ~$*
 .vscode/
+
+# Raw datasets (large CSV files)
+data/ieee_fraud/
+data/paysim/
+*.csv

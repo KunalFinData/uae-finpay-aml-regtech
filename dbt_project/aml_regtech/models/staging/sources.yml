@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    database: aml_db
+    schema: raw
+
+    tables:
+      - name: paysim_transactions
+      - name: ieee_fraud_transactions
+      - name: ml_aml_scores

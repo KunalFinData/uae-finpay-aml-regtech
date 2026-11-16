@@ -19,8 +19,13 @@ It is a **triage and analytics** project. It does not decide that activity is su
 | `powerbi/uae_finpay_aml_regtech.SemanticModel/` | Semantic model (TMDL): 11 data tables, 9 relationships, DAX measures |
 | `data_dictionary.md` | Tables, columns, measures and relationships |
 | `COMPLIANCE.md` | Scope, terminology, thresholds and limitations |
+| `dbt_project/aml_regtech/` | dbt project: 11 models (staging, intermediate, marts) and 13 tests |
+| `notebooks/aml_ml_model.ipynb` | Random Forest fraud-score model; writes `raw.ml_aml_scores` |
+| `sql_analysis/` | Validation checks and diagnostics (data quality, business rules, reconciliation) |
+| `data/load_raw.py` | Loads the raw IEEE-CIS and PaySim CSV files into PostgreSQL |
+| `docs/` | Feature-importance chart and dbt lineage diagram |
 
-The dbt project, Python notebook and SQL checks that produce the `dbt_dev` schema live in the wider repository.
+The data layer is built in this order: `data/load_raw.py`, `dbt run`, the notebook, `dbt run` again, `dbt test`; see "How to reproduce the data layer" below.
 
 ## Data
 
@@ -40,6 +45,32 @@ The two datasets are **separate populations**. ML tiers do not describe PaySim a
 | **3 · ML & Anomaly Intelligence** | Model risk and anomalies | ML tier distribution, average score by tier, velocity-anomaly pattern, model governance notes |
 | **4 · Regulatory & Compliance Readiness** | STR-candidate triage | STR candidates by rule category and by alert risk level, VARA-related proxy flags, regulatory exposure, framework notes |
 
+### Dashboard preview
+
+**1. Executive AML Overview**
+
+![Executive AML Overview](dashboards/01_executive_aml_overview.png)
+
+**2. Detection & Investigation**
+
+![Detection & Investigation](dashboards/02_detection_and_investigation.png)
+
+**3. ML & Anomaly Intelligence**
+
+![ML & Anomaly Intelligence](dashboards/03_ml_and_anomaly_intelligence.png)
+
+**4. Regulatory & Compliance Readiness**
+
+![Regulatory & Compliance Readiness](dashboards/04_regulatory_and_compliance_readiness.png)
+
+### dbt lineage
+
+![dbt lineage graph](docs/lineage_diagram.png)
+
+### Random Forest feature importance
+
+![Feature importance](docs/feature_importance.png)
+
 ### Key figures
 
 | Measure | Value |
@@ -52,12 +83,12 @@ The two datasets are **separate populations**. ML tiers do not describe PaySim a
 | Velocity anomalies | 2,534 flagged of 4,679,385 beneficiary account-days |
 | Dormant-reactivation records | 75,409 flagged (73,556 distinct beneficiaries) of 2,260,844 records |
 | PF-proxy records (modelled, subset of the dormant flag) | 64,459 (63,075 distinct beneficiaries) |
-| VARA-related proxy flags (modelled) | 189,460 records, ≈ AED 250.33 billion (CASH_OUT 149,444 · TRANSFER 40,016) |
+| VARA-related proxy flags (modelled; simulated 8% random assignment, changes if the dbt model is rebuilt) | 189,460 records, ≈ AED 250.33 billion (CASH_OUT 149,444 · TRANSFER 40,016) |
 | Multi-transaction beneficiary-days | 177,081 eligible; **0** meet the current structuring flag |
 | ML risk tiers | High 38,855 (6.6%) · Medium 173,250 (29.3%) · Low 378,435 (64.1%) of 590,540 |
 | Random Forest, from the model notebook (training 472,432 rows; holdout 118,108 rows with 4,133 fraud) | Precision 8.89% · Recall 62.57% |
 
-Counts, exposures and flag figures reconcile to PostgreSQL results. The Random Forest figures come from the model notebook and project notes and were not recomputed in PostgreSQL; the classification threshold, the stratification setting and the feature-importance values shown on Page 3 still need to be checked against the notebook before being presented as verified.
+Counts, exposures and flag figures reconcile to PostgreSQL results. These counts are also re-checked by `sql_analysis/aml_regtech_validation.sql` (45 checks, all passing for this release). The Random Forest figures were reproduced by re-running the notebook training code: precision 0.0889, recall 0.6257, holdout 118,108 rows with 4,133 fraud, importances card3 52.1%, transaction_amount 27.4%, card2 10.6%, card1 9.9%.
 
 ### Filter behaviour
 
@@ -65,6 +96,18 @@ Risk Level, Transaction Type and Monitoring Period slicers are bound to the aler
 - **Respond:** alert counts, exposure, critical rate, risk bars, rule charts and heatmap (Pages 1–2).
 - **Always full population:** Monitored Transactions, STR candidates and the ML KPI on Page 1; structuring and dormant/PF visuals on Page 2; everything on Page 3 (no slicers; a scope note explains why).
 - **Page 4:** Risk Level and Transaction Type filter the regulatory table directly (CRITICAL and HIGH only); Monitoring Period reaches it through the account relationship.
+
+## How to reproduce the data layer
+
+1. Download the IEEE-CIS Fraud Detection `train_transaction.csv` and the PaySim log CSV from Kaggle and place them at `data/ieee_fraud/train_transaction.csv` and `data/paysim/PS_20174392719_1491204439457_log.csv`. These files are not committed.
+2. Create a PostgreSQL database `aml_db` and set the database password in the environment variable that `data/load_raw.py` reads. Run `python data/load_raw.py` from the repository root.
+3. Configure a dbt profile with the name given in `dbt_project/aml_regtech/dbt_project.yml` (target schema `dbt_dev`). Credentials stay in your own `profiles.yml`, which is not committed.
+4. From `dbt_project/aml_regtech`: `dbt run --exclude fct_ml_aml_scores`.
+5. Run `notebooks/aml_ml_model.ipynb`. It writes `raw.ml_aml_scores`.
+6. Run `dbt run --select fct_ml_aml_scores`, then `dbt test`.
+7. Run `sql_analysis/aml_regtech_validation.sql` in DBeaver; every row should show PASS.
+
+Note: `fct_regulatory_flags` assigns the VARA-related proxy with a random draw (8% of CASH_OUT and TRANSFER candidates). Rebuilding that model changes the VARA counts and exposure, so expect those rows of the validation file to differ after a rebuild.
 
 ## How to open the report
 
@@ -94,7 +137,7 @@ Risk Level, Transaction Type and Monitoring Period slicers are bound to the aler
 - Synthetic and public data: volumes, rates and typologies do not reflect real UAE activity. The 2.37 M STR candidates reflect a broad triage rule on synthetic data; real-world candidate volumes would be far lower.
 - PaySim originator IDs are mostly single-use (6,344,009 of 6,362,620 appear once), so repeat-account logic groups by **beneficiary**.
 - Dormant reactivation uses a seven-simulated-day gap (PaySim spans about 31 days). The proliferation-financing proxy is a heuristic subset of it, not confirmed proliferation financing.
-- The ML tier and score visuals cover all 590,540 scored rows, including training rows; precision and recall are holdout-only. The classification threshold and split method are not documented in the report.
+- The ML tier and score visuals cover all 590,540 scored rows, including training rows; precision and recall are holdout-only. The split is a stratified 80/20 split (random_state 42), predictions use the scikit-learn default decision rule with no tuned threshold, and missing card2 (8,933) and card3 (1,565) values are filled with 0.
 - Monitoring dates are simulated, and the date slicer displays dd-MM-yyyy from the regional setting although the column format is dd-MMM-yyyy.
 - Rule-to-regulation associations are illustrative. No threshold in this project is an official regulatory requirement.
 

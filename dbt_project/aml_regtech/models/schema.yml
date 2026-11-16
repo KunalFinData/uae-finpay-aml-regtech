@@ -1,0 +1,71 @@
+version: 2
+
+models:
+
+  - name: stg_paysim_transactions
+    description: "Cleaned PaySim transaction data used for AML monitoring."
+    columns:
+
+      - name: step
+        tests:
+          - not_null
+
+      - name: transaction_type
+        tests:
+          - not_null
+
+      - name: amount
+        tests:
+          - not_null
+
+      - name: originator_account
+        tests:
+          - not_null
+
+      - name: beneficiary_account
+        tests:
+          - not_null
+
+      - name: is_fraud
+        tests:
+          - not_null
+
+  - name: stg_ieee_fraud_transactions
+    description: "Cleaned IEEE-CIS fraud transaction data."
+    columns:
+
+      - name: transaction_id
+        tests:
+          - not_null
+          - unique
+
+      - name: transaction_amount
+        tests:
+          - not_null
+
+      - name: is_fraud
+        tests:
+          - not_null
+
+  - name: int_paysim_transaction_features
+    description: "Derived transaction behaviour and risk indicators."
+
+  - name: int_paysim_aml_rules
+    description: "Explainable AML rules and risk scoring."
+
+  - name: fct_aml_transaction_alerts
+    description: "Final AML transaction alert fact table."
+
+    columns:
+
+      - name: aml_risk_score
+        tests:
+          - not_null
+
+      - name: alert_risk_level
+        tests:
+          - not_null
+
+      - name: rules_triggered
+        tests:
+          - not_null

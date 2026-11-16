@@ -24,7 +24,7 @@ UAE FinPay is a **fictional company** created for this portfolio. This project d
 | **STR** | A suspicious transaction report actually filed. **None is filed or implied by this project.** In the UAE, filing is done by reporting entities through the FIU's goAML platform. |
 | **Eligible group** | A beneficiary-day that meets the grouping condition (three or more CASH_OUT/TRANSFER transactions). Not a flag. |
 | **Proxy indicator** | A project-defined heuristic used as a stand-in where the dataset has no real field (VARA-related, proliferation-financing). |
-| **ML risk tier** | High / Medium / Low band of a model score; a prioritisation aid, not a decision. |
+| **ML risk tier** | High / Medium / Low band of a model score (project-defined cut-offs: High at 0.70 or above, Medium at 0.40 to below 0.70, Low below 0.40); a prioritisation aid, not a decision. |
 
 ## 4. Indicator register
 
@@ -36,7 +36,7 @@ UAE FinPay is a **fictional company** created for this portfolio. This project d
 | Velocity Anomalies | `fct_velocity_anomalies` | 2,534 of 4,679,385 account-days | Statistical flag (minimum flagged z-score 3.00) |
 | Dormant-reactivation flag | `fct_dormant_reactivation` | 75,409 of 2,260,844 records | Heuristic (gap of at least 7 simulated days plus an amount condition) |
 | PF Proxy Flags (modelled) | `fct_dormant_reactivation` | 64,459 (subset of the dormant flag) | Heuristic proxy; not confirmed proliferation financing |
-| VARA Proxy Flags (modelled) | `fct_regulatory_flags` | 189,460 | Proxy derived from PaySim transaction types; not VASP screening |
+| VARA Proxy Flags (modelled) | `fct_regulatory_flags` | 189,460 | Simulated flag: 8% random assignment among CASH_OUT and TRANSFER STR candidates; not VASP screening; changes if the dbt model is rebuilt |
 | ML risk tiers | `fct_ml_aml_scores` | 590,540 scored | Model output on a separate dataset |
 
 Counts of distinct accounts differ from record counts (e.g. 73,556 distinct beneficiaries behind the 75,409 dormant records). Rule-trigger counts overlap and must not be summed as unique alerts.
@@ -73,7 +73,7 @@ The structuring flag is the reverse of the usual structuring pattern (each trans
 - Model: Random Forest on IEEE-CIS card-fraud data (features `transaction_amount`, `card1`, `card2`, `card3`; balanced class weights). Trained on 472,432 rows and evaluated on 118,108 holdout rows (4,133 fraud; 113,975 non-fraud; about 3.5% fraud).
 - Holdout precision 8.89%, recall 62.57%: most flagged transactions are not fraud. Metrics describe the classifier, not the High / Medium / Low tiers.
 - The tier and score visuals cover all 590,540 scored rows, including training rows. Scores are not calibrated probabilities, and an average score per tier is not an observed fraud rate.
-- Training and holdout counts, precision and recall come from the model notebook and project notes. The classification threshold, the stratification setting and the feature-importance values (card3 52.1%, transaction_amount 27.3%, card2 10.7%, card1 9.9%) have not been independently verified against the notebook and are not documented in this report; document them before relying on the metrics.
+- Training and holdout counts, precision, recall and the feature importances were reproduced by re-running the notebook training code: stratified 80/20 split (random_state 42), Random Forest with 200 trees, maximum depth 8 and balanced class weights, and the default decision rule (no tuned threshold). Importances: card3 52.1%, transaction_amount 27.4%, card2 10.6%, card1 9.9%. Three of the four features are anonymised card fields, so these importances do not describe AML behaviour.
 - Outputs support triage prioritisation and require human analyst validation.
 
 ## 9. Wording rules used in the report

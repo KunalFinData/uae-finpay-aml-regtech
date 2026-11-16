@@ -117,7 +117,7 @@ Random Forest scores and risk tiers for 590,540 IEEE-CIS transactions (separate 
 |---|---|---|
 | `transaction_id` | int64 |  |
 | `ml_fraud_score` | double |  |
-| `ml_risk_tier` | string |  |
+| `ml_risk_tier` | string | High at score 0.70 or above, Medium at 0.40 to below 0.70, Low below 0.40 (project-defined cut-offs) |
 
 | Measure | DAX | Format |
 |---|---|---|
@@ -142,7 +142,7 @@ STR-candidate population (2,369,998 rows): every row is a modelled STR candidate
 | `aml_risk_score` | int64 |  |
 | `regulation_reference` | string |  |
 | `goaml_str_candidate` | boolean |  |
-| `vara_virtual_asset_flag` | boolean |  |
+| `vara_virtual_asset_flag` | boolean | Simulated proxy: 8% random assignment among CASH_OUT and TRANSFER rows; changes if the dbt model is rebuilt |
 
 | Measure | DAX | Format |
 |---|---|---|
@@ -276,5 +276,5 @@ All fact-to-`dim_account` relationships are bidirectional by design. As a result
 - `regulation_reference` (in `fct_regulatory_flags`) has three values: Balance_Inconsistency (2,308,905), Balance_Depletion (60,982), Fraud_Linked (111). They are project rule categories with an illustrative association to Federal Decree-Law No. 10 of 2025, not article-level mappings.
 - `alert_risk_level`: CRITICAL, HIGH, MEDIUM. STR candidates contain CRITICAL and HIGH only.
 - `ml_risk_tier`: High, Medium, Low (model-generated tiers over the full scored population).
-- `transaction_type`: PaySim types; VARA-related proxy flags occur on CASH_OUT and TRANSFER only.
+- `transaction_type`: PaySim types; VARA-related proxy flags occur on CASH_OUT and TRANSFER only (random 8% assignment).
 - `Monitoring Date` = 1 Aug 2026 + `Monitoring Day` − 1, where Monitoring Day = ROUNDUP(step / 24). Dates are simulated, not real transaction dates.

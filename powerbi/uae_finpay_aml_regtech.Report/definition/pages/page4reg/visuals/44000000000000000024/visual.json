@@ -55,7 +55,7 @@
                     }
                   },
                   {
-                    "value": "The VARA-flagged (modelled) indicator is a project-defined proxy derived from PaySim transaction types. PaySim has no virtual-asset or VASP fields, so this is not VASP screening.\n",
+                    "value": "The VARA-flagged (modelled) indicator is a simulated flag: 8% of CASH_OUT and TRANSFER STR candidates are randomly marked in the dbt model. PaySim has no virtual-asset or VASP fields, so this is not VASP screening.\n",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

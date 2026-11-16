@@ -326,7 +326,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Project-defined proxy from PaySim transaction types; not virtual-asset or VASP data'"
+                  "Value": "'Simulated proxy (random 8% of CASH_OUT and TRANSFER STR candidates); not virtual-asset or VASP data'"
                 }
               }
             },
