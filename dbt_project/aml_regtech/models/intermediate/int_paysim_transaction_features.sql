@@ -20,9 +20,9 @@ SELECT
         ELSE NULL
     END AS amount_to_balance_ratio,
 
-    -- High-value indicator
+    -- High-value indicator: raw PaySim units (AED 1,835,000 at the fixed 3.67 rate); v6 evidence-based cutoff
     CASE
-        WHEN amount >= 40000 THEN 1
+        WHEN amount >= 500000 THEN 1
         ELSE 0
     END AS is_high_value,
 
