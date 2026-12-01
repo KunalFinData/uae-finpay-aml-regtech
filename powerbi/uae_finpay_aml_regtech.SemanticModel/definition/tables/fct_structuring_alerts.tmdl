@@ -9,6 +9,10 @@ table fct_structuring_alerts
 		formatString: 0
 		lineageTag: 35fb5dee-ae2c-4610-8e0b-396bc3d24935
 
+	measure 'Structuring Flagged Days' = CALCULATE(COUNTROWS(fct_structuring_alerts), fct_structuring_alerts[is_structuring_flag] = TRUE)
+		formatString: #,0
+		lineageTag: 3b334a3a-7185-491b-ba01-f71e703a2290
+
 	column beneficiary_account
 		dataType: string
 		lineageTag: 8e96ccd7-9fb3-4e20-997a-233ebac5d720
@@ -69,6 +73,14 @@ table fct_structuring_alerts
 		lineageTag: 2e5e6246-60a1-4731-b120-d970a703e782
 		summarizeBy: none
 		sourceColumn: rule_reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_txn_aed
+		dataType: double
+		lineageTag: 70ceada0-1464-4159-a087-875784139798
+		summarizeBy: sum
+		sourceColumn: max_txn_aed
 
 		annotation SummarizationSetBy = Automatic
 

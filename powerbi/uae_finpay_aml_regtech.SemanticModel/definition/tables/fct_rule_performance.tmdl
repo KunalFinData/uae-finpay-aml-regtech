@@ -1,0 +1,109 @@
+table fct_rule_performance
+	lineageTag: 5b49f603-6b5f-42c7-b433-0b3cbdc6921d
+
+	column rule_name
+		dataType: string
+		lineageTag: 6a1ee84e-1319-4103-9e01-97b5c2559fe9
+		summarizeBy: none
+		sourceColumn: rule_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_role
+		dataType: string
+		lineageTag: 3c015e34-6752-45bf-a222-ce25e04e8d0b
+		summarizeBy: none
+		sourceColumn: rule_role
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 986f00b5-5039-4b93-a407-d0bf67c6d3f4
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column trigger_volume
+		dataType: int64
+		formatString: 0
+		lineageTag: ecd6ac88-59b3-435c-abb0-969a85606ac2
+		summarizeBy: sum
+		sourceColumn: trigger_volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_of_transactions_pct
+		dataType: double
+		lineageTag: 652ea3a7-fc99-4fa0-939a-00710605b5e4
+		summarizeBy: none
+		sourceColumn: share_of_transactions_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud_hits
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ef344f6-29f7-4634-a44d-78e551501e09
+		summarizeBy: sum
+		sourceColumn: fraud_hits
+
+		annotation SummarizationSetBy = Automatic
+
+	column precision_pct
+		dataType: double
+		lineageTag: c3e310c1-d3c2-4d19-ac64-fb07a3f011b4
+		summarizeBy: none
+		sourceColumn: precision_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column recall_pct
+		dataType: double
+		lineageTag: d151de20-60dd-4095-963a-ccb1e59ca8eb
+		summarizeBy: none
+		sourceColumn: recall_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column lift
+		dataType: double
+		lineageTag: 4197853b-8371-4403-95af-2c2fd558978a
+		summarizeBy: none
+		sourceColumn: lift
+
+		annotation SummarizationSetBy = Automatic
+
+	column overlap_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a94f9d2-bae9-4cc4-bb46-fc1573e174e8
+		summarizeBy: sum
+		sourceColumn: overlap_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column marginal_fraud_hits
+		dataType: int64
+		formatString: 0
+		lineageTag: 35e5c21c-ea64-4ed0-9b08-c3d6a4aec9e4
+		summarizeBy: sum
+		sourceColumn: marginal_fraud_hits
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_rule_performance = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml_db"),
+				    dbt_dev_fct_rule_performance = Source{[Schema="dbt_dev",Item="fct_rule_performance"]}[Data],
+				    Typed = Table.TransformColumnTypes(dbt_dev_fct_rule_performance, {
+{"share_of_transactions_pct", type number}, {"precision_pct", type number}, {"recall_pct", type number}, {"lift", type number}
+})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

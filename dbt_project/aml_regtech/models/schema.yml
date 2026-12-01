@@ -121,3 +121,15 @@ models:
 
   - name: fct_alert_funnel
     description: "Before/after alert funnel: documented v5.1 reference rows and computed v6 rows."
+
+  - name: fct_out_of_time_stability
+    description: "Out-of-time stability: alert tiers and PaySim fraud rate in steps 1-372 versus 373+ (evaluation only). Thresholds are not retuned per period."
+    columns:
+      - name: period
+        tests:
+          - accepted_values:
+              values: ['first_half', 'second_half']
+      - name: tier
+        tests:
+          - accepted_values:
+              values: ['CRITICAL', 'HIGH', 'NOT_ALERTED']

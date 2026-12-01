@@ -28,11 +28,6 @@ table fct_aml_transaction_alerts
 	measure 'Medium Alerts' = CALCULATE([Total Alerts], fct_aml_transaction_alerts[alert_risk_level] = "MEDIUM")
 		formatString: #,0
 
-	measure 'Alert Rule Count - Balance Inconsistency' = SUM(fct_aml_transaction_alerts[rule_balance_inconsistency])
-		formatString: #,0
-		displayFolder: AML Alert Rule Concentration
-		lineageTag: 2136fdf9-e150-4e8a-8d67-555c107d410b
-
 	measure 'Alert Rule Count - High Value' = SUM(fct_aml_transaction_alerts[rule_high_value])
 		formatString: #,0
 		displayFolder: AML Alert Rule Concentration
@@ -47,11 +42,6 @@ table fct_aml_transaction_alerts
 		formatString: #,0
 		displayFolder: AML Alert Rule Concentration
 		lineageTag: 281cb40e-adcd-4f37-854a-baf339dfbf04
-
-	measure 'Alert Rule Count - Fraud Linked' = SUM(fct_aml_transaction_alerts[rule_fraud_linked])
-		formatString: #,0
-		displayFolder: AML Alert Rule Concentration
-		lineageTag: d82da304-2f85-4eb6-9b29-ea3f0d73d05a
 
 	column step
 		dataType: int64
@@ -145,33 +135,6 @@ table fct_aml_transaction_alerts
 		lineageTag: de98d626-21f6-41f5-8835-8f12dae73762
 		summarizeBy: sum
 		sourceColumn: rule_balance_depletion
-
-		annotation SummarizationSetBy = Automatic
-
-	column rule_balance_inconsistency
-		dataType: int64
-		formatString: 0
-		lineageTag: 529a256e-f782-488b-98b4-bceab124e905
-		summarizeBy: sum
-		sourceColumn: rule_balance_inconsistency
-
-		annotation SummarizationSetBy = Automatic
-
-	column rule_fraud_linked
-		dataType: int64
-		formatString: 0
-		lineageTag: 0ed9919e-5b70-4469-9b7e-18374389d9df
-		summarizeBy: sum
-		sourceColumn: rule_fraud_linked
-
-		annotation SummarizationSetBy = Automatic
-
-	column rule_high_value_high_risk
-		dataType: int64
-		formatString: 0
-		lineageTag: e7940c3d-cc14-4785-9e14-abbf1cae7f86
-		summarizeBy: sum
-		sourceColumn: rule_high_value_high_risk
 
 		annotation SummarizationSetBy = Automatic
 

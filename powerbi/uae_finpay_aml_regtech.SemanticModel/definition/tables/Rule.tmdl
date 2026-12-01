@@ -5,11 +5,9 @@ table Rule
 			
 			SWITCH(
 			    SELECTEDVALUE(Rule[Rule Name]),
-			    "Balance Inconsistency", [Rule Balance Inconsistency Triggers],
 			    "High Value", [Rule High Value Triggers],
 			    "High Risk Type", [Rule High Risk Type Triggers],
-			    "Balance Depletion", [Rule Balance Depletion Triggers],
-			    "Fraud Linked", [Rule Fraud Linked Triggers]
+			    "Balance Depletion", [Rule Balance Depletion Triggers]
 			)
 		formatString: 0
 		lineageTag: 08efc9db-b213-4321-a955-23b335b7cd77
@@ -32,11 +30,9 @@ table Rule
 			
 			SWITCH(
 			    SELECTEDVALUE(Rule[Rule Name]),
-			    "Balance Inconsistency", [Alert Rule Count - Balance Inconsistency],
 			    "High Value", [Alert Rule Count - High Value],
 			    "High Risk Type", [Alert Rule Count - High Risk Type],
-			    "Balance Depletion", [Alert Rule Count - Balance Depletion],
-			    "Fraud Linked", [Alert Rule Count - Fraud Linked]
+			    "Balance Depletion", [Alert Rule Count - Balance Depletion]
 			)
 		formatString: #,0
 		displayFolder: AML Alert Rule Concentration
@@ -76,11 +72,9 @@ table Rule
 				DATATABLE(
 				    "Rule Name", STRING,
 				    {
-				        {"Balance Inconsistency"},
 				        {"High Value"},
 				        {"High Risk Type"},
-				        {"Balance Depletion"},
-				        {"Fraud Linked"}
+				        {"Balance Depletion"}
 				    }
 				)
 

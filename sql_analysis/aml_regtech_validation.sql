@@ -63,6 +63,11 @@ UNION ALL SELECT 'C. Reconciliation', 'ML scored transactions', (SELECT COUNT(*)
 UNION ALL SELECT 'C. Reconciliation', 'ML High tier', (SELECT SUM(CASE WHEN ml_risk_tier = 'High' THEN 1 ELSE 0 END) FROM dbt_dev.fct_ml_aml_scores), 38855, 0
 UNION ALL SELECT 'C. Reconciliation', 'ML Medium tier', (SELECT SUM(CASE WHEN ml_risk_tier = 'Medium' THEN 1 ELSE 0 END) FROM dbt_dev.fct_ml_aml_scores), 173250, 0
 UNION ALL SELECT 'C. Reconciliation', 'ML Low tier', (SELECT SUM(CASE WHEN ml_risk_tier = 'Low' THEN 1 ELSE 0 END) FROM dbt_dev.fct_ml_aml_scores), 378435, 0
+UNION ALL SELECT 'C. Reconciliation', 'Out-of-time stability rows (2 periods x 3 tiers)', (SELECT COUNT(*) FROM dbt_dev.fct_out_of_time_stability), 6, 0
+UNION ALL SELECT 'C. Reconciliation', 'Out-of-time Critical rows, steps 1-372', (SELECT SUM(CASE WHEN period = 'first_half' AND tier = 'CRITICAL' THEN n ELSE 0 END) FROM dbt_dev.fct_out_of_time_stability), 131596, 0
+UNION ALL SELECT 'C. Reconciliation', 'Out-of-time Critical fraud rows, steps 1-372 (evaluation only)', (SELECT SUM(CASE WHEN period = 'first_half' AND tier = 'CRITICAL' THEN fraud ELSE 0 END) FROM dbt_dev.fct_out_of_time_stability), 1858, 0
+UNION ALL SELECT 'C. Reconciliation', 'Out-of-time Critical rows, steps 373+', (SELECT SUM(CASE WHEN period = 'second_half' AND tier = 'CRITICAL' THEN n ELSE 0 END) FROM dbt_dev.fct_out_of_time_stability), 26383, 0
+UNION ALL SELECT 'C. Reconciliation', 'Out-of-time Critical fraud rows, steps 373+ (evaluation only)', (SELECT SUM(CASE WHEN period = 'second_half' AND tier = 'CRITICAL' THEN fraud ELSE 0 END) FROM dbt_dev.fct_out_of_time_stability), 1853, 0
 )
 SELECT check_group, check_name, observed, expected,
  CASE WHEN ABS(observed - expected) <= tolerance THEN 'PASS' ELSE 'FAIL' END AS status
