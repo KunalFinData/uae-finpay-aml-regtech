@@ -39,7 +39,7 @@
                     }
                   },
                   {
-                    "value": "Precision 8.89% | Recall 62.57% on 118,108 holdout transactions (4,133 fraud; 113,975 non-fraud). Split: stratified 80/20; default decision rule, no tuned threshold. Metrics describe the classifier, not the ML Risk Tiers.\n",
+                    "value": "Precision 9.04% | Recall 62.45% on 118,108 holdout transactions (4,133 fraud; 113,975 non-fraud). Split: stratified 80/20; default decision rule, no tuned threshold. Metrics describe the classifier, not the ML Risk Tiers.\n",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
@@ -71,7 +71,7 @@
                     }
                   },
                   {
-                    "value": "Random Forest importance concentrates in card3 (52.1%), transaction_amount (27.4%), card2 (10.6%) and card1 (9.9%). The model uses the IEEE-CIS card-fraud dataset, a separate population from the PaySim transaction alerts.",
+                    "value": "Random Forest importance concentrates in card3 (51.0%), transaction_amount (28.7%), card2 (10.2%) and card1 (10.1%). The model uses the IEEE-CIS card-fraud dataset, a separate population from the PaySim transaction alerts.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
