@@ -82,9 +82,7 @@ table fct_alert_funnel
 				let
 				    Source = PostgreSQL.Database("localhost", "aml_db"),
 				    dbt_dev_fct_alert_funnel = Source{[Schema="dbt_dev",Item="fct_alert_funnel"]}[Data],
-				    Typed = Table.TransformColumnTypes(dbt_dev_fct_alert_funnel, {
-{"share_of_transactions_pct", type number}, {"precision_pct", type number}, {"recall_pct", type number}, {"lift", type number}
-})
+				    Typed = Table.TransformColumnTypes(dbt_dev_fct_alert_funnel, { {"share_of_transactions_pct", type number}, {"precision_pct", type number}, {"recall_pct", type number}, {"lift", type number} })
 				in
 				    Typed
 

@@ -49,9 +49,7 @@ table fct_out_of_time_stability
 				let
 				    Source = PostgreSQL.Database("localhost", "aml_db"),
 				    dbt_dev_fct_out_of_time_stability = Source{[Schema="dbt_dev",Item="fct_out_of_time_stability"]}[Data],
-				    Typed = Table.TransformColumnTypes(dbt_dev_fct_out_of_time_stability, {
-{"fraud_rate_pct", type number}
-})
+				    Typed = Table.TransformColumnTypes(dbt_dev_fct_out_of_time_stability, { {"fraud_rate_pct", type number} })
 				in
 				    Typed
 
