@@ -1,89 +1,103 @@
-# COMPLIANCE.md — Scope, Terminology and Limitations
+# COMPLIANCE.md - Scope, Terminology and Limitations
 
-UAE FinPay is a **fictional company** created for this portfolio. This project demonstrates analytics and alert-triage design on public and synthetic data. It is **not** a compliance system, not legal or regulatory advice, and has not been reviewed by a regulator, a money-laundering reporting officer (MLRO) or counsel.
+UAE FinPay is a **fictional company** created for this portfolio. The project demonstrates alert-triage analytics on **synthetic PaySim data** and public IEEE-CIS data. It is not a compliance system, not legal or regulatory advice, and has not been reviewed by a regulator, a money-laundering reporting officer (MLRO) or counsel.
 
-## 1. Intended use
+## 1. Required statements
 
-- Show how monitoring alerts can be organised, prioritised and explained in a BI report.
-- Make every number traceable: which table, which definition, which population.
-- Keep three stages apart at all times: **eligible** → **flagged / candidate** → **confirmed or filed**. This project stops at *candidate*.
+1. The method is demonstrated on synthetic PaySim data; results do not describe real activity.
+2. The PaySim fraud label is used for evaluation only and is not part of any score.
+3. The full-drain pattern (8,008 rows, 100% fraud) reflects how PaySim injects fraud; it is a diagnostic, not an alert rule.
+4. All thresholds are project-defined, not regulatory.
+5. The high-priority review queue is a prioritised analyst-review population. It is not a population of suspicious transaction reports and nothing is filed.
+6. Time instability: CRITICAL fraud rate is 1.412% in steps 1-372 and 7.024% from step 373; thresholds were not retuned.
 
-## 2. What the project does not do
+## 2. Intended use
 
-- It does not confirm suspicious activity, determine that any transaction is money laundering, or file anything.
-- It does not screen virtual-asset service providers (VASPs) or use VARA data.
-- It does not identify proliferation-financing cases.
-- It does not apply official thresholds, and it does not map rules to article-level legal obligations.
+- Show how monitoring alerts can be organised, prioritised and evaluated in a BI report.
+- Make every number traceable to a table, a definition and a population.
+- Keep three stages apart: **eligible**, **alerted / flagged**, **reviewed or filed**. This project stops at *alerted*.
 
-## 3. Terminology
+## 3. What the project does not do
 
-| Term | Meaning in this project |
+- It does not confirm suspicious activity, determine that a transaction is money laundering, or file anything.
+- It does not screen virtual-asset providers.
+- It does not apply official thresholds or map rules to legal obligations.
+
+## 4. Terminology
+
+| Term | Meaning here |
 |---|---|
-| **Alert** | A PaySim transaction that triggered at least one project rule; carries a risk level (Critical / High / Medium). |
-| **STR candidate** | A modelled triage candidate pending review by a compliance officer. In this project the population equals the Critical and High alerts (2,369,998). |
-| **STR** | A suspicious transaction report actually filed. **None is filed or implied by this project.** In the UAE, filing is done by reporting entities through the FIU's goAML platform. |
-| **Eligible group** | A beneficiary-day that meets the grouping condition (three or more CASH_OUT/TRANSFER transactions). Not a flag. |
-| **Proxy indicator** | A project-defined heuristic used as a stand-in where the dataset has no real field (VARA-related, proliferation-financing). |
-| **ML risk tier** | High / Medium / Low band of a model score (project-defined cut-offs: High at 0.70 or above, Medium at 0.40 to below 0.70, Low below 0.40); a prioritisation aid, not a decision. |
+| Alert | A PaySim transaction with project score 35 or more (CRITICAL 55+, HIGH 35-54) |
+| High-priority review queue | CRITICAL alerts (157,979); table `fct_regulatory_flags`, column `high_priority_review_flag` |
+| STR | A suspicious transaction report actually filed by a reporting entity. None is filed or implied |
+| Eligible group | A beneficiary-day with 3 or more CASH_OUT/TRANSFER transactions; not a flag |
+| ML risk tier | High (0.70+), Medium (0.40 to below 0.70), Low (below 0.40) band of a model score |
+| Diagnostic | A measured pattern reported for evaluation and not scored |
 
-## 4. Indicator register
+## 5. Indicator register
 
-| Indicator (as labelled in the report) | Source table | Count | Status |
+| Indicator | Table | Count | Status |
 |---|---|---|---|
-| Alerts, Critical alert rate | `fct_aml_transaction_alerts` | 3,164,056; 34.90% | Rule-based, project-defined |
-| STR Candidate Population | `fct_regulatory_flags` | 2,369,998 | Modelled candidates, pending review |
-| Multi-Txn Beneficiary-Days | `fct_structuring_alerts` | 177,081 eligible; 0 flagged | Eligible groups only; current structuring flag fires on none |
-| Velocity Anomalies | `fct_velocity_anomalies` | 2,534 of 4,679,385 account-days | Statistical flag (minimum flagged z-score 3.00) |
-| Dormant-reactivation flag | `fct_dormant_reactivation` | 75,409 of 2,260,844 records | Heuristic (gap of at least 7 simulated days plus an amount condition) |
-| PF Proxy Flags (modelled) | `fct_dormant_reactivation` | 64,459 (subset of the dormant flag) | Heuristic proxy; not confirmed proliferation financing |
-| VARA Proxy Flags (modelled) | `fct_regulatory_flags` | 189,460 | Simulated flag: 8% random assignment among CASH_OUT and TRANSFER STR candidates; not VASP screening; changes if the dbt model is rebuilt |
-| ML risk tiers | `fct_ml_aml_scores` | 590,540 scored | Model output on a separate dataset |
+| Alerts | `fct_aml_transaction_alerts` | 1,344,408 (CRITICAL 157,979; HIGH 1,186,429) | Rule-based, project-defined |
+| High-priority review queue | `fct_regulatory_flags` | 157,979 | Prioritised review population |
+| Rule performance | `fct_rule_performance` | 8 rows | Evaluation against the fraud label |
+| Alert funnel | `fct_alert_funnel` | 6 rows | Evaluation only |
+| Out-of-time stability | `fct_out_of_time_stability` | 6 rows (2 periods x 3 tiers) | Evaluation only |
+| Structuring | `fct_structuring_alerts` | 177,081 eligible; 5 flagged | Rule-based |
+| Velocity anomalies | `fct_velocity_anomalies` | 2,534 of 4,679,385 | Statistical flag (z-score 3 or more) |
+| Dormant reactivation | `fct_dormant_reactivation` | 75,383 of 2,260,844 records (73,535 distinct beneficiaries) | Heuristic |
+| PF proxy (modelled) | `fct_dormant_reactivation` | 64,403 (63,023 distinct) | Heuristic subset of the dormant flag; not confirmed proliferation financing |
+| ML risk tiers | `fct_ml_aml_scores` | 590,540 scored (High 38,942; Medium 178,316; Low 373,282) | Model output on IEEE-CIS |
+| ML threshold analysis | `fct_ml_threshold_analysis`, `fct_ml_score_distribution` | 100 thresholds; 20 bins | Holdout only |
 
-Counts of distinct accounts differ from record counts (e.g. 73,556 distinct beneficiaries behind the 75,409 dormant records). Rule-trigger counts overlap and must not be summed as unique alerts.
+Rule-trigger counts overlap and must not be summed as unique alerts. Distinct-account counts differ from record counts.
 
-## 5. Project-defined parameters
+## 6. Project-defined parameters
 
-None of the following is an official regulatory requirement.
+| Parameter | Value |
+|---|---|
+| Rule weights | 15 outbound type, 20 High Value, 20 Balance Depletion |
+| Alert / tier thresholds | Alert 35+; CRITICAL 55+; HIGH 35-54 |
+| High Value | raw amount 500,000 or more (AED 1,835,000 at 3.67) |
+| Balance Depletion | outbound, starting balance above 0, amount / balance at or above 1.0 |
+| Structuring | 3+ outbound per beneficiary-day, each under AED 40,000, aggregate AED 40,000 or more |
+| Dormant gap | 7 simulated days (PaySim spans about 31 days) |
+| AED equivalent | fixed 3.67 per raw unit; rules evaluated in raw units |
+| ML tiers | High 0.70+, Medium 0.40 to below 0.70, Low below 0.40 |
 
-| Parameter | Value | Where |
-|---|---|---|
-| AED conversion | 3.67 AED per USD (fixed) | staging layer, exposure measures |
-| Structuring grouping | beneficiary × simulated day, 3+ CASH_OUT/TRANSFER transactions | `fct_structuring_alerts` |
-| Structuring flag | combined daily amount below AED 40,000 (fires on no group) | `fct_structuring_alerts` |
-| Dormant gap | at least 7 simulated days (PaySim covers about 31 days) | `fct_dormant_reactivation` |
-| Rule thresholds | defined in the dbt rule model | `int_paysim_aml_rules` |
+No amount was scaled and no threshold was tuned to reach a target alert count.
 
-The structuring flag is the reverse of the usual structuring pattern (each transaction below a threshold, aggregate above it). The zero result is reported as a finding, and the flag is not silently changed. A diagnostic with that usual pattern found five beneficiary-days (each with three distinct originators, none with a PaySim fraud label); these are exploratory and are not shown in the dashboard.
+## 7. Leakage remediation (v5.1 to v6)
 
-## 6. Regulatory references
+- A fraud-linked rule that used the PaySim label was removed from scoring.
+- Balance inconsistency (45 fraud rows among 2,467,115 triggers) is an anti-signal and is kept as a diagnostic only.
+- The full-drain reconciling pattern is a simulator artefact and is a diagnostic only.
+- A randomly assigned virtual-asset proxy flag was removed everywhere.
+- A singular dbt test proves that the score equals 15 + 20 + 20 and uses no label or diagnostic.
 
-- The report refers to **Federal Decree-Law No. 10 of 2025** on anti-money laundering and combating the financing of terrorism and proliferation financing (in force from 14 October 2025, replacing Federal Decree-Law No. 20 of 2018).
-- Rule categories (Balance Inconsistency, Balance Depletion, Fraud-Linked) are shown with an **illustrative association** to that law. They are not article-level mappings, and the report cites no article numbers.
-- No CBUAE, FIU or VARA threshold or requirement is claimed. Anyone adapting this work should take thresholds and obligations from the primary texts and their institution's policy.
+## 8. Data limitations
 
-## 7. Data limitations
-
-- PaySim and IEEE-CIS are public/synthetic. Volumes, ratios and typologies are not representative of real UAE activity.
-- PaySim has no virtual-asset fields, no customer identity data and no confirmed AML outcomes.
-- Report dates are simulated (1–31 Aug 2026), derived from the PaySim `step` field.
+- PaySim and IEEE-CIS are synthetic or public; volumes, ratios and typologies are not representative of real activity.
+- PaySim has no customer identity data and no confirmed AML outcomes.
+- Report dates are simulated (1-31 Aug 2026) from the PaySim `step` field.
 - Alerts and ML scores come from different datasets and are not linked.
 
-## 8. Model governance (ML page)
+## 9. Model governance (ML)
 
-- Model: Random Forest on IEEE-CIS card-fraud data (features `transaction_amount`, `card1`, `card2`, `card3`; balanced class weights). Trained on 472,432 rows and evaluated on 118,108 holdout rows (4,133 fraud; 113,975 non-fraud; about 3.5% fraud).
-- Holdout precision 8.89%, recall 62.57%: most flagged transactions are not fraud. Metrics describe the classifier, not the High / Medium / Low tiers.
-- The tier and score visuals cover all 590,540 scored rows, including training rows. Scores are not calibrated probabilities, and an average score per tier is not an observed fraud rate.
-- Training and holdout counts, precision, recall and the feature importances were reproduced by re-running the notebook training code: stratified 80/20 split (random_state 42), Random Forest with 200 trees, maximum depth 8 and balanced class weights, and the default decision rule (no tuned threshold). Importances: card3 52.1%, transaction_amount 27.4%, card2 10.6%, card1 9.9%. Three of the four features are anonymised card fields, so these importances do not describe AML behaviour.
+- Random Forest on IEEE-CIS (features `transaction_amount`, `card1`, `card2`, `card3`; balanced class weights; missing values filled with 0). Trained on 472,432 rows, evaluated on 118,108 holdout rows (4,133 fraud, 3.50%).
+- Default decision rule: precision 9.04%, recall 62.45%. Threshold analysis at 0.3 / 0.5 / 0.7 gives precision 4.34% / 9.04% / 18.70% and recall 95.5% / 62.4% / 35.5%. Most flagged transactions are not fraud at every threshold shown.
+- Importances: card3 51.0%, transaction_amount 28.7%, card2 10.2%, card1 10.1%. Three of the four features are anonymised card fields.
+- Tier and score visuals cover all 590,540 rows, including training rows. Scores are not calibrated probabilities.
+- Results depend on library versions. The run behind these figures (Python 3.12.10, scikit-learn 1.9.0) is stored in `raw.ml_model_run`.
 - Outputs support triage prioritisation and require human analyst validation.
 
-## 9. Wording rules used in the report
+## 10. Wording rules
 
-1. Never say an alert "qualifies as" or "is" an STR; say "potential STR candidate pending investigation and validation".
-2. Describe VARA-related and proliferation-financing indicators as modelled, project-defined proxies.
-3. Describe rule-to-regulation links as illustrative.
-4. Keep alert risk level, ML fraud score and ML risk tier as distinct concepts.
-5. State population (full vs filtered) wherever a number could be read either way.
+1. Never say an alert "is" or "qualifies as" a suspicious transaction report; say "prioritised for analyst review".
+2. Describe dormant, PF-proxy and structuring flags as project-defined heuristics.
+3. Keep alert risk level, ML fraud score and ML risk tier as distinct concepts.
+4. State the population (full vs filtered; PaySim vs IEEE-CIS) wherever a number could be read either way.
 
-## 10. Before any real-world adaptation
+## 11. Before any real-world adaptation
 
-Validate every threshold with the institution's MLRO and policy; replace proxy indicators with real typology and virtual-asset data; document the model (threshold, split, calibration, monitoring); obtain legal review of regulatory references; and keep a documented human decision and sign-off step before any filing.
+Validate every threshold with the institution's MLRO and policy, replace proxy indicators with real typology data, document the model (threshold, split, calibration, monitoring), obtain legal review, and keep a documented human decision and sign-off before any filing.

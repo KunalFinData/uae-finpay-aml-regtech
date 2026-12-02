@@ -1,57 +1,71 @@
 # Data Dictionary
 
-UAE FinPay AML & RegTech Compliance Engine — Power BI semantic model (`powerbi/uae_finpay_aml_regtech.SemanticModel`).
+AML Transaction Monitoring & Alert-Triage Analytics - Power BI semantic model (`powerbi/uae_finpay_aml_regtech.SemanticModel`).
 
-Generated from the model definition (TMDL). Table notes cite results reconciled to PostgreSQL at the last refresh. Column lists show names and data types only; business meaning is stated only where the project results support it.
+Generated from the model definition (TMDL). Column lists show names and data types; measures show their DAX. **Source database:** PostgreSQL `aml_db`, schema `dbt_dev` (built by dbt). **Storage mode:** Import. **Currency:** AED amounts use a fixed 3.67 AED per raw PaySim unit; rules run in raw units.
 
-**Source database:** PostgreSQL `aml_db` on `localhost`, schema `dbt_dev` (built by dbt). **Storage mode:** Import. **Currency:** AED amounts use a fixed 3.67 AED/USD rate in the staging layer and in the exposure measures.
+PaySim tables (alerts, rules, structuring, velocity, dormant reactivation, review queue, rule performance, funnel, out-of-time) and IEEE-CIS tables (ML scores) are separate populations. The PaySim fraud label (`is_fraud`) is evaluation-only and is not part of any score.
 
 ## Tables
 
-| Table | Type | Source | Columns | Measures |
-|---|---|---|---|---|
-| `Rule` | calculated | DAX calculated table | 1 | 4 |
-| `dim_account` | import | `dbt_dev.dim_account` | 1 | 0 |
-| `fct_aml_transaction_alerts` | import | `dbt_dev.fct_aml_transaction_alerts` | 18 | 12 |
-| `fct_dormant_reactivation` | import | `dbt_dev.fct_dormant_reactivation` | 7 | 3 |
-| `fct_ml_aml_scores` | import | `dbt_dev.fct_ml_aml_scores` | 3 | 5 |
-| `fct_regulatory_flags` | import | `dbt_dev.fct_regulatory_flags` | 10 | 4 |
-| `fct_structuring_alerts` | import | `dbt_dev.fct_structuring_alerts` | 7 | 2 |
-| `fct_velocity_anomalies` | import | `dbt_dev.fct_velocity_anomalies` | 7 | 2 |
-| `int_paysim_aml_rules` | import | `dbt_dev.int_paysim_aml_rules` | 21 | 5 |
-| `stg_ieee_fraud_transactions` | import | `dbt_dev.stg_ieee_fraud_transactions` | 8 | 0 |
-| `stg_paysim_transactions` | import | `dbt_dev.stg_paysim_transactions` | 8 | 0 |
-
-Power BI also creates two `LocalDateTable_*` tables and one `DateTableTemplate_*` table (auto date/time, built from the `Monitoring Date` column). They are calculated, hold no business data and refresh last.
+| Table | Source | Columns | Measures |
+|---|---|---|---|
+| `DateTableTemplate_4315f356-b82c-47dd-a7da-5272d186275f` | calculated | 7 | 0 |
+| `dim_account` | dbt_dev.dim_account | 1 | 0 |
+| `fct_alert_funnel` | dbt_dev.fct_alert_funnel | 9 | 0 |
+| `fct_aml_transaction_alerts` | dbt_dev.fct_aml_transaction_alerts | 15 | 10 |
+| `fct_dormant_reactivation` | dbt_dev.fct_dormant_reactivation | 7 | 3 |
+| `fct_ml_aml_scores` | dbt_dev.fct_ml_aml_scores | 3 | 5 |
+| `fct_out_of_time_stability` | dbt_dev.fct_out_of_time_stability | 5 | 0 |
+| `fct_regulatory_flags` | dbt_dev.fct_regulatory_flags | 8 | 3 |
+| `fct_rule_performance` | dbt_dev.fct_rule_performance | 11 | 0 |
+| `fct_structuring_alerts` | dbt_dev.fct_structuring_alerts | 8 | 3 |
+| `fct_velocity_anomalies` | dbt_dev.fct_velocity_anomalies | 7 | 2 |
+| `int_paysim_aml_rules` | dbt_dev.int_paysim_aml_rules | 18 | 3 |
+| `LocalDateTable_0f40c371-1715-4cf1-9cc6-82b972392260` | calculated | 7 | 0 |
+| `LocalDateTable_0f77484f-51dc-4bd9-ad38-cbbadfa28e65` | calculated | 7 | 0 |
+| `Rule` | calculated | 1 | 4 |
+| `stg_ieee_fraud_transactions` | dbt_dev.stg_ieee_fraud_transactions | 8 | 0 |
+| `stg_paysim_transactions` | dbt_dev.stg_paysim_transactions | 8 | 0 |
 
 ## Table details
 
-### `Rule`
-
-Calculated lookup table of the five rule names (Balance Inconsistency, High Value, High Risk Type, Balance Depletion, Fraud Linked) used by the rule-concentration measures.
+### `DateTableTemplate_4315f356-b82c-47dd-a7da-5272d186275f`
 
 | Column | Type | Note |
 |---|---|---|
-| `Rule Name` |  |  |
+| `Date` | dateTime |  |
+| `Year` | int64 | calculated: `YEAR([Date])` |
+| `MonthNo` | int64 | calculated: `MONTH([Date])` |
+| `Month` | string | calculated: `FORMAT([Date], "MMMM")` |
+| `QuarterNo` | int64 | calculated: `INT(([MonthNo] + 2) / 3)` |
+| `Quarter` | string | calculated: `"Qtr " & [QuarterNo]` |
+| `Day` | int64 | calculated: `DAY([Date]) hierarchy 'Date Hierarchy' level Year column: Year level Quarter column: Quarter level Month column: Month level Day column: Day` |
 
-| Measure | DAX | Format |
-|---|---|---|
-| `Rule Alert Count` | `SWITCH( SELECTEDVALUE(Rule[Rule Name]), "Balance Inconsistency", [Rule Balance Inconsistency Triggers], "High Value", [Rule High Value Triggers], "High Risk Type", [Rule High Risk Type Triggers], "Balance Depletion", [Rule Balance Depletion Triggers], "Fraud Linked", [Rule Fraud Linked Triggers] )` | 0 |
-| `Rule Cumulative %` | `VAR CurrentRuleCount = [Rule Alert Count] VAR TotalAllRules = SUMX(ALL(Rule), [Rule Alert Count]) VAR CumulativeCount = SUMX( FILTER(ALL(Rule), [Rule Alert Count] >= CurrentRuleCount), [Rule Alert Count] ) RETURN DIVIDE(CumulativeCount, TotalAllRules)` |  |
-| `Alert Rule Count` | `SWITCH( SELECTEDVALUE(Rule[Rule Name]), "Balance Inconsistency", [Alert Rule Count - Balance Inconsistency], "High Value", [Alert Rule Count - High Value], "High Risk Type", [Alert Rule Count - High Risk Type], "Balance Depletion", [Alert Rule Count - Balance Depletion], "Fraud Linked", [Alert Rule Count - Fraud Linked] )` | #,0 |
-| `Alert Rule Cumulative %` | `VAR CurrentRule = SELECTEDVALUE(Rule[Rule Name]) VAR CurrentCount = [Alert Rule Count] VAR TotalAllRules = SUMX(ALL(Rule), [Alert Rule Count]) VAR CumulativeCount = SUMX( FILTER( ALL(Rule), VAR ThisCount = [Alert Rule Count] RETURN ThisCount > CurrentCount \\|\\| (ThisCount = CurrentCount && Rule[Rule Name] <= CurrentRule) ), [Alert Rule Count] ) RETURN DIVIDE(CumulativeCount, TotalAllRules)` | 0.0% |
 
 ### `dim_account`
-
-Account dimension used to relate the fact tables (all relationships run on the beneficiary account key). 2,722,362 rows at last refresh.
 
 | Column | Type | Note |
 |---|---|---|
 | `beneficiary_account` | string |  |
 
-### `fct_aml_transaction_alerts`
 
-One row per AML alert on a PaySim transaction (3,164,056 rows). Carries rule-trigger flags, alert risk level, AED amount and the simulated monitoring date.
+### `fct_alert_funnel`
+
+| Column | Type | Note |
+|---|---|---|
+| `sort_order` | int64 |  |
+| `stage` | string |  |
+| `value_source` | string |  |
+| `alerts` | int64 |  |
+| `share_of_transactions_pct` | double |  |
+| `fraud_hits` | int64 |  |
+| `precision_pct` | double |  |
+| `recall_pct` | double |  |
+| `lift` | double |  |
+
+
+### `fct_aml_transaction_alerts`
 
 | Column | Type | Note |
 |---|---|---|
@@ -66,13 +80,10 @@ One row per AML alert on a PaySim transaction (3,164,056 rows). Carries rule-tri
 | `rule_high_value` | int64 |  |
 | `rule_high_risk_transaction_type` | int64 |  |
 | `rule_balance_depletion` | int64 |  |
-| `rule_balance_inconsistency` | int64 |  |
-| `rule_fraud_linked` | int64 |  |
-| `rule_high_value_high_risk` | int64 |  |
 | `alert_risk_level` | string |  |
 | `rules_triggered` | int64 |  |
-| `Monitoring Day` | int64 | calculated: `ROUNDUP(fct_aml_transaction_alerts[step] / 24, 0)` (1-based simulated day) |
-| `Monitoring Date` | dateTime | calculated: `DATE(2026, 8, 1) + [Monitoring Day] - 1`; format dd-MMM-yyyy; **simulated date** |
+| `Monitoring Day` |  | calculated: `ROUNDUP(fct_aml_transaction_alerts[step] / 24, 0)` |
+| `Monitoring Date` |  | calculated: ```` DATE(2026, 8, 1) + fct_aml_transaction_alerts[Monitoring Day] - 1 isDefault relationship: 630fb487-50c4-4e92-8864-a7f2fad6bec7 defaultHierarchy: LocalDateTable_0f77484f-51dc-4bd9-ad38-cbbadfa28e65.'Date Hierarchy'` |
 
 | Measure | DAX | Format |
 |---|---|---|
@@ -83,15 +94,11 @@ One row per AML alert on a PaySim transaction (3,164,056 rows). Carries rule-tri
 | `Monitored Transactions` | `COUNTROWS('stg_paysim_transactions')` | #,0 |
 | `High Alerts` | `CALCULATE([Total Alerts], fct_aml_transaction_alerts[alert_risk_level] = "HIGH")` | #,0 |
 | `Medium Alerts` | `CALCULATE([Total Alerts], fct_aml_transaction_alerts[alert_risk_level] = "MEDIUM")` | #,0 |
-| `Alert Rule Count - Balance Inconsistency` | `SUM(fct_aml_transaction_alerts[rule_balance_inconsistency])` | #,0 |
 | `Alert Rule Count - High Value` | `SUM(fct_aml_transaction_alerts[rule_high_value])` | #,0 |
 | `Alert Rule Count - High Risk Type` | `SUM(fct_aml_transaction_alerts[rule_high_risk_transaction_type])` | #,0 |
 | `Alert Rule Count - Balance Depletion` | `SUM(fct_aml_transaction_alerts[rule_balance_depletion])` | #,0 |
-| `Alert Rule Count - Fraud Linked` | `SUM(fct_aml_transaction_alerts[rule_fraud_linked])` | #,0 |
 
 ### `fct_dormant_reactivation`
-
-One row per beneficiary transaction record (2,260,844 records, not distinct accounts). Carries a dormant-reactivation flag (75,409 records) and a modelled proliferation-financing proxy flag (64,459 records, a subset of the dormant flag).
 
 | Column | Type | Note |
 |---|---|---|
@@ -111,13 +118,11 @@ One row per beneficiary transaction record (2,260,844 records, not distinct acco
 
 ### `fct_ml_aml_scores`
 
-Random Forest scores and risk tiers for 590,540 IEEE-CIS transactions (separate population from the PaySim alerts).
-
 | Column | Type | Note |
 |---|---|---|
 | `transaction_id` | int64 |  |
 | `ml_fraud_score` | double |  |
-| `ml_risk_tier` | string | High at score 0.70 or above, Medium at 0.40 to below 0.70, Low below 0.40 (project-defined cut-offs) |
+| `ml_risk_tier` | string |  |
 
 | Measure | DAX | Format |
 |---|---|---|
@@ -127,9 +132,18 @@ Random Forest scores and risk tiers for 590,540 IEEE-CIS transactions (separate 
 | `ML Scored Transactions` | `COUNTROWS(fct_ml_aml_scores)` | #,0 |
 | `Avg ML Fraud Score` | `AVERAGE(fct_ml_aml_scores[ml_fraud_score])` |  |
 
-### `fct_regulatory_flags`
+### `fct_out_of_time_stability`
 
-STR-candidate population (2,369,998 rows): every row is a modelled STR candidate; 189,460 also carry the modelled VARA-related proxy flag.
+| Column | Type | Note |
+|---|---|---|
+| `period` | string |  |
+| `tier` | string |  |
+| `n` | int64 |  |
+| `fraud` | int64 |  |
+| `fraud_rate_pct` | double |  |
+
+
+### `fct_regulatory_flags`
 
 | Column | Type | Note |
 |---|---|---|
@@ -140,20 +154,32 @@ STR-candidate population (2,369,998 rows): every row is a modelled STR candidate
 | `beneficiary_account` | string |  |
 | `alert_risk_level` | string |  |
 | `aml_risk_score` | int64 |  |
-| `regulation_reference` | string |  |
-| `goaml_str_candidate` | boolean |  |
-| `vara_virtual_asset_flag` | boolean | Simulated proxy: 8% random assignment among CASH_OUT and TRANSFER rows; changes if the dbt model is rebuilt |
+| `high_priority_review_flag` | boolean |  |
 
 | Measure | DAX | Format |
 |---|---|---|
-| `Total STR Candidates` | `CALCULATE(COUNTROWS(fct_regulatory_flags), fct_regulatory_flags[goaml_str_candidate] = TRUE)` | 0 |
-| `VARA Flagged Txns` | `CALCULATE(COUNTROWS(fct_regulatory_flags), fct_regulatory_flags[vara_virtual_asset_flag] = TRUE)` | 0 |
-| `VARA Exposure AED` | `CALCULATE(SUMX(fct_regulatory_flags, fct_regulatory_flags[amount] * 3.67), fct_regulatory_flags[vara_virtual_asset_flag] = TRUE)` |  |
+| `High-Priority Review Queue` | `COUNTROWS(fct_regulatory_flags)` | 0 |
 | `Regulatory Exposure AED` | `SUMX(fct_regulatory_flags, fct_regulatory_flags[amount] * 3.67)` |  |
+| `Review Queue Transfers` | `CALCULATE([High-Priority Review Queue], fct_regulatory_flags[transaction_type] = "TRANSFER")` | #,0 |
+
+### `fct_rule_performance`
+
+| Column | Type | Note |
+|---|---|---|
+| `rule_name` | string |  |
+| `rule_role` | string |  |
+| `sort_order` | int64 |  |
+| `trigger_volume` | int64 |  |
+| `share_of_transactions_pct` | double |  |
+| `fraud_hits` | int64 |  |
+| `precision_pct` | double |  |
+| `recall_pct` | double |  |
+| `lift` | double |  |
+| `overlap_rows` | int64 |  |
+| `marginal_fraud_hits` | int64 |  |
+
 
 ### `fct_structuring_alerts`
-
-One row per eligible beneficiary-day: CASH_OUT/TRANSFER transactions grouped by beneficiary and simulated day (`step / 24`) with at least three transactions (177,081 rows). `is_structuring_flag` is FALSE on every row under the current rule.
 
 | Column | Type | Note |
 |---|---|---|
@@ -164,15 +190,15 @@ One row per eligible beneficiary-day: CASH_OUT/TRANSFER transactions grouped by 
 | `total_aed` | double |  |
 | `is_structuring_flag` | boolean |  |
 | `rule_reference` | string |  |
+| `max_txn_aed` | double |  |
 
 | Measure | DAX | Format |
 |---|---|---|
 | `Structuring Alerts` | `COUNTROWS(fct_structuring_alerts)` | #,0 |
 | `Structuring Records` | `COUNTROWS(fct_structuring_alerts)` | 0 |
+| `Structuring Flagged Days` | `CALCULATE(COUNTROWS(fct_structuring_alerts), fct_structuring_alerts[is_structuring_flag] = TRUE)` | #,0 |
 
 ### `fct_velocity_anomalies`
-
-One row per beneficiary account-day (4,679,385 rows); 2,534 are flagged as velocity anomalies.
 
 | Column | Type | Note |
 |---|---|---|
@@ -190,8 +216,6 @@ One row per beneficiary account-day (4,679,385 rows); 2,534 are flagged as veloc
 | `Avg Z-Score (Flagged)` | `CALCULATE(AVERAGE(fct_velocity_anomalies[z_score]), fct_velocity_anomalies[is_velocity_anomaly] = TRUE)` |  |
 
 ### `int_paysim_aml_rules`
-
-Intermediate rule-evaluation table at monitored-transaction level (before alerting).
 
 | Column | Type | Note |
 |---|---|---|
@@ -212,9 +236,6 @@ Intermediate rule-evaluation table at monitored-transaction level (before alerti
 | `rule_high_value` | int64 |  |
 | `rule_high_risk_transaction_type` | int64 |  |
 | `rule_balance_depletion` | int64 |  |
-| `rule_balance_inconsistency` | int64 |  |
-| `rule_fraud_linked` | int64 |  |
-| `rule_high_value_high_risk` | int64 |  |
 | `aml_risk_score` | int64 |  |
 
 | Measure | DAX | Format |
@@ -222,12 +243,47 @@ Intermediate rule-evaluation table at monitored-transaction level (before alerti
 | `Rule High Value Triggers` | `SUM(int_paysim_aml_rules[rule_high_value])` | 0 |
 | `Rule High Risk Type Triggers` | `SUM(int_paysim_aml_rules[rule_high_risk_transaction_type])` | 0 |
 | `Rule Balance Depletion Triggers` | `SUM(int_paysim_aml_rules[rule_balance_depletion])` | 0 |
-| `Rule Balance Inconsistency Triggers` | `SUM(int_paysim_aml_rules[rule_balance_inconsistency])` | 0 |
-| `Rule Fraud Linked Triggers` | `SUM(int_paysim_aml_rules[rule_fraud_linked])` | 0 |
+
+### `LocalDateTable_0f40c371-1715-4cf1-9cc6-82b972392260`
+
+| Column | Type | Note |
+|---|---|---|
+| `Date` | dateTime |  |
+| `Year` | int64 | calculated: `YEAR([Date])` |
+| `MonthNo` | int64 | calculated: `MONTH([Date])` |
+| `Month` | string | calculated: `FORMAT([Date], "MMMM")` |
+| `QuarterNo` | int64 | calculated: `INT(([MonthNo] + 2) / 3)` |
+| `Quarter` | string | calculated: `"Qtr " & [QuarterNo]` |
+| `Day` | int64 | calculated: `DAY([Date]) hierarchy 'Date Hierarchy' level Year column: Year level Quarter column: Quarter level Month column: Month level Day column: Day` |
+
+
+### `LocalDateTable_0f77484f-51dc-4bd9-ad38-cbbadfa28e65`
+
+| Column | Type | Note |
+|---|---|---|
+| `Date` | dateTime |  |
+| `Year` | int64 | calculated: `YEAR([Date])` |
+| `MonthNo` | int64 | calculated: `MONTH([Date])` |
+| `Month` | string | calculated: `FORMAT([Date], "MMMM")` |
+| `QuarterNo` | int64 | calculated: `INT(([MonthNo] + 2) / 3)` |
+| `Quarter` | string | calculated: `"Qtr " & [QuarterNo]` |
+| `Day` | int64 | calculated: `DAY([Date]) hierarchy 'Date Hierarchy' level Year column: Year level Quarter column: Quarter level Month column: Month level Day column: Day` |
+
+
+### `Rule`
+
+| Column | Type | Note |
+|---|---|---|
+| `Rule Name` |  |  |
+
+| Measure | DAX | Format |
+|---|---|---|
+| `Rule Alert Count` | `SWITCH( SELECTEDVALUE(Rule[Rule Name]), "High Value", [Rule High Value Triggers], "High Risk Type", [Rule High Risk Type Triggers], "Balance Depletion", [Rule Balance Depletion Triggers] )` | 0 |
+| `Rule Cumulative %` | `VAR CurrentRuleCount = [Rule Alert Count] VAR TotalAllRules = SUMX(ALL(Rule), [Rule Alert Count]) VAR CumulativeCount = SUMX( FILTER(ALL(Rule), [Rule Alert Count] >= CurrentRuleCount), [Rule Alert Count] ) RETURN DIVIDE(CumulativeCount, TotalAllRules)` |  |
+| `Alert Rule Count` | `SWITCH( SELECTEDVALUE(Rule[Rule Name]), "High Value", [Alert Rule Count - High Value], "High Risk Type", [Alert Rule Count - High Risk Type], "Balance Depletion", [Alert Rule Count - Balance Depletion] )` | #,0 |
+| `Alert Rule Cumulative %` | `VAR CurrentRule = SELECTEDVALUE(Rule[Rule Name]) VAR CurrentCount = [Alert Rule Count] VAR TotalAllRules = SUMX(ALL(Rule), [Alert Rule Count]) VAR CumulativeCount = SUMX( FILTER( ALL(Rule), VAR ThisCount = [Alert Rule Count] RETURN ThisCount > CurrentCount \|\| (ThisCount = CurrentCount && Rule[Rule Name] <= CurrentRule) ), [Alert Rule Count] ) RETURN DIVIDE(CumulativeCount, TotalAllRules)` | 0.0% |
 
 ### `stg_ieee_fraud_transactions`
-
-Staging table for the IEEE-CIS card-fraud dataset used by the ML model.
 
 | Column | Type | Note |
 |---|---|---|
@@ -240,9 +296,8 @@ Staging table for the IEEE-CIS card-fraud dataset used by the ML model.
 | `card3` | double |  |
 | `card4` | string |  |
 
-### `stg_paysim_transactions`
 
-Staging table for the PaySim transactions (6,362,620 monitored transactions).
+### `stg_paysim_transactions`
 
 | Column | Type | Note |
 |---|---|---|
@@ -254,6 +309,7 @@ Staging table for the PaySim transactions (6,362,620 monitored transactions).
 | `originator_balance_after` | double |  |
 | `beneficiary_account` | string |  |
 | `is_fraud` | int64 |  |
+
 
 ## Relationships
 
@@ -269,12 +325,10 @@ Staging table for the PaySim transactions (6,362,620 monitored transactions).
 | `fct_velocity_anomalies.beneficiary_account` | `dim_account.beneficiary_account` | bothDirections | true |
 | `fct_aml_transaction_alerts.'Monitoring Date'` | `LocalDateTable_0f77484f-51dc-4bd9-ad38-cbbadfa28e65.Date` | single | true |
 
-All fact-to-`dim_account` relationships are bidirectional by design. As a result, slicers bound to the alert table reach other fact tables at account level; the report therefore blocks the Risk Level, Transaction Type and Monitoring Period slicers from visuals whose tables have no matching field (see README, *Filter behaviour*).
-
 ## Business-rule values
 
-- `regulation_reference` (in `fct_regulatory_flags`) has three values: Balance_Inconsistency (2,308,905), Balance_Depletion (60,982), Fraud_Linked (111). They are project rule categories with an illustrative association to Federal Decree-Law No. 10 of 2025, not article-level mappings.
-- `alert_risk_level`: CRITICAL, HIGH, MEDIUM. STR candidates contain CRITICAL and HIGH only.
-- `ml_risk_tier`: High, Medium, Low (model-generated tiers over the full scored population).
-- `transaction_type`: PaySim types; VARA-related proxy flags occur on CASH_OUT and TRANSFER only (random 8% assignment).
-- `Monitoring Date` = 1 Aug 2026 + `Monitoring Day` − 1, where Monitoring Day = ROUNDUP(step / 24). Dates are simulated, not real transaction dates.
+- `alert_risk_level`: CRITICAL (score 55+) and HIGH (35-54). The high-priority review queue is the CRITICAL alerts (`high_priority_review_flag`).
+- Score = 15 outbound type + 20 High Value (raw amount 500,000 or more) + 20 Balance Depletion. Balance inconsistency and full-drain reconciling are diagnostics and are not scored.
+- `ml_risk_tier`: High (0.70+), Medium (0.40 to below 0.70), Low (below 0.40); project-defined cut-offs on model scores for the separate IEEE-CIS population.
+- `Monitoring Date` = 1 Aug 2026 + Monitoring Day - 1, where Monitoring Day = ROUNDUP(step / 24). Dates are simulated.
+- Rule-trigger counts overlap and must not be summed as unique alerts.

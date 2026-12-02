@@ -31,7 +31,7 @@
                                                                                              {
                                                                                                  "textRuns":  [
                                                                                                                   {
-                                                                                                                      "value":  "1.34M alerts were generated; 157,979 CRITICAL alerts (11.8% of alerts) form the high-priority review queue, a prioritised analyst-review population rather than an STR filing population. Counts are full-portfolio totals on synthetic PaySim data; the random VARA proxy was removed.",
+                                                                                                                      "value":  "1.34M alerts were generated; 157,979 CRITICAL alerts (11.8% of alerts) form the high-priority review queue, a prioritised analyst-review population rather than an STR filing population. Counts are full-portfolio totals on synthetic PaySim data; the random virtual-asset proxy was removed.",
                                                                                                                       "textStyle":  {
                                                                                                                                         "fontFamily":  "Segoe UI",
                                                                                                                                         "fontSize":  "11pt",

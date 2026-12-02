@@ -55,7 +55,7 @@
                                                                                                                                     }
                                                                                                                   },
                                                                                                                   {
-                                                                                                                      "value":  "The PaySim fraud label is used for evaluation only. A fraud-linked rule and a balance-inconsistency rule were removed from the score, and the random VARA proxy was removed. The full-drain pattern reflects how PaySim injects fraud and is kept as a diagnostic, not an alert rule.\n",
+                                                                                                                      "value":  "The PaySim fraud label is used for evaluation only. A fraud-linked rule and a balance-inconsistency rule were removed from the score, and the random virtual-asset proxy was removed. The full-drain pattern reflects how PaySim injects fraud and is kept as a diagnostic, not an alert rule.\n",
                                                                                                                       "textStyle":  {
                                                                                                                                         "fontFamily":  "Segoe UI",
                                                                                                                                         "fontSize":  "11pt",
