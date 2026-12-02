@@ -25,9 +25,7 @@ ref table fct_velocity_anomalies
 ref table dim_account
 ref table fct_rule_performance
 ref table fct_alert_funnel
-ref table fct_out_of_time_stability
-ref table fct_ml_threshold_analysis
-ref table fct_ml_score_distribution
+ref table fct_out_of_time_stability
 ref table DateTableTemplate_4315f356-b82c-47dd-a7da-5272d186275f
 ref table LocalDateTable_0f40c371-1715-4cf1-9cc6-82b972392260
 ref table Rule
