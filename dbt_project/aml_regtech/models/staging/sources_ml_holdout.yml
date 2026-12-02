@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: raw_ml_holdout
+    schema: raw
+    tables:
+      - name: ml_holdout_thresholds
+      - name: ml_holdout_score_distribution
+      - name: ml_model_run
