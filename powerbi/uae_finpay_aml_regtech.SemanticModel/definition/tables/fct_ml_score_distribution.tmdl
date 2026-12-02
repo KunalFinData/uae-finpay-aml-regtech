@@ -1,0 +1,65 @@
+table fct_ml_score_distribution
+	lineageTag: c50bf420-df90-4ea3-8e9d-11231bdf6ede
+
+	column bin_lower
+		dataType: double
+		lineageTag: 51d76704-e7ce-4332-8131-f6bf15460445
+		summarizeBy: none
+		sourceColumn: bin_lower
+
+		annotation SummarizationSetBy = Automatic
+
+	column bin_upper
+		dataType: double
+		lineageTag: 7ddf4bfb-07d5-4d42-bed8-e5e4e2cded67
+		summarizeBy: none
+		sourceColumn: bin_upper
+
+		annotation SummarizationSetBy = Automatic
+
+	column nonfraud_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 03e4d05c-e136-492c-be3e-dd0463f1eb86
+		summarizeBy: sum
+		sourceColumn: nonfraud_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud_count
+		dataType: int64
+		formatString: 0
+		lineageTag: ca4c942c-acdf-4771-8a29-576e4d2a8d96
+		summarizeBy: sum
+		sourceColumn: fraud_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_count
+		dataType: int64
+		formatString: 0
+		lineageTag: a4c77c56-eadc-4ed3-a4db-03a8908687f4
+		summarizeBy: sum
+		sourceColumn: total_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column holdout_fraud_rate_pct
+		dataType: double
+		lineageTag: 265c850d-57cc-4b55-9489-13b61a19ad62
+		summarizeBy: none
+		sourceColumn: holdout_fraud_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_ml_score_distribution = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml_db"),
+				    dbt_dev_fct_ml_score_distribution = Source{[Schema="dbt_dev",Item="fct_ml_score_distribution"]}[Data],
+				    Typed = Table.TransformColumnTypes(dbt_dev_fct_ml_score_distribution, { {"bin_lower", type number}, {"bin_upper", type number}, {"holdout_fraud_rate_pct", type number} })
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
