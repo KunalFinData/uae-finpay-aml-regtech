@@ -17,4 +17,4 @@ select 'high_value_volume' from p, a where p.rule_name = 'High Value' and p.trig
 union all
 select 'depletion_volume' from p, a where p.rule_name = 'Balance Depletion' and p.trigger_volume <> a.dep
 union all
-select 'funnel_alerts' from f, a where f.stage = 'v6 all alerts' and f.alerts <> a.n
+select 'funnel_alerts' from f, a where f.stage = 'Recalibrated: all alerts' and f.alerts <> a.n
