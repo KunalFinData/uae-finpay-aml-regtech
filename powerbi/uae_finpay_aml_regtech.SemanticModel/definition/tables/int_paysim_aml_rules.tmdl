@@ -13,14 +13,6 @@ table int_paysim_aml_rules
 		formatString: 0
 		lineageTag: d451765a-33bc-477c-95e1-e6abbaeaa60f
 
-	measure 'Rule Balance Inconsistency Triggers' = SUM(int_paysim_aml_rules[rule_balance_inconsistency])
-		formatString: 0
-		lineageTag: 79868a48-8e9e-46dd-bfa6-42bd2043dccb
-
-	measure 'Rule Fraud Linked Triggers' = SUM(int_paysim_aml_rules[rule_fraud_linked])
-		formatString: 0
-		lineageTag: 8434e494-48f6-43b2-b239-009b099177f9
-
 	column step
 		dataType: int64
 		formatString: 0
@@ -171,33 +163,6 @@ table int_paysim_aml_rules
 		lineageTag: 06aeb895-e552-4375-9278-0937ab43b38e
 		summarizeBy: sum
 		sourceColumn: rule_balance_depletion
-
-		annotation SummarizationSetBy = Automatic
-
-	column rule_balance_inconsistency
-		dataType: int64
-		formatString: 0
-		lineageTag: 660cd1bd-12e2-4b15-b8c8-d2b18fda6917
-		summarizeBy: sum
-		sourceColumn: rule_balance_inconsistency
-
-		annotation SummarizationSetBy = Automatic
-
-	column rule_fraud_linked
-		dataType: int64
-		formatString: 0
-		lineageTag: 41ced3c4-af67-4aaa-908b-278e34849c6e
-		summarizeBy: sum
-		sourceColumn: rule_fraud_linked
-
-		annotation SummarizationSetBy = Automatic
-
-	column rule_high_value_high_risk
-		dataType: int64
-		formatString: 0
-		lineageTag: e324de71-2bae-471e-b0c9-2ecd1e12ac2b
-		summarizeBy: sum
-		sourceColumn: rule_high_value_high_risk
 
 		annotation SummarizationSetBy = Automatic
 

@@ -1,259 +1,259 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
-  "name": "c18d4217a7c240028fbe",
-  "position": {
-    "x": 1280,
-    "y": 224,
-    "z": 2002,
-    "height": 144,
-    "width": 592,
-    "tabOrder": 2002
-  },
-  "visual": {
-    "visualType": "STANDALONEdeneb7E15AEF80B9E4D4F8E12924291ECE89A",
-    "query": {
-      "queryState": {
-        "dataset": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fct_regulatory_flags"
-                    }
-                  },
-                  "Property": "Total STR Candidates"
-                }
-              },
-              "queryRef": "fct_regulatory_flags.Total STR Candidates",
-              "nativeQueryRef": "Total STR Candidates"
-            }
-          ]
-        }
-      }
-    },
-    "objects": {
-      "vega": [
-        {
-          "properties": {
-            "provider": {
-              "expr": {
-                "Literal": {
-                  "Value": "'vegaLite'"
-                }
-              }
-            },
-            "version": {
-              "expr": {
-                "Literal": {
-                  "Value": "'6.4.1'"
-                }
-              }
-            },
-            "jsonSpec": {
-              "expr": {
-                "Literal": {
-                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":0,\"transform\":[{\"calculate\":\"isValid(datum['Total STR Candidates']) ? format(datum['Total STR Candidates'], ',') : '-'\",\"as\":\"v\"}],\"layer\":[{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 13*sc)\"},\"fontWeight\":600,\"color\":\"#4B5A70\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"18*sc\"}},\"text\":{\"value\":\"STR Candidate Population\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 42*sc)\"},\"fontWeight\":600,\"color\":\"#0F2747\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"50*sc\"}},\"text\":{\"field\":\"v\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"bottom\",\"fontSize\":{\"expr\":\"max(7, 11.5*sc)\"},\"fontWeight\":400,\"color\":\"#6B7280\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"height - 16*sc\"}},\"text\":{\"value\":\"Pending validation \\u2014 full population\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"},\"params\":[{\"name\":\"sc\",\"expr\":\"height/144\"}]}'"
-                }
-              }
-            },
-            "jsonConfig": {
-              "expr": {
-                "Literal": {
-                  "Value": "'{\"autosize\":{\"contains\":\"padding\",\"type\":\"fit\"}}'"
-                }
-              }
-            },
-            "renderMode": {
-              "expr": {
-                "Literal": {
-                  "Value": "'svg'"
-                }
-              }
-            },
-            "enableTooltips": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "enableContextMenu": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "enableSelection": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "enableHighlight": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
-      "background": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "border": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D9E0EA'"
-                    }
-                  }
-                }
-              }
-            },
-            "radius": {
-              "expr": {
-                "Literal": {
-                  "Value": "6D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "visualHeader": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "dropShadow": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "preset": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Custom'"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Outer'"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#0F2747'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "88D"
-                }
-              }
-            },
-            "shadowBlur": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            },
-            "shadowSpread": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "angle": {
-              "expr": {
-                "Literal": {
-                  "Value": "90D"
-                }
-              }
-            },
-            "shadowDistance": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true
-  }
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+    "name":  "c18d4217a7c240028fbe",
+    "position":  {
+                     "x":  1280,
+                     "y":  224,
+                     "z":  2002,
+                     "height":  144,
+                     "width":  592,
+                     "tabOrder":  2002
+                 },
+    "visual":  {
+                   "visualType":  "STANDALONEdeneb7E15AEF80B9E4D4F8E12924291ECE89A",
+                   "query":  {
+                                 "queryState":  {
+                                                    "dataset":  {
+                                                                    "projections":  [
+                                                                                        {
+                                                                                            "field":  {
+                                                                                                          "Measure":  {
+                                                                                                                          "Expression":  {
+                                                                                                                                             "SourceRef":  {
+                                                                                                                                                               "Entity":  "fct_regulatory_flags"
+                                                                                                                                                           }
+                                                                                                                                         },
+                                                                                                                          "Property":  "High-Priority Review Queue"
+                                                                                                                      }
+                                                                                                      },
+                                                                                            "queryRef":  "fct_regulatory_flags.High-Priority Review Queue",
+                                                                                            "nativeQueryRef":  "High-Priority Review Queue"
+                                                                                        }
+                                                                                    ]
+                                                                }
+                                                }
+                             },
+                   "objects":  {
+                                   "vega":  [
+                                                {
+                                                    "properties":  {
+                                                                       "provider":  {
+                                                                                        "expr":  {
+                                                                                                     "Literal":  {
+                                                                                                                     "Value":  "\u0027vegaLite\u0027"
+                                                                                                                 }
+                                                                                                 }
+                                                                                    },
+                                                                       "version":  {
+                                                                                       "expr":  {
+                                                                                                    "Literal":  {
+                                                                                                                    "Value":  "\u00276.4.1\u0027"
+                                                                                                                }
+                                                                                                }
+                                                                                   },
+                                                                       "jsonSpec":  {
+                                                                                        "expr":  {
+                                                                                                     "Literal":  {
+                                                                                                                     "Value":  "\u0027{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":0,\"transform\":[{\"calculate\":\"isValid(datum[\u0027High-Priority Review Queue\u0027]) ? format(datum[\u0027High-Priority Review Queue\u0027], \u0027,\u0027) : \u0027-\u0027\",\"as\":\"v\"}],\"layer\":[{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 13*sc)\"},\"fontWeight\":600,\"color\":\"#4B5A70\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"18*sc\"}},\"text\":{\"value\":\"High-Priority Review Queue\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 42*sc)\"},\"fontWeight\":600,\"color\":\"#0F2747\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"50*sc\"}},\"text\":{\"field\":\"v\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"bottom\",\"fontSize\":{\"expr\":\"max(7, 11.5*sc)\"},\"fontWeight\":400,\"color\":\"#6B7280\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"height - 16*sc\"}},\"text\":{\"value\":\"CRITICAL alerts - analyst review queue\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"},\"params\":[{\"name\":\"sc\",\"expr\":\"height/144\"}]}\u0027"
+                                                                                                                 }
+                                                                                                 }
+                                                                                    },
+                                                                       "jsonConfig":  {
+                                                                                          "expr":  {
+                                                                                                       "Literal":  {
+                                                                                                                       "Value":  "\u0027{\"autosize\":{\"contains\":\"padding\",\"type\":\"fit\"}}\u0027"
+                                                                                                                   }
+                                                                                                   }
+                                                                                      },
+                                                                       "renderMode":  {
+                                                                                          "expr":  {
+                                                                                                       "Literal":  {
+                                                                                                                       "Value":  "\u0027svg\u0027"
+                                                                                                                   }
+                                                                                                   }
+                                                                                      },
+                                                                       "enableTooltips":  {
+                                                                                              "expr":  {
+                                                                                                           "Literal":  {
+                                                                                                                           "Value":  "false"
+                                                                                                                       }
+                                                                                                       }
+                                                                                          },
+                                                                       "enableContextMenu":  {
+                                                                                                 "expr":  {
+                                                                                                              "Literal":  {
+                                                                                                                              "Value":  "false"
+                                                                                                                          }
+                                                                                                          }
+                                                                                             },
+                                                                       "enableSelection":  {
+                                                                                               "expr":  {
+                                                                                                            "Literal":  {
+                                                                                                                            "Value":  "false"
+                                                                                                                        }
+                                                                                                        }
+                                                                                           },
+                                                                       "enableHighlight":  {
+                                                                                               "expr":  {
+                                                                                                            "Literal":  {
+                                                                                                                            "Value":  "false"
+                                                                                                                        }
+                                                                                                        }
+                                                                                           }
+                                                                   }
+                                                }
+                                            ]
+                               },
+                   "visualContainerObjects":  {
+                                                  "background":  [
+                                                                     {
+                                                                         "properties":  {
+                                                                                            "show":  {
+                                                                                                         "expr":  {
+                                                                                                                      "Literal":  {
+                                                                                                                                      "Value":  "true"
+                                                                                                                                  }
+                                                                                                                  }
+                                                                                                     },
+                                                                                            "color":  {
+                                                                                                          "solid":  {
+                                                                                                                        "color":  {
+                                                                                                                                      "expr":  {
+                                                                                                                                                   "Literal":  {
+                                                                                                                                                                   "Value":  "\u0027#FFFFFF\u0027"
+                                                                                                                                                               }
+                                                                                                                                               }
+                                                                                                                                  }
+                                                                                                                    }
+                                                                                                      },
+                                                                                            "transparency":  {
+                                                                                                                 "expr":  {
+                                                                                                                              "Literal":  {
+                                                                                                                                              "Value":  "0D"
+                                                                                                                                          }
+                                                                                                                          }
+                                                                                                             }
+                                                                                        }
+                                                                     }
+                                                                 ],
+                                                  "border":  [
+                                                                 {
+                                                                     "properties":  {
+                                                                                        "show":  {
+                                                                                                     "expr":  {
+                                                                                                                  "Literal":  {
+                                                                                                                                  "Value":  "true"
+                                                                                                                              }
+                                                                                                              }
+                                                                                                 },
+                                                                                        "color":  {
+                                                                                                      "solid":  {
+                                                                                                                    "color":  {
+                                                                                                                                  "expr":  {
+                                                                                                                                               "Literal":  {
+                                                                                                                                                               "Value":  "\u0027#D9E0EA\u0027"
+                                                                                                                                                           }
+                                                                                                                                           }
+                                                                                                                              }
+                                                                                                                }
+                                                                                                  },
+                                                                                        "radius":  {
+                                                                                                       "expr":  {
+                                                                                                                    "Literal":  {
+                                                                                                                                    "Value":  "6D"
+                                                                                                                                }
+                                                                                                                }
+                                                                                                   }
+                                                                                    }
+                                                                 }
+                                                             ],
+                                                  "visualHeader":  [
+                                                                       {
+                                                                           "properties":  {
+                                                                                              "show":  {
+                                                                                                           "expr":  {
+                                                                                                                        "Literal":  {
+                                                                                                                                        "Value":  "false"
+                                                                                                                                    }
+                                                                                                                    }
+                                                                                                       }
+                                                                                          }
+                                                                       }
+                                                                   ],
+                                                  "dropShadow":  [
+                                                                     {
+                                                                         "properties":  {
+                                                                                            "show":  {
+                                                                                                         "expr":  {
+                                                                                                                      "Literal":  {
+                                                                                                                                      "Value":  "true"
+                                                                                                                                  }
+                                                                                                                  }
+                                                                                                     },
+                                                                                            "preset":  {
+                                                                                                           "expr":  {
+                                                                                                                        "Literal":  {
+                                                                                                                                        "Value":  "\u0027Custom\u0027"
+                                                                                                                                    }
+                                                                                                                    }
+                                                                                                       },
+                                                                                            "position":  {
+                                                                                                             "expr":  {
+                                                                                                                          "Literal":  {
+                                                                                                                                          "Value":  "\u0027Outer\u0027"
+                                                                                                                                      }
+                                                                                                                      }
+                                                                                                         },
+                                                                                            "color":  {
+                                                                                                          "solid":  {
+                                                                                                                        "color":  {
+                                                                                                                                      "expr":  {
+                                                                                                                                                   "Literal":  {
+                                                                                                                                                                   "Value":  "\u0027#0F2747\u0027"
+                                                                                                                                                               }
+                                                                                                                                               }
+                                                                                                                                  }
+                                                                                                                    }
+                                                                                                      },
+                                                                                            "transparency":  {
+                                                                                                                 "expr":  {
+                                                                                                                              "Literal":  {
+                                                                                                                                              "Value":  "88D"
+                                                                                                                                          }
+                                                                                                                          }
+                                                                                                             },
+                                                                                            "shadowBlur":  {
+                                                                                                               "expr":  {
+                                                                                                                            "Literal":  {
+                                                                                                                                            "Value":  "10D"
+                                                                                                                                        }
+                                                                                                                        }
+                                                                                                           },
+                                                                                            "shadowSpread":  {
+                                                                                                                 "expr":  {
+                                                                                                                              "Literal":  {
+                                                                                                                                              "Value":  "0D"
+                                                                                                                                          }
+                                                                                                                          }
+                                                                                                             },
+                                                                                            "angle":  {
+                                                                                                          "expr":  {
+                                                                                                                       "Literal":  {
+                                                                                                                                       "Value":  "90D"
+                                                                                                                                   }
+                                                                                                                   }
+                                                                                                      },
+                                                                                            "shadowDistance":  {
+                                                                                                                   "expr":  {
+                                                                                                                                "Literal":  {
+                                                                                                                                                "Value":  "2D"
+                                                                                                                                            }
+                                                                                                                            }
+                                                                                                               }
+                                                                                        }
+                                                                     }
+                                                                 ]
+                                              },
+                   "drillFilterOtherVisuals":  true
+               }
 }

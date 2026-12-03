@@ -5,27 +5,23 @@ models:
   - name: stg_paysim_transactions
     description: "Cleaned PaySim transaction data used for AML monitoring."
     columns:
-
       - name: step
         tests:
           - not_null
-
       - name: transaction_type
         tests:
           - not_null
-
+          - accepted_values:
+              values: ['CASH_IN', 'CASH_OUT', 'DEBIT', 'PAYMENT', 'TRANSFER']
       - name: amount
         tests:
           - not_null
-
       - name: originator_account
         tests:
           - not_null
-
       - name: beneficiary_account
         tests:
           - not_null
-
       - name: is_fraud
         tests:
           - not_null
@@ -33,39 +29,107 @@ models:
   - name: stg_ieee_fraud_transactions
     description: "Cleaned IEEE-CIS fraud transaction data."
     columns:
-
       - name: transaction_id
         tests:
           - not_null
           - unique
-
       - name: transaction_amount
         tests:
           - not_null
-
       - name: is_fraud
         tests:
           - not_null
 
   - name: int_paysim_transaction_features
-    description: "Derived transaction behaviour and risk indicators."
+    description: "Derived transaction behaviour indicators. is_high_value uses a raw PaySim amount of 500,000 (AED 1,835,000 at the fixed 3.67 rate)."
 
   - name: int_paysim_aml_rules
-    description: "Explainable AML rules and risk scoring."
+    description: "Transparent AML rules and score (15 outbound type + 20 high value + 20 depletion). The PaySim fraud label is carried for evaluation only; balance inconsistency and full drain are diagnostics and are not scored."
 
   - name: fct_aml_transaction_alerts
-    description: "Final AML transaction alert fact table."
-
+    description: "AML transaction alerts: aml_risk_score >= 35. CRITICAL >= 55, HIGH 35 to 54."
     columns:
-
       - name: aml_risk_score
         tests:
           - not_null
-
       - name: alert_risk_level
         tests:
           - not_null
-
+          - accepted_values:
+              values: ['CRITICAL', 'HIGH']
+      - name: transaction_type
+        tests:
+          - accepted_values:
+              values: ['CASH_OUT', 'TRANSFER']
       - name: rules_triggered
         tests:
           - not_null
+      - name: beneficiary_account
+        tests:
+          - relationships:
+              to: ref('dim_account')
+              field: beneficiary_account
+
+  - name: fct_regulatory_flags
+    description: "High-priority review queue: CRITICAL alerts. A prioritised analyst-review population, not an STR filing population."
+    columns:
+      - name: alert_risk_level
+        tests:
+          - accepted_values:
+              values: ['CRITICAL']
+      - name: beneficiary_account
+        tests:
+          - relationships:
+              to: ref('dim_account')
+              field: beneficiary_account
+
+  - name: fct_structuring_alerts
+    description: "Beneficiary-days with 3+ outbound transactions. Flag = each transaction below AED 40,000 and aggregate at or above AED 40,000."
+    columns:
+      - name: beneficiary_account
+        tests:
+          - relationships:
+              to: ref('dim_account')
+              field: beneficiary_account
+
+  - name: fct_ml_aml_scores
+    description: "ML fraud scores with High (0.7+), Medium (0.4 to 0.7) and Low tiers."
+    columns:
+      - name: transaction_id
+        tests:
+          - not_null
+      - name: ml_risk_tier
+        tests:
+          - accepted_values:
+              values: ['High', 'Medium', 'Low']
+
+  - name: dim_account
+    description: "Distinct beneficiary accounts across the AML marts."
+    columns:
+      - name: beneficiary_account
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_rule_performance
+    description: "Rule performance against the PaySim fraud label (evaluation only): trigger volume, fraud hits, precision, recall, lift, overlap and marginal fraud capture."
+    columns:
+      - name: rule_name
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_alert_funnel
+    description: "Before/after alert funnel: documented original reference rows and computed recalibrated rows."
+
+  - name: fct_out_of_time_stability
+    description: "Out-of-time stability: alert tiers and PaySim fraud rate in steps 1-372 versus 373+ (evaluation only). Thresholds are not retuned per period."
+    columns:
+      - name: period
+        tests:
+          - accepted_values:
+              values: ['first_half', 'second_half']
+      - name: tier
+        tests:
+          - accepted_values:
+              values: ['CRITICAL', 'HIGH', 'NOT_ALERTED']

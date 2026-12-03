@@ -1,146 +1,132 @@
-# UAE FinPay — AML Transaction Monitoring & RegTech Compliance Engine
+# AML Transaction Monitoring & Alert-Triage Analytics
 
-**Project 4 of the UAE FinPay fintech analytics portfolio** · PostgreSQL · dbt · Python (scikit-learn) · Power BI (DAX, Deneb)
+**UAE FinPay (fictional company) - Project 4 of the fintech analytics portfolio** | PostgreSQL | dbt | Python (scikit-learn) | Power BI (DAX, Deneb)
 
-> UAE FinPay is a fictional company created for this portfolio. All data are public or synthetic datasets (PaySim, IEEE-CIS); nothing here describes a real institution, customer or regulatory filing.
+> **Two datasets, never mixed.** The alert funnel, rules, structuring, velocity and dormant-reactivation analytics run on **PaySim** (synthetic mobile-money transactions). The ML fraud-score model runs on the separate **IEEE-CIS** card-fraud dataset. ML tiers do not describe PaySim alerts. UAE FinPay is fictional; nothing here describes a real institution, customer or regulatory filing.
 
-## What this project does
+## At a glance
 
-It builds an end-to-end alert-triage workflow for a UAE payments business: raw transactions are staged in PostgreSQL, transformed by dbt into AML marts (alerts, structuring candidates, velocity anomalies, dormant-reactivation flags, regulatory flags, ML scores), and presented in a four-page Power BI report that helps an analyst decide **what to look at first**.
-
-It is a **triage and analytics** project. It does not decide that activity is suspicious, file reports, or screen virtual-asset providers. See [COMPLIANCE.md](COMPLIANCE.md).
-
-## Repository contents (this package)
-
-| Path | Purpose |
+| | |
 |---|---|
-| `powerbi/uae_finpay_aml_regtech.pbip` | Power BI project (open this file in Power BI Desktop) |
-| `powerbi/uae_finpay_aml_regtech.Report/` | Report definition: 4 pages, Deneb custom visual, theme |
-| `powerbi/uae_finpay_aml_regtech.SemanticModel/` | Semantic model (TMDL): 11 data tables, 9 relationships, DAX measures |
-| `data_dictionary.md` | Tables, columns, measures and relationships |
-| `COMPLIANCE.md` | Scope, terminology, thresholds and limitations |
-| `dbt_project/aml_regtech/` | dbt project: 11 models (staging, intermediate, marts) and 13 tests |
-| `notebooks/aml_ml_model.ipynb` | Random Forest fraud-score model; writes `raw.ml_aml_scores` |
-| `sql_analysis/` | Validation checks and diagnostics (data quality, business rules, reconciliation) |
-| `data/load_raw.py` | Loads the raw IEEE-CIS and PaySim CSV files into PostgreSQL |
-| `docs/` | Feature-importance chart and dbt lineage diagram |
+| Monitored PaySim transactions | 6,362,620 |
+| Alerts (project score 35 or more) | 1,344,408 (21.1% of transactions) |
+| High-priority review queue (CRITICAL alerts) | 157,979 - a prioritised analyst-review population, **not** an STR filing population |
+| CRITICAL tier vs PaySim fraud label | 2.349% fraud rate, lift 18.2x (evaluation only) |
+| Alert exposure | AED 2.42 trillion (raw PaySim amount x 3.67); review queue AED 784.8 billion |
+| Structuring pattern | 177,081 eligible beneficiary-days, 5 flagged |
+| Dormant reactivation / PF proxy records | 75,383 / 64,403 (modelled heuristics) |
+| Velocity anomalies | 2,534 of 4,679,385 beneficiary account-days |
+| dbt | 16 models, 36 tests passing |
+| SQL validation | 62 checks passing, plus 9 ML holdout checks (6 pass/fail, 3 informational) |
+| ML model (IEEE-CIS holdout, 118,108 rows, 4,133 fraud) | precision 9.04%, recall 62.45% at the default 0.5 cut-off |
 
-The data layer is built in this order: `data/load_raw.py`, `dbt run`, the notebook, `dbt run` again, `dbt test`; see "How to reproduce the data layer" below.
+## Alert funnel
 
-## Data
+| Stage | Transactions | PaySim fraud label hits | Fraud rate | Lift |
+|---|---|---|---|---|
+| Monitored | 6,362,620 | 8,213 | 0.129% | 1.0x |
+| All alerts (score 35+) | 1,344,408 | 8,175 | 0.608% | 4.7x |
+| HIGH (score 35-54) | 1,186,429 | 4,464 | 0.376% | 2.9x |
+| **CRITICAL (score 55+) = review queue** | 157,979 | 3,711 | 2.349% | 18.2x |
+| Not alerted | 5,018,212 | 38 | 0.001% | - |
 
-| Dataset | Used for | Size |
-|---|---|---|
-| **PaySim** (synthetic mobile-money transactions) with a UAE staging layer (AED at 3.67) | Alerts, rules, structuring, velocity, dormant reactivation, regulatory flags | 6,362,620 transactions |
-| **IEEE-CIS Fraud Detection** | Random Forest fraud-score model and ML risk tiers | 590,540 scored transactions |
+The PaySim fraud label is **evaluation only**. It is never used in the score.
 
-The two datasets are **separate populations**. ML tiers do not describe PaySim alerts, and the report says so on the pages where both appear. Report dates (1–31 Aug 2026) are **simulated**: Monitoring Date = 1 Aug 2026 + ROUNDUP(step / 24) − 1.
+## What this project demonstrates
 
-## The report
+A method for building, calibrating and honestly evaluating rule-based AML transaction monitoring, on synthetic data:
 
-| Page | Purpose | Main content |
-|---|---|---|
-| **1 · Executive AML Overview** | Portfolio-level view | Monitored transactions, total alerts, STR candidate population, AED exposure, critical alert rate, high-risk ML count; alerts by risk level; alert-rule Pareto |
-| **2 · Detection & Investigation** | Where alerts concentrate | Rule concentration, risk × transaction-type heatmap, multi-transaction beneficiary-days over time, dormant-reactivation and PF-proxy records |
-| **3 · ML & Anomaly Intelligence** | Model risk and anomalies | ML tier distribution, average score by tier, velocity-anomaly pattern, model governance notes |
-| **4 · Regulatory & Compliance Readiness** | STR-candidate triage | STR candidates by rule category and by alert risk level, VARA-related proxy flags, regulatory exposure, framework notes |
+- **Rules (raw PaySim units).** Score = 15 (outbound type: CASH_OUT or TRANSFER) + 20 (High Value: raw amount 500,000 or more, equal to AED 1,835,000 at a fixed 3.67) + 20 (Balance Depletion: outbound, starting balance above 0, amount / balance at or above 1.0). Alert = score 35 or more; CRITICAL 55 or more; HIGH 35-54.
+- **Leakage remediation.** The original version (v5.1) scored a fraud-linked rule built from the fraud label and a balance-inconsistency rule, and flagged a random virtual-asset proxy. All three were removed or made diagnostic. Balance inconsistency is an anti-signal in PaySim (45 fraud rows among 2,467,115 triggers). The full-drain "reconciling" pattern (8,008 rows, 100% fraud) is a simulator artefact of how PaySim injects fraud, so it is reported as a diagnostic and not scored.
+- **Rule performance table.** Triggers, fraud hits, precision, recall, lift and marginal fraud per rule.
+
+| Rule | Triggers | Fraud hits | Precision | Recall | Lift |
+|---|---|---|---|---|---|
+| High Risk Type | 2,770,409 | 8,213 | 0.296% | 100.0% | 2.3x |
+| High Value | 314,301 | 3,864 | 1.229% | 47.0% | 9.5x |
+| Balance Depletion | 1,188,086 | 8,022 | 0.675% | 97.7% | 5.2x |
+
+Balance Depletion alone catches 97.7% of PaySim fraud. That reflects how PaySim generates fraud (drain-the-account transfers). It is not a claim about real-world precision.
+
+- **Time instability.** Out-of-time check (steps 1-372 vs 373 onward): CRITICAL fraud rate 1.412% vs 7.024%, HIGH 0.232% vs 1.062%. This is documented as time instability in the synthetic data. Thresholds were not retuned.
+- **Structuring.** 3 or more outbound transactions to one beneficiary in a simulated day, each under AED 40,000, with an aggregate of AED 40,000 or more: 5 flagged of 177,081 eligible beneficiary-days.
+
+## Units
+
+PaySim amounts are kept in raw units for all rule thresholds. AED figures are an equivalent at a fixed 3.67 (raw x 3.67). No amount was scaled to hit a target alert count and no threshold was set to reach a target volume. Thresholds are project-defined, not regulatory.
+
+## The report (Power BI)
+
+| Page | Content |
+|---|---|
+| 1. Executive AML Overview | Monitored transactions, alerts, review queue, AED exposure, critical rate, alerts by risk level, rule concentration |
+| 2. Detection & Investigation | Rule performance vs fraud label, risk heatmap, multi-transaction beneficiary-days with flagged markers, dormant / PF-proxy records |
+| 3. ML & Anomaly Intelligence | ML tier distribution (IEEE-CIS), average score by tier, velocity anomalies, model governance notes |
+| 4. Regulatory & Compliance Readiness | Review queue by transaction type, alert funnel (Original vs Recalibrated), out-of-time stability, framework notes |
 
 ### Dashboard preview
 
-**1. Executive AML Overview**
-
 ![Executive AML Overview](dashboards/01_executive_aml_overview.png)
-
-**2. Detection & Investigation**
-
 ![Detection & Investigation](dashboards/02_detection_and_investigation.png)
-
-**3. ML & Anomaly Intelligence**
-
 ![ML & Anomaly Intelligence](dashboards/03_ml_and_anomaly_intelligence.png)
-
-**4. Regulatory & Compliance Readiness**
-
 ![Regulatory & Compliance Readiness](dashboards/04_regulatory_and_compliance_readiness.png)
 
-### dbt lineage
-
-![dbt lineage graph](docs/lineage_diagram.png)
-
-### Random Forest feature importance
+### Random Forest feature importance (IEEE-CIS)
 
 ![Feature importance](docs/feature_importance.png)
 
-### Key figures
+## ML model and holdout threshold analysis (IEEE-CIS)
 
-| Measure | Value |
+Random Forest (200 trees, depth 8, balanced class weights) on four features: `transaction_amount`, `card1`, `card2`, `card3`. Stratified 80/20 split (random_state 42): 472,432 training rows, 118,108 holdout rows (4,133 fraud, 3.50%). Importances: card3 51.0%, transaction_amount 28.7%, card2 10.2%, card1 10.1%. Three of the four features are anonymised card fields, so they do not describe AML behaviour.
+
+Holdout-only results by threshold (alert = score at or above the threshold):
+
+| Threshold | Alerts | True positives | False positives | Precision | Recall | Lift |
+|---|---|---|---|---|---|---|
+| 0.3 | 90,868 | 3,946 | 86,922 | 4.34% | 95.5% | 1.2x |
+| 0.5 | 28,542 | 2,581 | 25,961 | 9.04% | 62.4% | 2.6x |
+| 0.7 | 7,845 | 1,467 | 6,378 | 18.70% | 35.5% | 5.3x |
+
+Raising the threshold from 0.3 to 0.7 cuts alert volume by 91% but recall falls from 95.5% to 35.5%. Full curves (thresholds 0.00-0.99) and a 0.05-bin score distribution are in `fct_ml_threshold_analysis` and `fct_ml_score_distribution`. These two tables are not in the Power BI report.
+
+The tier visuals (High 38,942 / Medium 178,316 / Low 373,282 of 590,540) cover all scored rows, **including training rows**. Scores are model scores, not calibrated probabilities. Results depend on library versions; the run that produced them (Python 3.12.10, scikit-learn 1.9.0) is recorded in `raw.ml_model_run`.
+
+## Repository contents
+
+| Path | Purpose |
 |---|---|
-| Monitored transactions | 6,362,620 |
-| Alerts | 3,164,056 — Critical 1,104,186 (34.90%) · High 1,265,812 (40.0%) · Medium 794,058 (25.1%) |
-| Alert exposure | AED 3,580,710,852,824.10 (≈ AED 3.58 trillion) |
-| STR candidates (pending review) | 2,369,998 (Critical + High alerts); exposure ≈ AED 3.14 trillion |
-| Rule triggers (overlapping, not additive) | High Value 2,932,320 · High Risk Type 2,675,870 · Balance Inconsistency 2,467,115 · Balance Depletion 1,718,793 · Fraud Linked 8,213 |
-| Velocity anomalies | 2,534 flagged of 4,679,385 beneficiary account-days |
-| Dormant-reactivation records | 75,409 flagged (73,556 distinct beneficiaries) of 2,260,844 records |
-| PF-proxy records (modelled, subset of the dormant flag) | 64,459 (63,075 distinct beneficiaries) |
-| VARA-related proxy flags (modelled; simulated 8% random assignment, changes if the dbt model is rebuilt) | 189,460 records, ≈ AED 250.33 billion (CASH_OUT 149,444 · TRANSFER 40,016) |
-| Multi-transaction beneficiary-days | 177,081 eligible; **0** meet the current structuring flag |
-| ML risk tiers | High 38,855 (6.6%) · Medium 173,250 (29.3%) · Low 378,435 (64.1%) of 590,540 |
-| Random Forest, from the model notebook (training 472,432 rows; holdout 118,108 rows with 4,133 fraud) | Precision 8.89% · Recall 62.57% |
-
-Counts, exposures and flag figures reconcile to PostgreSQL results. These counts are also re-checked by `sql_analysis/aml_regtech_validation.sql` (45 checks, all passing for this release). The Random Forest figures were reproduced by re-running the notebook training code: precision 0.0889, recall 0.6257, holdout 118,108 rows with 4,133 fraud, importances card3 52.1%, transaction_amount 27.4%, card2 10.6%, card1 9.9%.
-
-### Filter behaviour
-
-Risk Level, Transaction Type and Monitoring Period slicers are bound to the alert table.
-- **Respond:** alert counts, exposure, critical rate, risk bars, rule charts and heatmap (Pages 1–2).
-- **Always full population:** Monitored Transactions, STR candidates and the ML KPI on Page 1; structuring and dormant/PF visuals on Page 2; everything on Page 3 (no slicers; a scope note explains why).
-- **Page 4:** Risk Level and Transaction Type filter the regulatory table directly (CRITICAL and HIGH only); Monitoring Period reaches it through the account relationship.
+| `powerbi/uae_finpay_aml_regtech.pbip` | Power BI project (PBIR + TMDL, Import mode) |
+| `dbt_project/aml_regtech/` | 16 models and 36 tests |
+| `notebooks/aml_ml_model.ipynb` | Refits the model, writes scores, threshold tables and the run summary to `raw` |
+| `sql_analysis/` | Validation checks (62), ML holdout checks, model diagnostics |
+| `data/load_raw.py` | Loads the raw CSV files into PostgreSQL |
+| `data_dictionary.md`, `COMPLIANCE.md` | Model documentation; scope, terminology and limitations |
 
 ## How to reproduce the data layer
 
-1. Download the IEEE-CIS Fraud Detection `train_transaction.csv` and the PaySim log CSV from Kaggle and place them at `data/ieee_fraud/train_transaction.csv` and `data/paysim/PS_20174392719_1491204439457_log.csv`. These files are not committed.
-2. Create a PostgreSQL database `aml_db` and set the database password in the environment variable that `data/load_raw.py` reads. Run `python data/load_raw.py` from the repository root.
-3. Configure a dbt profile with the name given in `dbt_project/aml_regtech/dbt_project.yml` (target schema `dbt_dev`). Credentials stay in your own `profiles.yml`, which is not committed.
-4. From `dbt_project/aml_regtech`: `dbt run --exclude fct_ml_aml_scores`.
-5. Run `notebooks/aml_ml_model.ipynb`. It writes `raw.ml_aml_scores`.
-6. Run `dbt run --select fct_ml_aml_scores`, then `dbt test`.
-7. Run `sql_analysis/aml_regtech_validation.sql` in DBeaver; every row should show PASS.
-
-Note: `fct_regulatory_flags` assigns the VARA-related proxy with a random draw (8% of CASH_OUT and TRANSFER candidates). Rebuilding that model changes the VARA counts and exposure, so expect those rows of the validation file to differ after a rebuild.
+1. Download the IEEE-CIS `train_transaction.csv` and the PaySim log CSV from Kaggle and place them at `data/ieee_fraud/train_transaction.csv` and `data/paysim/PS_20174392719_1491204439457_log.csv` (not committed).
+2. Create database `aml_db`, set the password in the environment variable that `data/load_raw.py` reads, then run `python data/load_raw.py` from the repository root.
+3. Configure a dbt profile with the name in `dbt_project/aml_regtech/dbt_project.yml` (schema `dbt_dev`).
+4. From `dbt_project/aml_regtech`: `dbt run --exclude fct_ml_aml_scores fct_ml_threshold_analysis fct_ml_score_distribution`
+5. Run `notebooks/aml_ml_model.ipynb` (writes `raw.ml_aml_scores`, `raw.ml_holdout_thresholds`, `raw.ml_holdout_score_distribution`, `raw.ml_model_run`).
+6. `dbt run --select fct_ml_aml_scores fct_ml_threshold_analysis fct_ml_score_distribution`, then `dbt test`.
+7. Run `sql_analysis/aml_regtech_validation.sql` and `sql_analysis/aml_regtech_ml_holdout_validation.sql`; every check should show PASS.
 
 ## How to open the report
 
-**Requirements:** Power BI Desktop (September 2026 release or later), PostgreSQL 17 running locally with database `aml_db` and schema `dbt_dev` built by the dbt project. The Deneb custom visual is bundled in the report.
-
-1. **Extract to a short path**, for example `C:\Projects\uae-finpay-aml-regtech\`. Do not open the `.pbip` from inside the ZIP, and avoid synced folders such as OneDrive (the bundled Deneb file sits about 170 characters deep inside the package, and Windows stops at 260 characters in total).
-2. Open `powerbi\uae_finpay_aml_regtech.pbip`.
-3. Click **Home → Refresh** and enter your PostgreSQL credentials if asked (**Database** authentication, server `localhost:5432`, database `aml_db`). The model is Import mode, so the pages stay blank until the refresh completes.
-4. **Let the refresh finish.** Largest tables: `stg_paysim_transactions` (6.4 M rows) and `dim_account` (2.7 M). Expect several minutes. The three date tables and `Rule` show "Waiting for other queries…" until every table has loaded; this is normal.
-5. If you already have a refreshed copy of this project, you can copy its `.pbi\cache.abf` into `powerbi\uae_finpay_aml_regtech.SemanticModel\.pbi\` to skip the refresh. The cache is deliberately excluded from this repository.
-
-## Business impact
-
-- Turns millions of alerts into a small number of defined questions: which risk level, which rule, which transaction type, which accounts.
-- Shows that the rule-trigger profile is dominated by High Value and High Risk Type rules (about 57% of rule triggers), so tuning those two rules has the largest effect on analyst workload.
-- Separates "eligible", "flagged" and "confirmed" at every step, so a reviewer can see exactly which population each number describes.
-
-## Business recommendations
-
-1. **Sequence analyst queues** by alert risk level first, then rule concentration; treat the 2.37 M STR candidates as a review population, not a list of cases.
-2. **Revisit the structuring rule.** Under the current definition (combined daily amount below AED 40,000) no group qualifies, because every eligible group's total is above it (minimum AED 52,440.96). A sub-threshold fan-in diagnostic found five beneficiary-days, each with three distinct originators; treat them as exploratory, not confirmed.
-3. **Use ML tiers only for prioritisation.** With precision of 8.89%, most flagged transactions are not fraud; scores are model scores, not calibrated probabilities.
-4. **Replace proxies before any production use.** The VARA-related and proliferation-financing indicators are project-defined proxies built on a dataset with no virtual-asset or VASP fields.
+Requires Power BI Desktop and PostgreSQL with `aml_db` / `dbt_dev` built as above. Extract to a short path (for example `C:\Projects\uae-finpay-aml-regtech\`), open `powerbi\uae_finpay_aml_regtech.pbip`, then **Home > Refresh** (Database authentication, `localhost:5432`, database `aml_db`). The refresh loads about 6.4 million transaction rows and takes several minutes; pages stay blank until it completes.
 
 ## Limitations
 
-- Synthetic and public data: volumes, rates and typologies do not reflect real UAE activity. The 2.37 M STR candidates reflect a broad triage rule on synthetic data; real-world candidate volumes would be far lower.
-- PaySim originator IDs are mostly single-use (6,344,009 of 6,362,620 appear once), so repeat-account logic groups by **beneficiary**.
-- Dormant reactivation uses a seven-simulated-day gap (PaySim spans about 31 days). The proliferation-financing proxy is a heuristic subset of it, not confirmed proliferation financing.
-- The ML tier and score visuals cover all 590,540 scored rows, including training rows; precision and recall are holdout-only. The split is a stratified 80/20 split (random_state 42), predictions use the scikit-learn default decision rule with no tuned threshold, and missing card2 (8,933) and card3 (1,565) values are filled with 0.
-- Monitoring dates are simulated, and the date slicer displays dd-MM-yyyy from the regional setting although the column format is dd-MMM-yyyy.
-- Rule-to-regulation associations are illustrative. No threshold in this project is an official regulatory requirement.
+- The method is demonstrated on **synthetic PaySim data**. Volumes, rates and typologies do not represent real UAE activity or real-world precision.
+- The PaySim fraud label is used for evaluation only. The drain pattern reflects how PaySim injects fraud.
+- Thresholds are project-defined. The high-priority review queue is **not** an STR filing population and is not a finding of suspicious activity.
+- Out-of-time fraud rates differ strongly between halves of the timeline (time instability); thresholds were not retuned.
+- Report dates are simulated (1-31 Aug 2026, from the PaySim `step` field).
+- PaySim originator IDs are mostly single-use, so repeat-account logic groups by beneficiary.
+- Dormant reactivation uses a seven-simulated-day gap; the proliferation-financing proxy is a heuristic subset of it, not confirmed proliferation financing.
+- ML precision and recall are holdout-only; tier visuals include training rows; missing card2 / card3 values are filled with 0.
 
 ## Author
 
-Kunal — Financial Data Analyst (BI delivery) · GitHub: [KunalFinData](https://github.com/KunalFinData)
+Kunal - Financial Data Analyst (BI delivery) | GitHub: [KunalFinData](https://github.com/KunalFinData)

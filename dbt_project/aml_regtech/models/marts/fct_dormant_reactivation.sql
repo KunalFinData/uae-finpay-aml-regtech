@@ -5,7 +5,7 @@ with ordered_txns as (
         "nameDest" as beneficiary_account,
         step,
         amount * 3.67 as amount_aed,
-        lag(step) over (partition by "nameDest" order by step) as prev_step
+        lag(step) over (partition by "nameDest" order by step, amount, "nameOrig") as prev_step
     from {{ source('raw', 'paysim_transactions') }}
     where type in ('CASH_OUT','TRANSFER')
 )

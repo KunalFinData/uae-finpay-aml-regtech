@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "The model scores 590,540 IEEE-CIS card-fraud transactions, a population separate from the PaySim alerts on other pages: 38,855 fall in the high tier (6.6%) and 173,250 in the medium tier. Tiers support triage prioritisation and need analyst review. Tier and score visuals show the full scored population, including training rows.",
+                    "value": "The model scores 590,540 IEEE-CIS card-fraud transactions, a population separate from the PaySim alerts on other pages: 38,942 fall in the high tier (6.6%) and 178,316 in the medium tier. Tiers support triage prioritisation and need analyst review. Tier and score visuals show the full scored population, including training rows.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

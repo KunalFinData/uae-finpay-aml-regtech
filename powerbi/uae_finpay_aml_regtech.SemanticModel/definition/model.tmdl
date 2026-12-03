@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["int_paysim_aml_rules","stg_ieee_fraud_transactions","fct_aml_transaction_alerts","stg_paysim_transactions","fct_ml_aml_scores","fct_regulatory_flags","fct_dormant_reactivation","fct_structuring_alerts","fct_velocity_anomalies","dim_account"]
+annotation PBI_QueryOrder = ["int_paysim_aml_rules","stg_ieee_fraud_transactions","fct_aml_transaction_alerts","stg_paysim_transactions","fct_ml_aml_scores","fct_regulatory_flags","fct_dormant_reactivation","fct_structuring_alerts","fct_velocity_anomalies","dim_account","fct_rule_performance","fct_alert_funnel","fct_out_of_time_stability"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -23,6 +23,9 @@ ref table fct_dormant_reactivation
 ref table fct_structuring_alerts
 ref table fct_velocity_anomalies
 ref table dim_account
+ref table fct_rule_performance
+ref table fct_alert_funnel
+ref table fct_out_of_time_stability
 ref table DateTableTemplate_4315f356-b82c-47dd-a7da-5272d186275f
 ref table LocalDateTable_0f40c371-1715-4cf1-9cc6-82b972392260
 ref table Rule

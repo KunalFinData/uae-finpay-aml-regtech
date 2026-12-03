@@ -1,0 +1,89 @@
+table fct_alert_funnel
+	lineageTag: ff4ae5e7-48f0-48e9-aee6-3a88785265bd
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: cac70b0b-a728-44c0-9e6e-b1e15339481e
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column stage
+		dataType: string
+		lineageTag: a0a2e844-fe33-4509-a724-eee3d97def34
+		summarizeBy: none
+		sourceColumn: stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column value_source
+		dataType: string
+		lineageTag: a15da9dc-421a-4bf5-ab94-4b20a4c38996
+		summarizeBy: none
+		sourceColumn: value_source
+
+		annotation SummarizationSetBy = Automatic
+
+	column alerts
+		dataType: int64
+		formatString: 0
+		lineageTag: f29ed4be-a258-4751-a7f0-612dd33cdda1
+		summarizeBy: sum
+		sourceColumn: alerts
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_of_transactions_pct
+		dataType: double
+		lineageTag: f5317adf-f4b9-400f-9e17-b2ac2920cc73
+		summarizeBy: none
+		sourceColumn: share_of_transactions_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column fraud_hits
+		dataType: int64
+		formatString: 0
+		lineageTag: 6beae2ef-ebc5-4c20-a1f1-3370829e4cf4
+		summarizeBy: sum
+		sourceColumn: fraud_hits
+
+		annotation SummarizationSetBy = Automatic
+
+	column precision_pct
+		dataType: double
+		lineageTag: 79feaadf-6818-492b-af81-1762f200b173
+		summarizeBy: none
+		sourceColumn: precision_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column recall_pct
+		dataType: double
+		lineageTag: 3bd686c2-e4ce-432f-b9d5-68d8abf7166c
+		summarizeBy: none
+		sourceColumn: recall_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column lift
+		dataType: double
+		lineageTag: 34e4c37e-5fe1-49dc-b945-0644adfd274a
+		summarizeBy: none
+		sourceColumn: lift
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_alert_funnel = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "aml_db"),
+				    dbt_dev_fct_alert_funnel = Source{[Schema="dbt_dev",Item="fct_alert_funnel"]}[Data],
+				    Typed = Table.TransformColumnTypes(dbt_dev_fct_alert_funnel, { {"share_of_transactions_pct", type number}, {"precision_pct", type number}, {"recall_pct", type number}, {"lift", type number} })
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

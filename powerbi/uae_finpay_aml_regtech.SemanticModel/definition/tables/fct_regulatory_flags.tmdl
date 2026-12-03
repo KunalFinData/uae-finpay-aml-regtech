@@ -1,23 +1,18 @@
 table fct_regulatory_flags
 	lineageTag: 142a7f8f-a105-4b00-a85f-608a715cb5c6
 
-	measure 'Total STR Candidates' = CALCULATE(COUNTROWS(fct_regulatory_flags), fct_regulatory_flags[goaml_str_candidate] = TRUE)
+	measure 'High-Priority Review Queue' = COUNTROWS(fct_regulatory_flags)
 		formatString: 0
 		lineageTag: 3e9e319d-88fd-4037-a80e-016c825d193e
-
-	measure 'VARA Flagged Txns' = CALCULATE(COUNTROWS(fct_regulatory_flags), fct_regulatory_flags[vara_virtual_asset_flag] = TRUE)
-		formatString: 0
-		lineageTag: a22db590-f290-4977-8548-646cc0427f2a
-
-	measure 'VARA Exposure AED' = CALCULATE(SUMX(fct_regulatory_flags, fct_regulatory_flags[amount] * 3.67), fct_regulatory_flags[vara_virtual_asset_flag] = TRUE)
-		lineageTag: 28ca040d-97b8-4d85-afe8-c5367d0ff8c9
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Regulatory Exposure AED' = SUMX(fct_regulatory_flags, fct_regulatory_flags[amount] * 3.67)
 		lineageTag: 6ab09719-a979-40f2-ba92-e0bc9042592a
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Review Queue Transfers' = CALCULATE([High-Priority Review Queue], fct_regulatory_flags[transaction_type] = "TRANSFER")
+		formatString: #,0
+		lineageTag: dee7e522-82de-4d94-8ff4-90e9825c4d3b
 
 	column step
 		dataType: int64
@@ -79,29 +74,12 @@ table fct_regulatory_flags
 
 		annotation SummarizationSetBy = Automatic
 
-	column regulation_reference
-		dataType: string
-		lineageTag: b06959e1-cb53-4ef6-989c-6971cd4c2e9a
-		summarizeBy: none
-		sourceColumn: regulation_reference
-
-		annotation SummarizationSetBy = Automatic
-
-	column goaml_str_candidate
+	column high_priority_review_flag
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: 98470ed2-c683-4d24-8c45-2cb74eaf66fe
+		lineageTag: 492d9c47-a9e9-454d-ad01-e14ee6c5637c
 		summarizeBy: none
-		sourceColumn: goaml_str_candidate
-
-		annotation SummarizationSetBy = Automatic
-
-	column vara_virtual_asset_flag
-		dataType: boolean
-		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: f3560948-f038-40e6-bd23-bb37be87946c
-		summarizeBy: none
-		sourceColumn: vara_virtual_asset_flag
+		sourceColumn: high_priority_review_flag
 
 		annotation SummarizationSetBy = Automatic
 
