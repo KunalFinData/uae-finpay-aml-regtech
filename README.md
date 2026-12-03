@@ -62,7 +62,7 @@ PaySim amounts are kept in raw units for all rule thresholds. AED figures are an
 | 1. Executive AML Overview | Monitored transactions, alerts, review queue, AED exposure, critical rate, alerts by risk level, rule concentration |
 | 2. Detection & Investigation | Rule performance vs fraud label, risk heatmap, multi-transaction beneficiary-days with flagged markers, dormant / PF-proxy records |
 | 3. ML & Anomaly Intelligence | ML tier distribution (IEEE-CIS), average score by tier, velocity anomalies, model governance notes |
-| 4. Regulatory & Compliance Readiness | Review queue by transaction type, alert funnel (v5.1 vs v6), out-of-time stability, framework notes |
+| 4. Regulatory & Compliance Readiness | Review queue by transaction type, alert funnel (Original vs Recalibrated), out-of-time stability, framework notes |
 
 ### Dashboard preview
 
