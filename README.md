@@ -38,7 +38,7 @@ A method for building, calibrating and honestly evaluating rule-based AML transa
 
 - **Rules (raw PaySim units).** Score = 15 (outbound type: CASH_OUT or TRANSFER) + 20 (High Value: raw amount 500,000 or more, equal to AED 1,835,000 at a fixed 3.67) + 20 (Balance Depletion: outbound, starting balance above 0, amount / balance at or above 1.0). Alert = score 35 or more; CRITICAL 55 or more; HIGH 35-54.
 - **Leakage remediation.** The original version (v5.1) scored a fraud-linked rule built from the fraud label and a balance-inconsistency rule, and flagged a random virtual-asset proxy. All three were removed or made diagnostic. Balance inconsistency is an anti-signal in PaySim (45 fraud rows among 2,467,115 triggers). The full-drain "reconciling" pattern (8,008 rows, 100% fraud) is a simulator artefact of how PaySim injects fraud, so it is reported as a diagnostic and not scored.
-- **Rule performance table.** Triggers, fraud hits, precision, recall, lift and marginal fraud per rule.
+- **Rule performance table.** Triggers, fraud hits, precision, recall, lift and marginal fraud per rule. Marginal fraud is the fraud-labelled transactions a rule catches that the other scored behavioural rules do not (High Risk Type is compared with High Value and Balance Depletion, High Value with Balance Depletion, Balance Depletion with High Value). It is a pairwise exclusive count, not a sequential allocation, so the column is not expected to sum to total fraud.
 
 | Rule | Triggers | Fraud hits | Precision | Recall | Lift |
 |---|---|---|---|---|---|

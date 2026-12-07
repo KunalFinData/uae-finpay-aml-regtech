@@ -176,7 +176,7 @@ PaySim tables (alerts, rules, structuring, velocity, dormant reactivation, revie
 | `recall_pct` | double |  |
 | `lift` | double |  |
 | `overlap_rows` | int64 |  |
-| `marginal_fraud_hits` | int64 |  |
+| `marginal_fraud_hits` | int64 | Fraud-labelled rows caught by this rule and not by the other scored behavioural rules (evaluation only; pairwise exclusive, not additive). Null for diagnostics and tiers. |
 
 
 ### `fct_structuring_alerts`
