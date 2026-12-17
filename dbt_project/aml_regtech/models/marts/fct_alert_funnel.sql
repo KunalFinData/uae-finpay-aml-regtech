@@ -1,7 +1,7 @@
 {{ config(materialized='table') }}
 
 -- Before/after alert funnel. The two original rows are documented reference values
--- (the original rules cannot be recomputed after the label was removed); recalibrated rows are computed.
+-- (the original rules cannot be recomputed after the label was removed); revised-rule rows are computed.
 with r as (
     select is_fraud, aml_risk_score from {{ ref('int_paysim_aml_rules') }}
 ),

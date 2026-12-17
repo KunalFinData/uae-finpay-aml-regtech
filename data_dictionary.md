@@ -4,7 +4,7 @@ AML Transaction Monitoring & Alert-Triage Analytics - Power BI semantic model (`
 
 Generated from the model definition (TMDL). Column lists show names and data types; measures show their DAX. **Source database:** PostgreSQL `aml_db`, schema `dbt_dev` (built by dbt). **Storage mode:** Import. **Currency:** AED amounts use a fixed 3.67 AED per raw PaySim unit; rules run in raw units.
 
-PaySim tables (alerts, rules, structuring, velocity, dormant reactivation, review queue, rule performance, funnel, out-of-time) and IEEE-CIS tables (ML scores) are separate populations. The PaySim fraud label (`is_fraud`) is evaluation-only and is not part of any score.
+PaySim tables (alerts, rules, structuring, velocity, dormant reactivation, review queue, rule performance, funnel, temporal split) and IEEE-CIS tables (ML scores) are separate populations. The PaySim fraud label (`is_fraud`) is evaluation-only and is not part of any score.
 
 ## Tables
 
@@ -93,7 +93,7 @@ PaySim tables (alerts, rules, structuring, velocity, dormant reactivation, revie
 | `Critical Alert Rate %` | `DIVIDE([Critical Alerts], [Total Alerts], 0)` | 0.0%;-0.0%;0.0% |
 | `Monitored Transactions` | `COUNTROWS('stg_paysim_transactions')` | #,0 |
 | `High Alerts` | `CALCULATE([Total Alerts], fct_aml_transaction_alerts[alert_risk_level] = "HIGH")` | #,0 |
-| `Medium Alerts` | `CALCULATE([Total Alerts], fct_aml_transaction_alerts[alert_risk_level] = "MEDIUM")` | #,0 |
+| `Alert Rate %` | `DIVIDE([Total Alerts], [Monitored Transactions], 0)` | 0.0% |
 | `Alert Rule Count - High Value` | `SUM(fct_aml_transaction_alerts[rule_high_value])` | #,0 |
 | `Alert Rule Count - High Risk Type` | `SUM(fct_aml_transaction_alerts[rule_high_risk_transaction_type])` | #,0 |
 | `Alert Rule Count - Balance Depletion` | `SUM(fct_aml_transaction_alerts[rule_balance_depletion])` | #,0 |
@@ -161,6 +161,8 @@ PaySim tables (alerts, rules, structuring, velocity, dormant reactivation, revie
 | `High-Priority Review Queue` | `COUNTROWS(fct_regulatory_flags)` | 0 |
 | `Review-Queue Transaction Value` | `SUMX(fct_regulatory_flags, fct_regulatory_flags[amount] * 3.67)` |  |
 | `Review Queue Transfers` | `CALCULATE([High-Priority Review Queue], fct_regulatory_flags[transaction_type] = "TRANSFER")` | #,0 |
+| `Critical Share of Alerts %` | `DIVIDE([High-Priority Review Queue], [Total Alerts], 0)` | 0.0% |
+| `Critical Tier Fraud-Label Rate %` | `DIVIDE(CALCULATE(SUM(int_paysim_aml_rules[is_fraud]), int_paysim_aml_rules[aml_risk_score] >= 55), CALCULATE(COUNTROWS(int_paysim_aml_rules), int_paysim_aml_rules[aml_risk_score] >= 55), 0)` (evaluation only) | 0.000% |
 
 ### `fct_rule_performance`
 

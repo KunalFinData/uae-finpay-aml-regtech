@@ -71,7 +71,7 @@ models:
               field: beneficiary_account
 
   - name: fct_regulatory_flags
-    description: "High-priority review queue: CRITICAL alerts. A prioritised analyst-review population, not an STR filing population."
+    description: "High-priority review queue: CRITICAL alerts. A prioritised analyst-review population, nothing is reported or filed."
     columns:
       - name: alert_risk_level
         tests:
@@ -120,7 +120,7 @@ models:
           - not_null
 
   - name: fct_alert_funnel
-    description: "Before/after alert funnel: documented original reference rows and computed recalibrated rows."
+    description: "Before/after alert funnel: documented original reference rows and computed revised-rule rows."
 
   - name: fct_out_of_time_stability
     description: "Temporal stability split: alert tiers and PaySim fraud rate in steps 1-372 versus 373+ (evaluation only). Thresholds are not retuned per period."

@@ -11,6 +11,6 @@ dbt project for UAE FinPay Project 4 (AML Transaction Monitoring & Alert-Triage 
 
 Build order: `dbt run --exclude fct_ml_aml_scores fct_ml_threshold_analysis fct_ml_score_distribution`; run `notebooks/aml_ml_model.ipynb` (writes the raw ML tables); then `dbt run --select fct_ml_aml_scores fct_ml_threshold_analysis fct_ml_score_distribution` and `dbt test`.
 
-Singular tests cover alert threshold reconciliation, score excluding the fraud label, structuring logic, exclusive and exhaustive ML tiers, rule performance, out-of-time reconciliation and ML threshold reconciliation. The PaySim fraud label is evaluation-only.
+Singular tests cover alert threshold reconciliation, score excluding the fraud label, structuring logic, exclusive and exhaustive ML tiers, rule performance, temporal split reconciliation and ML threshold reconciliation. The PaySim fraud label is evaluation-only.
 
 No credentials are stored in this project; use your own `profiles.yml`.

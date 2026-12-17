@@ -1,4 +1,4 @@
--- Fails if the out-of-time table does not reconcile to the monitored population, the alert tiers and the fraud total.
+-- Fails if the temporal split table does not reconcile to the monitored population, the alert tiers and the fraud total.
 select 'row_count' as failure
 where (select count(*) from {{ ref('fct_out_of_time_stability') }}) <> 6
 union all

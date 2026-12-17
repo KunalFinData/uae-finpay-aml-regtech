@@ -8,14 +8,42 @@ UAE FinPay is a **fictional company** created for this portfolio. The project de
 2. The PaySim fraud label is used for evaluation only and is not part of any score.
 3. The full-drain pattern (8,008 rows, 100% fraud) reflects how PaySim injects fraud; it is a diagnostic, not an alert rule.
 4. All thresholds are project-defined, not regulatory.
-5. The high-priority review queue is a prioritised analyst-review population. It is not a population of suspicious transaction reports and nothing is filed.
-6. Time instability: CRITICAL fraud rate is 1.412% in steps 1-372 and 7.024% from step 373; thresholds were not retuned.
+5. The high-priority review queue is a prioritised analyst-review population. Nothing is reported or filed.
+6. Temporal instability: CRITICAL fraud rate is 1.412% in steps 1-372 and 7.024% from step 373; thresholds were not retuned.
 
 ## 2. Intended use
 
 - Show how monitoring alerts can be organised, prioritised and evaluated in a BI report.
 - Make every number traceable to a table, a definition and a population.
 - Keep three stages apart: **eligible**, **alerted / flagged**, **reviewed or filed**. This project stops at *alerted*.
+
+## UAE AML/CFT context (illustrative, not legal advice)
+
+The main federal framework, checked in December 2026:
+
+- **Federal Decree-Law No. 10 of 2025** on anti-money laundering and combating the financing of terrorism and proliferation financing. It replaced Federal Decree-Law No. 20 of 2018 ([official text, UAE FIU](https://uaefiu.gov.ae/media/n5mflqwo/federal-decree-10-2025.pdf)).
+- **Cabinet Resolution No. 134 of 2025**, its Executive Regulations, which replaced Cabinet Decision No. 10 of 2019 ([CBUAE Rulebook](https://rulebook.centralbank.ae/en/rulebook/cabinet-resolution-no-134-2025-regarding-executive-regulations-federal-decree-law-no-10)).
+- Suspicious transaction reports go to the UAE Financial Intelligence Unit through its goAML system ([UAE FIU](https://uaefiu.gov.ae/en/policies-guidance/understanding-the-law)).
+- Regulated firms are expected to take a risk-based approach, with customer due diligence, ongoing monitoring, reporting, record keeping and compliance officer (MLRO) oversight. Supervisors, including the CBUAE, issue further requirements and guidance.
+
+**This project does not implement or satisfy that framework.** It demonstrates alert triage only. It performs no customer due diligence or sanctions screening, files no reports and is not a compliance system. All thresholds and rules are project-defined; none is a CBUAE threshold.
+
+| Project concept | UAE AML/CFT concept | What this project does |
+|---|---|---|
+| Alert | Monitoring alert | Flags transactions using a project score |
+| High-priority review queue | Analyst triage | Prioritises CRITICAL alerts for review |
+| None | Suspicious transaction report (STR) to the UAE FIU | Not performed; nothing is filed |
+| ML risk tier | Model-assisted prioritisation | Ranks transactions; not a suspicious-activity determination |
+| Rule performance | Backtesting and tuning | Evaluates rules against the synthetic label |
+
+What real-world alignment would require:
+
+- Compliance officer (MLRO) sign-off.
+- Threshold validation against the institution's risk appetite.
+- Documented model governance and monitoring.
+- Customer due diligence and sanctions screening integration.
+- An STR workflow, audit trail and record retention.
+- Legal review before any filing.
 
 ## 3. What the project does not do
 
@@ -46,7 +74,7 @@ UAE FinPay is a **fictional company** created for this portfolio. The project de
 | Structuring | `fct_structuring_alerts` | 177,081 eligible; 5 flagged | Rule-based |
 | Velocity anomalies | `fct_velocity_anomalies` | 2,534 of 4,679,385 | Statistical flag (z-score 3 or more) |
 | Dormant reactivation | `fct_dormant_reactivation` | 75,383 of 2,260,844 records (73,535 distinct beneficiaries) | Heuristic |
-| PF proxy (modelled) | `fct_dormant_reactivation` | 64,403 (63,023 distinct) | Heuristic subset of the dormant flag; not confirmed proliferation financing |
+| High-value dormant reactivation | `fct_dormant_reactivation` | 64,403 (63,023 distinct) | Project-defined subset of the dormant flag (AED 250,000+) |
 | ML risk tiers | `fct_ml_aml_scores` | 590,540 scored (High 38,942; Medium 178,316; Low 373,282) | Model output on IEEE-CIS |
 | ML threshold analysis | `fct_ml_threshold_analysis`, `fct_ml_score_distribution` | 100 thresholds; 20 bins | Holdout only |
 
@@ -94,7 +122,7 @@ No amount was scaled and no threshold was tuned to reach a target alert count.
 ## 10. Wording rules
 
 1. Never say an alert "is" or "qualifies as" a suspicious transaction report; say "prioritised for analyst review".
-2. Describe dormant, PF-proxy and structuring flags as project-defined heuristics.
+2. Describe dormant-reactivation and structuring flags as project-defined heuristics.
 3. Keep alert risk level, ML fraud score and ML risk tier as distinct concepts.
 4. State the population (full vs filtered; PaySim vs IEEE-CIS) wherever a number could be read either way.
 
