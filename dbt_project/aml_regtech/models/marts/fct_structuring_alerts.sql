@@ -27,6 +27,6 @@ select
              and total_aed >= 40000
         then true else false
     end as is_structuring_flag,
-    'CBUAE_2026_STRUCTURING_RULE' as rule_reference
+    'PROJECT_DEFINED_ILLUSTRATIVE_PATTERN' as rule_reference
 from dest_daily
 where txn_count >= 3

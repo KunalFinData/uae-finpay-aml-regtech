@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "22000000000000000011",
   "position": {
-    "x": 48,
+    "x": 508,
     "y": 216,
     "z": 2000,
     "height": 104,
-    "width": 352,
+    "width": 444,
     "tabOrder": 2000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "fct_aml_transaction_alerts"
                     }
                   },
-                  "Property": "Total Alerts"
+                  "Property": "High Alerts"
                 }
               },
-              "nativeQueryRef": "Total Alerts",
-              "queryRef": "fct_aml_transaction_alerts.Total Alerts"
+              "queryRef": "fct_aml_transaction_alerts.High Alerts",
+              "nativeQueryRef": "High Alerts"
             }
           ]
         }
@@ -89,7 +89,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":0,\"transform\":[{\"calculate\":\"isValid(datum['Total Alerts']) ? format(datum['Total Alerts'], ',') : '-'\",\"as\":\"v\"}],\"layer\":[{\"mark\":{\"type\":\"rect\",\"color\":\"#1A365D\"},\"encoding\":{\"x\":{\"value\":0},\"x2\":{\"value\":{\"expr\":\"max(3, 6*sc)\"}},\"y\":{\"value\":0},\"y2\":{\"value\":{\"expr\":\"height\"}}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 12*sc)\"},\"fontWeight\":600,\"color\":\"#4B5A70\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"14*sc\"}},\"text\":{\"value\":\"Total Alerts\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 28*sc)\"},\"fontWeight\":600,\"color\":\"#1A365D\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"36*sc\"}},\"text\":{\"field\":\"v\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"bottom\",\"fontSize\":{\"expr\":\"max(7, 11*sc)\"},\"color\":\"#6B7280\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"height - 14*sc\"}},\"text\":{\"value\":\"Alerts requiring triage\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"},\"params\":[{\"name\":\"sc\",\"expr\":\"height/104\"}]}'"
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":0,\"transform\":[{\"calculate\":\"isValid(datum[''High Alerts'']) ? format(datum[''High Alerts''], '','') : ''-''\",\"as\":\"v\"}],\"layer\":[{\"mark\":{\"type\":\"rect\",\"color\":\"#1A365D\"},\"encoding\":{\"x\":{\"value\":0},\"x2\":{\"value\":{\"expr\":\"max(3, 6*sc)\"}},\"y\":{\"value\":0},\"y2\":{\"value\":{\"expr\":\"height\"}}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 12*sc)\"},\"fontWeight\":600,\"color\":\"#4B5A70\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"14*sc\"}},\"text\":{\"value\":\"High Alerts\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 28*sc)\"},\"fontWeight\":600,\"color\":\"#1A365D\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"36*sc\"}},\"text\":{\"field\":\"v\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"bottom\",\"fontSize\":{\"expr\":\"max(7, 11*sc)\"},\"color\":\"#6B7280\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"height - 14*sc\"}},\"text\":{\"value\":\"Score 35 to 54\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"},\"params\":[{\"name\":\"sc\",\"expr\":\"height/104\"}]}'"
                 }
               }
             },
@@ -97,6 +97,39 @@
               "expr": {
                 "Literal": {
                   "Value": "'vegaLite'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "430D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.9.1.20260331#0615a47d'"
                 }
               }
             }

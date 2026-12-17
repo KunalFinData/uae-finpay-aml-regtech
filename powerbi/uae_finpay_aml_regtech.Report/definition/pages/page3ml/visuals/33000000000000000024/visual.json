@@ -39,7 +39,7 @@
                     }
                   },
                   {
-                    "value": "Precision 9.04% | Recall 62.45% on 118,108 holdout transactions (4,133 fraud; 113,975 non-fraud). Split: stratified 80/20; default decision rule, no tuned threshold. Metrics describe the classifier, not the ML Risk Tiers.\n",
+                    "value": "Precision 9.04% | Recall 62.45% on 118,108 holdout transactions (4,133 fraud; 113,975 non-fraud). Split: stratified 80/20; default 0.50 threshold. Higher-precision option at 0.70: 7,845 alerts, precision 18.70%, recall 35.5%. Metrics describe the classifier, not the ML Risk Tiers.\n",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

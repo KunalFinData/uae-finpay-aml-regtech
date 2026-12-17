@@ -1,11 +1,19 @@
 table fct_regulatory_flags
 	lineageTag: 142a7f8f-a105-4b00-a85f-608a715cb5c6
 
+	measure 'Critical Tier Fraud-Label Rate %' = DIVIDE(CALCULATE(SUM(int_paysim_aml_rules[is_fraud]), int_paysim_aml_rules[aml_risk_score] >= 55), CALCULATE(COUNTROWS(int_paysim_aml_rules), int_paysim_aml_rules[aml_risk_score] >= 55), 0)
+		formatString: 0.000%
+		lineageTag: fc618835-0a4e-46cf-9d28-856cd675cbbb
+
+	measure 'Critical Share of Alerts %' = DIVIDE([High-Priority Review Queue], [Total Alerts], 0)
+		formatString: 0.0%
+		lineageTag: b4101893-d12a-484c-ac78-49c2d65f90ac
+
 	measure 'High-Priority Review Queue' = COUNTROWS(fct_regulatory_flags)
 		formatString: 0
 		lineageTag: 3e9e319d-88fd-4037-a80e-016c825d193e
 
-	measure 'Regulatory Exposure AED' = SUMX(fct_regulatory_flags, fct_regulatory_flags[amount] * 3.67)
+	measure 'Review-Queue Transaction Value' = SUMX(fct_regulatory_flags, fct_regulatory_flags[amount] * 3.67)
 		lineageTag: 6ab09719-a979-40f2-ba92-e0bc9042592a
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}

@@ -44,7 +44,7 @@ table fct_rule_performance
 		annotation SummarizationSetBy = Automatic
 
 	column fraud_hits
-		dataType: int64
+		dataType: double
 		formatString: 0
 		lineageTag: 5ef344f6-29f7-4634-a44d-78e551501e09
 		summarizeBy: sum
@@ -86,7 +86,7 @@ table fct_rule_performance
 		annotation SummarizationSetBy = Automatic
 
 	column marginal_fraud_hits
-		dataType: int64
+		dataType: double
 		formatString: 0
 		lineageTag: 35e5c21c-ea64-4ed0-9b08-c3d6a4aec9e4
 		summarizeBy: sum
@@ -105,3 +105,4 @@ table fct_rule_performance
 				    Typed
 
 	annotation PBI_ResultType = Table
+

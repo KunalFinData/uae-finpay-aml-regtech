@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "33000000000000000014",
   "position": {
-    "x": 1152,
+    "x": 1428,
     "y": 216,
     "z": 2003,
     "height": 104,
-    "width": 352,
+    "width": 444,
     "tabOrder": 2003
   },
   "visual": {
@@ -26,8 +26,8 @@
                   "Property": "Velocity Anomalies"
                 }
               },
-              "nativeQueryRef": "Velocity Anomalies",
-              "queryRef": "fct_velocity_anomalies.Velocity Anomalies"
+              "queryRef": "fct_velocity_anomalies.Velocity Anomalies",
+              "nativeQueryRef": "Velocity Anomalies"
             }
           ]
         }
@@ -89,7 +89,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":0,\"transform\":[{\"calculate\":\"isValid(datum['Velocity Anomalies']) ? format(datum['Velocity Anomalies'], ',') : '-'\",\"as\":\"v\"}],\"layer\":[{\"mark\":{\"type\":\"rect\",\"color\":\"#D0314E\"},\"encoding\":{\"x\":{\"value\":0},\"x2\":{\"value\":{\"expr\":\"max(3, 6*sc)\"}},\"y\":{\"value\":0},\"y2\":{\"value\":{\"expr\":\"height\"}}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 12*sc)\"},\"fontWeight\":600,\"color\":\"#4B5A70\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"14*sc\"}},\"text\":{\"value\":\"Velocity Anomalies\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 28*sc)\"},\"fontWeight\":600,\"color\":\"#B91C1C\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"36*sc\"}},\"text\":{\"field\":\"v\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"bottom\",\"fontSize\":{\"expr\":\"max(7, 11*sc)\"},\"color\":\"#6B7280\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"height - 14*sc\"}},\"text\":{\"value\":\"Flagged account-day anomalies\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"},\"params\":[{\"name\":\"sc\",\"expr\":\"height/104\"}]}'"
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":0,\"transform\":[{\"calculate\":\"isValid(datum[''Velocity Anomalies'']) ? format(datum[''Velocity Anomalies''], '','') : ''-''\",\"as\":\"v\"}],\"layer\":[{\"mark\":{\"type\":\"rect\",\"color\":\"#D0314E\"},\"encoding\":{\"x\":{\"value\":0},\"x2\":{\"value\":{\"expr\":\"max(3, 6*sc)\"}},\"y\":{\"value\":0},\"y2\":{\"value\":{\"expr\":\"height\"}}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 12*sc)\"},\"fontWeight\":600,\"color\":\"#4B5A70\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"14*sc\"}},\"text\":{\"value\":\"Velocity Anomalies\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 28*sc)\"},\"fontWeight\":600,\"color\":\"#B91C1C\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"36*sc\"}},\"text\":{\"field\":\"v\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"bottom\",\"fontSize\":{\"expr\":\"max(7, 11*sc)\"},\"color\":\"#6B7280\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"height - 14*sc\"}},\"text\":{\"value\":\"Flagged account-day anomalies\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"},\"params\":[{\"name\":\"sc\",\"expr\":\"height/104\"}]}'"
                 }
               }
             },
@@ -97,6 +97,39 @@
               "expr": {
                 "Literal": {
                   "Value": "'vegaLite'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "430D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.9.1.20260331#0615a47d'"
                 }
               }
             }

@@ -1,6 +1,6 @@
 {{ config(materialized='table') }}
 
--- Out-of-time stability: alert tiers and PaySim fraud rate in steps 1-372 versus 373+.
+-- Temporal stability split: alert tiers and PaySim fraud rate in steps 1-372 versus 373+.
 -- Thresholds are NOT retuned per period. The fraud label is used for evaluation only.
 select
     case when step <= 372 then 'first_half' else 'second_half' end as period,

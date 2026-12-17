@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "33000000000000000022",
   "position": {
     "x": 968,
@@ -26,9 +26,9 @@
                   "Property": "txn_day"
                 }
               },
+              "queryRef": "fct_velocity_anomalies.txn_day",
               "nativeQueryRef": "txn_day",
-              "active": true,
-              "queryRef": "fct_velocity_anomalies.txn_day"
+              "active": true
             },
             {
               "field": {
@@ -41,8 +41,9 @@
                   "Property": "Velocity Anomalies"
                 }
               },
+              "queryRef": "fct_velocity_anomalies.Velocity Anomalies",
               "nativeQueryRef": "Velocity Anomalies",
-              "queryRef": "fct_velocity_anomalies.Velocity Anomalies"
+              "active": false
             }
           ]
         }
@@ -112,6 +113,39 @@
               "expr": {
                 "Literal": {
                   "Value": "'vegaLite'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "226.5999984741211D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "890D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.9.1.20260331#0615a47d'"
                 }
               }
             }

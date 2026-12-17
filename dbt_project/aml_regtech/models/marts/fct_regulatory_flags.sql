@@ -1,7 +1,7 @@
 {{ config(materialized='table') }}
 
 -- High-priority review queue = CRITICAL alerts. A prioritised analyst-review population:
--- not a determination that activity is suspicious and not an STR filing population.
+-- not a determination that activity is suspicious and nothing is reported or filed.
 select
     step,
     transaction_type,

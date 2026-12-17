@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "22000000000000000022",
   "position": {
     "x": 968,
@@ -26,9 +26,9 @@
                   "Property": "alert_risk_level"
                 }
               },
+              "queryRef": "fct_aml_transaction_alerts.alert_risk_level",
               "nativeQueryRef": "alert_risk_level",
-              "active": true,
-              "queryRef": "fct_aml_transaction_alerts.alert_risk_level"
+              "active": true
             },
             {
               "field": {
@@ -41,9 +41,9 @@
                   "Property": "transaction_type"
                 }
               },
+              "queryRef": "fct_aml_transaction_alerts.transaction_type",
               "nativeQueryRef": "transaction_type",
-              "active": true,
-              "queryRef": "fct_aml_transaction_alerts.transaction_type"
+              "active": true
             },
             {
               "field": {
@@ -56,8 +56,9 @@
                   "Property": "Total Alerts"
                 }
               },
+              "queryRef": "fct_aml_transaction_alerts.Total Alerts",
               "nativeQueryRef": "Total Alerts",
-              "queryRef": "fct_aml_transaction_alerts.Total Alerts"
+              "active": false
             }
           ]
         }
@@ -119,7 +120,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"description\":\"Risk by transaction type heatmap\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":{\"left\":12,\"right\":16,\"bottom\":12,\"top\":12},\"transform\":[{\"as\":\"risk\",\"calculate\":\"upper(datum['alert_risk_level'])\"},{\"as\":\"label\",\"calculate\":\"datum['Total Alerts'] >= 1000000 ? format(datum['Total Alerts']/1e6, '.2f') + 'M' : datum['Total Alerts'] >= 1000 ? format(datum['Total Alerts']/1e3, '.1f') + 'K' : format(datum['Total Alerts'], 'd')\"}],\"encoding\":{\"y\":{\"field\":\"risk\",\"type\":\"nominal\",\"sort\":[\"CRITICAL\",\"HIGH\",\"MEDIUM\"],\"axis\":{\"ticks\":false,\"domain\":false,\"labelColor\":\"#0F2747\",\"labelFont\":\"Segoe UI\",\"labelFontWeight\":600,\"labelFontSize\":12,\"labelAlign\":\"right\",\"labelPadding\":10,\"title\":null}},\"x\":{\"field\":\"transaction_type\",\"type\":\"nominal\",\"axis\":{\"ticks\":false,\"domain\":false,\"labelColor\":\"#0F2747\",\"labelFont\":\"Segoe UI\",\"labelFontSize\":11,\"labelAngle\":0,\"labelLimit\":140,\"title\":null}}},\"layer\":[{\"mark\":{\"type\":\"rect\",\"cornerRadius\":2},\"encoding\":{\"color\":{\"field\":\"Total Alerts\",\"type\":\"quantitative\",\"scale\":{\"scheme\":\"blues\"},\"legend\":null},\"tooltip\":[{\"field\":\"risk\",\"title\":\"Risk level\",\"type\":\"nominal\"},{\"field\":\"transaction_type\",\"title\":\"Transaction type\",\"type\":\"nominal\"},{\"field\":\"Total Alerts\",\"title\":\"Alerts\",\"type\":\"quantitative\",\"format\":\",\"}]}},{\"mark\":{\"type\":\"text\",\"font\":\"Segoe UI\",\"fontWeight\":600,\"fontSize\":11},\"encoding\":{\"text\":{\"field\":\"label\"},\"color\":{\"condition\":{\"test\":\"datum['Total Alerts'] > 200000\",\"value\":\"#FFFFFF\"},\"value\":\"#0F2747\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"}}'"
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"description\":\"Risk by transaction type heatmap\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":{\"left\":12,\"right\":16,\"bottom\":12,\"top\":12},\"transform\":[{\"as\":\"risk\",\"calculate\":\"upper(datum[''alert_risk_level''])\"},{\"as\":\"label\",\"calculate\":\"datum[''Total Alerts''] >= 1000000 ? format(datum[''Total Alerts'']/1e6, ''.2f'') + ''M'' : datum[''Total Alerts''] >= 1000 ? format(datum[''Total Alerts'']/1e3, ''.1f'') + ''K'' : format(datum[''Total Alerts''], ''d'')\"}],\"encoding\":{\"y\":{\"field\":\"risk\",\"type\":\"nominal\",\"sort\":[\"CRITICAL\",\"HIGH\",\"MEDIUM\"],\"axis\":{\"ticks\":false,\"domain\":false,\"labelColor\":\"#0F2747\",\"labelFont\":\"Segoe UI\",\"labelFontWeight\":600,\"labelFontSize\":12,\"labelAlign\":\"right\",\"labelPadding\":10,\"title\":null}},\"x\":{\"field\":\"transaction_type\",\"type\":\"nominal\",\"axis\":{\"ticks\":false,\"domain\":false,\"labelColor\":\"#0F2747\",\"labelFont\":\"Segoe UI\",\"labelFontSize\":11,\"labelAngle\":0,\"labelLimit\":140,\"title\":null}}},\"layer\":[{\"mark\":{\"type\":\"rect\",\"cornerRadius\":2},\"encoding\":{\"color\":{\"field\":\"Total Alerts\",\"type\":\"quantitative\",\"scale\":{\"scheme\":\"blues\"},\"legend\":null},\"tooltip\":[{\"field\":\"risk\",\"title\":\"Risk level\",\"type\":\"nominal\"},{\"field\":\"transaction_type\",\"title\":\"Transaction type\",\"type\":\"nominal\"},{\"field\":\"Total Alerts\",\"title\":\"Alerts\",\"type\":\"quantitative\",\"format\":\",\"}]}},{\"mark\":{\"type\":\"text\",\"font\":\"Segoe UI\",\"fontWeight\":600,\"fontSize\":11},\"encoding\":{\"text\":{\"field\":\"label\"},\"color\":{\"condition\":{\"test\":\"datum[''Total Alerts''] > 200000\",\"value\":\"#FFFFFF\"},\"value\":\"#0F2747\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"}}'"
                 }
               }
             },
@@ -127,6 +128,39 @@
               "expr": {
                 "Literal": {
                   "Value": "'vegaLite'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "226.5999984741211D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "890D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.9.1.20260331#0615a47d'"
                 }
               }
             }

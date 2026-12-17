@@ -10,11 +10,11 @@
 |---|---|
 | Monitored PaySim transactions | 6,362,620 |
 | Alerts (project score 35 or more) | 1,344,408 (21.1% of transactions) |
-| High-priority review queue (CRITICAL alerts) | 157,979 - a prioritised analyst-review population, **not** an STR filing population |
+| High-priority review queue (CRITICAL alerts) | 157,979 - a prioritised analyst-review population, nothing is reported or filed |
 | CRITICAL tier vs PaySim fraud label | 2.349% fraud rate, lift 18.2x (evaluation only) |
-| Alert exposure | AED 2.42 trillion (raw PaySim amount x 3.67); review queue AED 784.8 billion |
+| Alerted transaction value | AED 2.42 trillion (raw PaySim amount x 3.67); review queue AED 784.8 billion |
 | Structuring pattern | 177,081 eligible beneficiary-days, 5 flagged |
-| Dormant reactivation / PF proxy records | 75,383 / 64,403 (modelled heuristics) |
+| Dormant reactivations / high-value (AED 250,000+) | 75,383 / 64,403 (project-defined heuristics) |
 | Velocity anomalies | 2,534 of 4,679,385 beneficiary account-days |
 | dbt | 16 models, 36 tests passing |
 | SQL validation | 62 checks passing, plus 9 ML holdout checks (6 pass/fail, 3 informational) |
@@ -34,7 +34,7 @@ The PaySim fraud label is **evaluation only**. It is never used in the score.
 
 ## What this project demonstrates
 
-A method for building, calibrating and honestly evaluating rule-based AML transaction monitoring, on synthetic data:
+A method for building, revising and honestly evaluating rule-based AML transaction monitoring, on synthetic data:
 
 - **Rules (raw PaySim units).** Score = 15 (outbound type: CASH_OUT or TRANSFER) + 20 (High Value: raw amount 500,000 or more, equal to AED 1,835,000 at a fixed 3.67) + 20 (Balance Depletion: outbound, starting balance above 0, amount / balance at or above 1.0). Alert = score 35 or more; CRITICAL 55 or more; HIGH 35-54.
 - **Leakage remediation.** The original version (v5.1) scored a fraud-linked rule built from the fraud label and a balance-inconsistency rule, and flagged a random virtual-asset proxy. All three were removed or made diagnostic. Balance inconsistency is an anti-signal in PaySim (45 fraud rows among 2,467,115 triggers). The full-drain "reconciling" pattern (8,008 rows, 100% fraud) is a simulator artefact of how PaySim injects fraud, so it is reported as a diagnostic and not scored.
@@ -48,7 +48,7 @@ A method for building, calibrating and honestly evaluating rule-based AML transa
 
 Balance Depletion alone catches 97.7% of PaySim fraud. That reflects how PaySim generates fraud (drain-the-account transfers). It is not a claim about real-world precision.
 
-- **Time instability.** Out-of-time check (steps 1-372 vs 373 onward): CRITICAL fraud rate 1.412% vs 7.024%, HIGH 0.232% vs 1.062%. This is documented as time instability in the synthetic data. Thresholds were not retuned.
+- **Temporal instability.** Temporal stability split (steps 1-372 vs 373 onward): CRITICAL fraud rate 1.412% vs 7.024%, HIGH 0.232% vs 1.062%. This is documented as time instability in the synthetic data. Thresholds were not retuned.
 - **Structuring.** 3 or more outbound transactions to one beneficiary in a simulated day, each under AED 40,000, with an aggregate of AED 40,000 or more: 5 flagged of 177,081 eligible beneficiary-days.
 
 ## Units
@@ -59,17 +59,17 @@ PaySim amounts are kept in raw units for all rule thresholds. AED figures are an
 
 | Page | Content |
 |---|---|
-| 1. Executive AML Overview | Monitored transactions, alerts, review queue, AED exposure, critical rate, alerts by risk level, rule concentration |
-| 2. Detection & Investigation | Rule performance vs fraud label, risk heatmap, multi-transaction beneficiary-days with flagged markers, dormant / PF-proxy records |
-| 3. ML & Anomaly Intelligence | ML tier distribution (IEEE-CIS), average score by tier, velocity anomalies, model governance notes |
-| 4. Regulatory & Compliance Readiness | Review queue by transaction type, alert funnel (Original vs Recalibrated), out-of-time stability, framework notes |
+| 1. Executive AML Overview | Monitored transactions, total alerts, alerted value, alert rate, alerts by risk level, rule concentration |
+| 2. Detection & Investigation | Review queue, HIGH alerts, structuring flagged days, high-value dormant reactivations; rule performance, risk heatmap, beneficiary-days, dormant value split |
+| 3. ML & Anomaly Intelligence | ML tier counts and velocity anomalies; tier distribution (IEEE-CIS), average score by tier, velocity anomalies, model governance notes |
+| 4. Review Queue Profile | Queue value, queue transfers, critical share of alerts, critical fraud-label rate; value by type, alert funnel (Original vs Revised Rules), temporal stability split, method notes |
 
 ### Dashboard preview
 
 ![Executive AML Overview](dashboards/01_executive_aml_overview.png)
 ![Detection & Investigation](dashboards/02_detection_and_investigation.png)
 ![ML & Anomaly Intelligence](dashboards/03_ml_and_anomaly_intelligence.png)
-![Regulatory & Compliance Readiness](dashboards/04_regulatory_and_compliance_readiness.png)
+![Review Queue Profile](dashboards/04_review_queue_profile.png)
 
 ### Random Forest feature importance (IEEE-CIS)
 
@@ -120,11 +120,11 @@ Requires Power BI Desktop and PostgreSQL with `aml_db` / `dbt_dev` built as abov
 
 - The method is demonstrated on **synthetic PaySim data**. Volumes, rates and typologies do not represent real UAE activity or real-world precision.
 - The PaySim fraud label is used for evaluation only. The drain pattern reflects how PaySim injects fraud.
-- Thresholds are project-defined. The high-priority review queue is **not** an STR filing population and is not a finding of suspicious activity.
-- Out-of-time fraud rates differ strongly between halves of the timeline (time instability); thresholds were not retuned.
+- Thresholds are project-defined. The high-priority review queue is not a finding of suspicious activity; nothing is reported or filed.
+- Temporal split fraud rates differ strongly between halves of the timeline (time instability); thresholds were not retuned.
 - Report dates are simulated (1-31 Aug 2026, from the PaySim `step` field).
 - PaySim originator IDs are mostly single-use, so repeat-account logic groups by beneficiary.
-- Dormant reactivation uses a seven-simulated-day gap; the proliferation-financing proxy is a heuristic subset of it, not confirmed proliferation financing.
+- Dormant reactivation uses a seven-simulated-day gap; the high-value subset (AED 250,000 or more) is a project-defined heuristic.
 - ML precision and recall are holdout-only; tier visuals include training rows; missing card2 / card3 values are filled with 0.
 
 ## Author

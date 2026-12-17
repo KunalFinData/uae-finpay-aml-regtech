@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
   "themeCollection": {
     "customTheme": {
       "name": "AML_RegTech_v339147128341637927.json",
@@ -46,16 +46,12 @@
           "name": "AML_RegTech_v339147128341637927.json",
           "path": "AML_RegTech_v339147128341637927.json",
           "type": "CustomTheme"
-        },
-        {
-          "name": "feature_importance.png",
-          "path": "feature_importance.png",
-          "type": "Image"
         }
       ]
     }
   ],
   "settings": {
     "useEnhancedTooltips": false
-  }
+  },
+  "linguisticSchemaSyncVersion": 2
 }

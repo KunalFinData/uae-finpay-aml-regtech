@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "33000000000000000021",
   "position": {
     "x": 48,
@@ -42,7 +42,8 @@
                 }
               },
               "queryRef": "fct_ml_aml_scores.ML Scored Transactions",
-              "nativeQueryRef": "ML Scored Transactions"
+              "nativeQueryRef": "ML Scored Transactions",
+              "active": false
             }
           ]
         }
@@ -104,7 +105,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"description\":\"ML risk tier distribution\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":{\"left\":20,\"right\":20,\"bottom\":18,\"top\":36},\"transform\":[{\"as\":\"tier\",\"calculate\":\"datum['ml_risk_tier']\"},{\"filter\":\"indexof(['High','Medium','Low'], datum.tier) >= 0\"},{\"as\":\"volume\",\"calculate\":\"datum['ML Scored Transactions']\"},{\"as\":\"tierOrder\",\"calculate\":\"datum.tier == 'High' ? 1 : datum.tier == 'Medium' ? 2 : 3\"},{\"joinaggregate\":[{\"field\":\"volume\",\"op\":\"sum\",\"as\":\"total\"}]},{\"as\":\"share\",\"calculate\":\"datum.volume / max(datum.total, 1)\"},{\"as\":\"label\",\"calculate\":\"datum.share < 0.08 ? format(datum.share, '.1%') : format(datum.volume, ',') + ' (' + format(datum.share, '.1%') + ')'\"},{\"window\":[{\"op\":\"sum\",\"field\":\"share\",\"as\":\"x_end\"}],\"sort\":[{\"field\":\"tierOrder\",\"order\":\"ascending\"}]},{\"as\":\"x_start\",\"calculate\":\"datum.x_end - datum.share\"},{\"as\":\"x_mid\",\"calculate\":\"datum.x_start + (datum.share / 2)\"}],\"layer\":[{\"mark\":{\"type\":\"rect\",\"cornerRadius\":3},\"encoding\":{\"y\":{\"value\":{\"expr\":\"height*0.30\"}},\"y2\":{\"value\":{\"expr\":\"height*0.62\"}},\"x\":{\"field\":\"x_start\",\"type\":\"quantitative\",\"scale\":{\"domain\":[0,1]},\"axis\":null},\"x2\":{\"field\":\"x_end\"},\"color\":{\"field\":\"tier\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"High\",\"Medium\",\"Low\"],\"range\":[\"#8B5CF6\",\"#3B82F6\",\"#10B981\"]},\"legend\":{\"orient\":\"top\",\"title\":null,\"labelFont\":\"Segoe UI\",\"labelFontSize\":12,\"symbolType\":\"square\"}},\"tooltip\":[{\"field\":\"tier\",\"title\":\"ML Risk Tier\",\"type\":\"nominal\"},{\"field\":\"volume\",\"title\":\"Transactions\",\"type\":\"quantitative\",\"format\":\",\"},{\"field\":\"share\",\"title\":\"Share\",\"type\":\"quantitative\",\"format\":\".1%\"}]}},{\"mark\":{\"type\":\"text\",\"font\":\"Segoe UI\",\"color\":\"#FFFFFF\",\"baseline\":\"middle\",\"align\":\"center\",\"fontWeight\":600,\"fontSize\":12},\"encoding\":{\"y\":{\"value\":{\"expr\":\"height*0.46\"}},\"x\":{\"field\":\"x_mid\",\"type\":\"quantitative\",\"scale\":{\"domain\":[0,1]}},\"text\":{\"field\":\"label\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"}}'"
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"description\":\"ML risk tier distribution\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":{\"left\":20,\"right\":20,\"bottom\":18,\"top\":36},\"transform\":[{\"as\":\"tier\",\"calculate\":\"datum[''ml_risk_tier'']\"},{\"filter\":\"indexof([''High'',''Medium'',''Low''], datum.tier) >= 0\"},{\"as\":\"volume\",\"calculate\":\"datum[''ML Scored Transactions'']\"},{\"as\":\"tierOrder\",\"calculate\":\"datum.tier == ''High'' ? 1 : datum.tier == ''Medium'' ? 2 : 3\"},{\"joinaggregate\":[{\"field\":\"volume\",\"op\":\"sum\",\"as\":\"total\"}]},{\"as\":\"share\",\"calculate\":\"datum.volume / max(datum.total, 1)\"},{\"as\":\"label\",\"calculate\":\"datum.share < 0.08 ? format(datum.share, ''.1%'') : format(datum.volume, '','') + '' ('' + format(datum.share, ''.1%'') + '')''\"},{\"window\":[{\"op\":\"sum\",\"field\":\"share\",\"as\":\"x_end\"}],\"sort\":[{\"field\":\"tierOrder\",\"order\":\"ascending\"}]},{\"as\":\"x_start\",\"calculate\":\"datum.x_end - datum.share\"},{\"as\":\"x_mid\",\"calculate\":\"datum.x_start + (datum.share / 2)\"}],\"layer\":[{\"mark\":{\"type\":\"rect\",\"cornerRadius\":3},\"encoding\":{\"y\":{\"value\":{\"expr\":\"height*0.30\"}},\"y2\":{\"value\":{\"expr\":\"height*0.62\"}},\"x\":{\"field\":\"x_start\",\"type\":\"quantitative\",\"scale\":{\"domain\":[0,1]},\"axis\":null},\"x2\":{\"field\":\"x_end\"},\"color\":{\"field\":\"tier\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"High\",\"Medium\",\"Low\"],\"range\":[\"#8B5CF6\",\"#3B82F6\",\"#10B981\"]},\"legend\":{\"orient\":\"top\",\"title\":null,\"labelFont\":\"Segoe UI\",\"labelFontSize\":12,\"symbolType\":\"square\"}},\"tooltip\":[{\"field\":\"tier\",\"title\":\"ML Risk Tier\",\"type\":\"nominal\"},{\"field\":\"volume\",\"title\":\"Transactions\",\"type\":\"quantitative\",\"format\":\",\"},{\"field\":\"share\",\"title\":\"Share\",\"type\":\"quantitative\",\"format\":\".1%\"}]}},{\"mark\":{\"type\":\"text\",\"font\":\"Segoe UI\",\"color\":\"#FFFFFF\",\"baseline\":\"middle\",\"align\":\"center\",\"fontWeight\":600,\"fontSize\":12},\"encoding\":{\"y\":{\"value\":{\"expr\":\"height*0.46\"}},\"x\":{\"field\":\"x_mid\",\"type\":\"quantitative\",\"scale\":{\"domain\":[0,1]}},\"text\":{\"field\":\"label\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"}}'"
                 }
               }
             },
@@ -112,6 +113,39 @@
               "expr": {
                 "Literal": {
                   "Value": "'vegaLite'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "226.5999984741211D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "890D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.9.1.20260331#0615a47d'"
                 }
               }
             }
