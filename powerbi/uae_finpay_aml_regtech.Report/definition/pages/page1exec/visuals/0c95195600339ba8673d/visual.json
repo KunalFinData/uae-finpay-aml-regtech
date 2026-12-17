@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "0c95195600339ba8673d",
   "position": {
     "x": 664,
@@ -42,7 +42,8 @@
                 }
               },
               "queryRef": "Rule.Alert Rule Count",
-              "nativeQueryRef": "Alert Rule Count"
+              "nativeQueryRef": "Alert Rule Count",
+              "active": false
             },
             {
               "field": {
@@ -56,7 +57,8 @@
                 }
               },
               "queryRef": "Rule.Alert Rule Cumulative %",
-              "nativeQueryRef": "Alert Rule Cumulative %"
+              "nativeQueryRef": "Alert Rule Cumulative %",
+              "active": false
             }
           ]
         }
@@ -126,6 +128,39 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "342.5999984741211D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1194D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.9.1.20260331#0615a47d'"
                 }
               }
             }

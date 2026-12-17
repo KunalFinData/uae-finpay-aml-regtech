@@ -44,7 +44,7 @@ table fct_alert_funnel
 		annotation SummarizationSetBy = Automatic
 
 	column fraud_hits
-		dataType: int64
+		dataType: double
 		formatString: 0
 		lineageTag: 6beae2ef-ebc5-4c20-a1f1-3370829e4cf4
 		summarizeBy: sum
@@ -87,3 +87,4 @@ table fct_alert_funnel
 				    Typed
 
 	annotation PBI_ResultType = Table
+

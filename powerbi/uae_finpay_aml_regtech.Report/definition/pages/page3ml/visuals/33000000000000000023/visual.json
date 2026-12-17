@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "33000000000000000023",
   "position": {
     "x": 48,
@@ -26,9 +26,9 @@
                   "Property": "ml_risk_tier"
                 }
               },
+              "queryRef": "fct_ml_aml_scores.ml_risk_tier",
               "nativeQueryRef": "ml_risk_tier",
-              "active": true,
-              "queryRef": "fct_ml_aml_scores.ml_risk_tier"
+              "active": true
             },
             {
               "field": {
@@ -41,8 +41,9 @@
                   "Property": "Avg ML Fraud Score"
                 }
               },
+              "queryRef": "fct_ml_aml_scores.Avg ML Fraud Score",
               "nativeQueryRef": "Avg ML Fraud Score",
-              "queryRef": "fct_ml_aml_scores.Avg ML Fraud Score"
+              "active": false
             }
           ]
         }
@@ -104,7 +105,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"description\":\"Average ML score by tier\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":{\"left\":8,\"right\":20,\"bottom\":8,\"top\":8},\"transform\":[{\"as\":\"label\",\"calculate\":\"format(datum['Avg ML Fraud Score'], '.4f')\"}],\"encoding\":{\"x\":{\"field\":\"Avg ML Fraud Score\",\"scale\":{\"nice\":false,\"zero\":true},\"axis\":{\"labelColor\":\"#6B7280\",\"title\":null,\"labelFontSize\":10,\"grid\":true,\"gridColor\":\"#E5E9F0\"},\"type\":\"quantitative\"},\"y\":{\"field\":\"ml_risk_tier\",\"axis\":{\"domain\":false,\"ticks\":false,\"labelFontWeight\":600,\"labelFont\":\"Segoe UI\",\"labelColor\":\"#0F2747\",\"title\":null,\"labelFontSize\":13},\"sort\":[\"High\",\"Medium\",\"Low\"],\"type\":\"nominal\"}},\"layer\":[{\"mark\":{\"cornerRadiusEnd\":2,\"height\":{\"band\":0.42},\"type\":\"bar\"},\"encoding\":{\"tooltip\":[{\"field\":\"ml_risk_tier\",\"title\":\"ML risk tier\",\"type\":\"nominal\"},{\"field\":\"Avg ML Fraud Score\",\"title\":\"Average ML score\",\"format\":\".4f\",\"type\":\"quantitative\"}],\"color\":{\"field\":\"ml_risk_tier\",\"scale\":{\"range\":[\"#8B5CF6\",\"#3B82F6\",\"#10B981\"],\"domain\":[\"High\",\"Medium\",\"Low\"]},\"type\":\"nominal\",\"legend\":null}}},{\"mark\":{\"baseline\":\"middle\",\"dx\":10,\"color\":\"#0F2747\",\"align\":\"left\",\"fontWeight\":600,\"type\":\"text\",\"font\":\"Segoe UI\",\"fontSize\":13},\"encoding\":{\"text\":{\"field\":\"label\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"}}'"
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"description\":\"Average ML score by tier\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":{\"left\":8,\"right\":20,\"bottom\":8,\"top\":8},\"transform\":[{\"as\":\"label\",\"calculate\":\"format(datum[''Avg ML Fraud Score''], ''.4f'')\"}],\"encoding\":{\"x\":{\"field\":\"Avg ML Fraud Score\",\"scale\":{\"nice\":false,\"zero\":true},\"axis\":{\"labelColor\":\"#6B7280\",\"title\":null,\"labelFontSize\":10,\"grid\":true,\"gridColor\":\"#E5E9F0\"},\"type\":\"quantitative\"},\"y\":{\"field\":\"ml_risk_tier\",\"axis\":{\"domain\":false,\"ticks\":false,\"labelFontWeight\":600,\"labelFont\":\"Segoe UI\",\"labelColor\":\"#0F2747\",\"title\":null,\"labelFontSize\":13},\"sort\":[\"High\",\"Medium\",\"Low\"],\"type\":\"nominal\"}},\"layer\":[{\"mark\":{\"cornerRadiusEnd\":2,\"height\":{\"band\":0.42},\"type\":\"bar\"},\"encoding\":{\"tooltip\":[{\"field\":\"ml_risk_tier\",\"title\":\"ML risk tier\",\"type\":\"nominal\"},{\"field\":\"Avg ML Fraud Score\",\"title\":\"Average ML score\",\"format\":\".4f\",\"type\":\"quantitative\"}],\"color\":{\"field\":\"ml_risk_tier\",\"scale\":{\"range\":[\"#8B5CF6\",\"#3B82F6\",\"#10B981\"],\"domain\":[\"High\",\"Medium\",\"Low\"]},\"type\":\"nominal\",\"legend\":null}}},{\"mark\":{\"baseline\":\"middle\",\"dx\":10,\"color\":\"#0F2747\",\"align\":\"left\",\"fontWeight\":600,\"type\":\"text\",\"font\":\"Segoe UI\",\"fontSize\":13},\"encoding\":{\"text\":{\"field\":\"label\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"}}'"
                 }
               }
             },
@@ -112,6 +113,39 @@
               "expr": {
                 "Literal": {
                   "Value": "'vegaLite'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "226.5999984741211D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "890D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.9.1.20260331#0615a47d'"
                 }
               }
             }

@@ -27,7 +27,7 @@ table fct_out_of_time_stability
 		annotation SummarizationSetBy = Automatic
 
 	column fraud
-		dataType: int64
+		dataType: double
 		formatString: 0
 		lineageTag: 917a1ef1-bcd4-4845-8576-815b6706f634
 		summarizeBy: sum
@@ -54,3 +54,4 @@ table fct_out_of_time_stability
 				    Typed
 
 	annotation PBI_ResultType = Table
+

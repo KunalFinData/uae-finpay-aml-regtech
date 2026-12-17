@@ -175,6 +175,24 @@ table int_paysim_aml_rules
 
 		annotation SummarizationSetBy = Automatic
 
+	column diag_balance_inconsistency
+		dataType: int64
+		formatString: 0
+		lineageTag: f91f085a-ca40-4d11-b213-d5f646c9df69
+		summarizeBy: sum
+		sourceColumn: diag_balance_inconsistency
+
+		annotation SummarizationSetBy = Automatic
+
+	column diag_full_drain_reconciling
+		dataType: int64
+		formatString: 0
+		lineageTag: 66083108-b1d7-4f9e-99b3-7afba052d7bf
+		summarizeBy: sum
+		sourceColumn: diag_full_drain_reconciling
+
+		annotation SummarizationSetBy = Automatic
+
 	partition int_paysim_aml_rules = m
 		mode: import
 		source =

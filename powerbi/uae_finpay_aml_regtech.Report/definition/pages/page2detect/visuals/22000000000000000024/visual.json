@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "22000000000000000024",
   "position": {
     "x": 968,
@@ -26,9 +26,9 @@
                   "Property": "high_value_dormant_reactivation_flag"
                 }
               },
+              "queryRef": "fct_dormant_reactivation.high_value_dormant_reactivation_flag",
               "nativeQueryRef": "high_value_dormant_reactivation_flag",
-              "active": true,
-              "queryRef": "fct_dormant_reactivation.high_value_dormant_reactivation_flag"
+              "active": true
             },
             {
               "field": {
@@ -41,8 +41,9 @@
                   "Property": "Dormant Reactivations"
                 }
               },
+              "queryRef": "fct_dormant_reactivation.Dormant Reactivations",
               "nativeQueryRef": "Dormant Reactivations",
-              "queryRef": "fct_dormant_reactivation.Dormant Reactivations"
+              "active": false
             }
           ]
         }
@@ -104,7 +105,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"description\":\"Dormant-reactivation records split by modelled PF proxy status\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":{\"left\":12,\"right\":24,\"bottom\":12,\"top\":20},\"transform\":[{\"filter\":\"isValid(datum['Dormant Reactivations'])\"},{\"as\":\"category\",\"calculate\":\"indexof(['true','1'], lower(toString(datum['high_value_dormant_reactivation_flag']))) >= 0 ? 'PF proxy (modelled subset)' : 'Dormant, no PF proxy'\"},{\"as\":\"label\",\"calculate\":\"format(datum['Dormant Reactivations'], ',') + ' records'\"}],\"layer\":[{\"mark\":{\"type\":\"bar\",\"cornerRadiusEnd\":3,\"height\":{\"band\":0.45}},\"encoding\":{\"y\":{\"field\":\"category\",\"type\":\"nominal\",\"axis\":{\"domain\":false,\"ticks\":false,\"labelFont\":\"Segoe UI\",\"labelFontSize\":12,\"labelFontWeight\":600,\"labelColor\":\"#0F2747\",\"title\":null,\"labelLimit\":260},\"sort\":[\"PF proxy (modelled subset)\",\"Dormant, no PF proxy\"]},\"x\":{\"field\":\"Dormant Reactivations\",\"type\":\"quantitative\",\"scale\":{\"domain\":[0,70000],\"zero\":true},\"axis\":{\"title\":\"Flagged records\",\"titleFontSize\":10.5,\"titleColor\":\"#4B5A70\",\"titleFont\":\"Segoe UI\",\"values\":[0,20000,40000,60000],\"format\":\"~s\",\"grid\":true,\"gridColor\":\"#EDF1F6\"}},\"tooltip\":[{\"field\":\"category\",\"title\":\"Status\",\"type\":\"nominal\"},{\"field\":\"Dormant Reactivations\",\"title\":\"Dormant-reactivation records\",\"type\":\"quantitative\",\"format\":\",\"}],\"color\":{\"field\":\"category\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"PF proxy (modelled subset)\",\"Dormant, no PF proxy\"],\"range\":[\"#8B5CF6\",\"#C4B5FD\"]},\"legend\":null}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"middle\",\"dx\":8,\"font\":\"Segoe UI\",\"fontSize\":12,\"fontWeight\":600,\"color\":\"#0F2747\"},\"encoding\":{\"y\":{\"field\":\"category\",\"type\":\"nominal\",\"sort\":[\"PF proxy (modelled subset)\",\"Dormant, no PF proxy\"]},\"x\":{\"field\":\"Dormant Reactivations\",\"type\":\"quantitative\"},\"text\":{\"field\":\"label\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"}}'"
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"description\":\"Dormant-reactivation records split by value band\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":{\"left\":12,\"right\":24,\"bottom\":12,\"top\":20},\"transform\":[{\"filter\":\"isValid(datum[''Dormant Reactivations''])\"},{\"as\":\"category\",\"calculate\":\"indexof([''true'',''1''], lower(toString(datum[''high_value_dormant_reactivation_flag'']))) >= 0 ? ''High value (AED 250,000+)'' : ''AED 100,000 to 250,000''\"},{\"as\":\"label\",\"calculate\":\"format(datum[''Dormant Reactivations''], '','') + '' records''\"}],\"layer\":[{\"mark\":{\"type\":\"bar\",\"cornerRadiusEnd\":3,\"height\":{\"band\":0.45}},\"encoding\":{\"y\":{\"field\":\"category\",\"type\":\"nominal\",\"axis\":{\"domain\":false,\"ticks\":false,\"labelFont\":\"Segoe UI\",\"labelFontSize\":12,\"labelFontWeight\":600,\"labelColor\":\"#0F2747\",\"title\":null,\"labelLimit\":260},\"sort\":[\"High value (AED 250,000+)\",\"AED 100,000 to 250,000\"]},\"x\":{\"field\":\"Dormant Reactivations\",\"type\":\"quantitative\",\"scale\":{\"domain\":[0,70000],\"zero\":true},\"axis\":{\"title\":\"Flagged records\",\"titleFontSize\":10.5,\"titleColor\":\"#4B5A70\",\"titleFont\":\"Segoe UI\",\"values\":[0,20000,40000,60000],\"format\":\"~s\",\"grid\":true,\"gridColor\":\"#EDF1F6\"}},\"tooltip\":[{\"field\":\"category\",\"title\":\"Status\",\"type\":\"nominal\"},{\"field\":\"Dormant Reactivations\",\"title\":\"Dormant-reactivation records\",\"type\":\"quantitative\",\"format\":\",\"}],\"color\":{\"field\":\"category\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"High value (AED 250,000+)\",\"AED 100,000 to 250,000\"],\"range\":[\"#8B5CF6\",\"#C4B5FD\"]},\"legend\":null}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"middle\",\"dx\":8,\"font\":\"Segoe UI\",\"fontSize\":12,\"fontWeight\":600,\"color\":\"#0F2747\"},\"encoding\":{\"y\":{\"field\":\"category\",\"type\":\"nominal\",\"sort\":[\"High value (AED 250,000+)\",\"AED 100,000 to 250,000\"]},\"x\":{\"field\":\"Dormant Reactivations\",\"type\":\"quantitative\"},\"text\":{\"field\":\"label\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"}}'"
                 }
               }
             },
@@ -112,6 +113,39 @@
               "expr": {
                 "Literal": {
                   "Value": "'vegaLite'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "229D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "890D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'1.9.1.20260331#0615a47d'"
                 }
               }
             }
@@ -274,7 +308,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dormant Reactivation Records by PF Proxy Status (modelled)'"
+                  "Value": "'Dormant Accounts: High-Value Reactivation Split'"
                 }
               }
             },
@@ -319,7 +353,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dormant-reactivation flagged records split by modelled PF proxy; the proxy is a subset, not confirmed PF'"
+                  "Value": "'Flagged records split at AED 250,000; a project-defined heuristic'"
                 }
               }
             },

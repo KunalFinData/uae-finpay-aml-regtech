@@ -11,6 +11,7 @@ table fct_dormant_reactivation
 
 	measure 'Avg Alerts per Flagged Account' = DIVIDE([Total Alerts], DISTINCTCOUNT(fct_aml_transaction_alerts[beneficiary_account]))
 		formatString: #,0.0
+		lineageTag: f529b82e-f5d5-4ec9-953a-c33f0dfe9924
 
 	column beneficiary_account
 		dataType: string

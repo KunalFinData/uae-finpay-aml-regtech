@@ -1,6 +1,10 @@
 table fct_aml_transaction_alerts
 	lineageTag: 7cb9c047-8542-4289-af0e-58c4c20a09ba
 
+	measure 'Alert Rate %' = DIVIDE([Total Alerts], [Monitored Transactions], 0)
+		formatString: 0.0%
+		lineageTag: 102ce007-3ee8-4927-a96f-4b6f02991bfd
+
 	measure 'Total Alerts' = COUNTROWS(fct_aml_transaction_alerts)
 		formatString: 0
 		lineageTag: e8c8b949-935f-4b8d-ba49-15cb347749a2
@@ -21,12 +25,15 @@ table fct_aml_transaction_alerts
 
 	measure 'Monitored Transactions' = COUNTROWS('stg_paysim_transactions')
 		formatString: #,0
+		lineageTag: 5f6a9665-3f13-462b-92fb-3810ced5ea51
 
 	measure 'High Alerts' = CALCULATE([Total Alerts], fct_aml_transaction_alerts[alert_risk_level] = "HIGH")
 		formatString: #,0
+		lineageTag: fdd0ebe9-fc6d-44c6-aebc-5631d0b4d796
 
 	measure 'Medium Alerts' = CALCULATE([Total Alerts], fct_aml_transaction_alerts[alert_risk_level] = "MEDIUM")
 		formatString: #,0
+		lineageTag: 057ad2cd-6e53-47ee-b3e3-484749badcc3
 
 	measure 'Alert Rule Count - High Value' = SUM(fct_aml_transaction_alerts[rule_high_value])
 		formatString: #,0
