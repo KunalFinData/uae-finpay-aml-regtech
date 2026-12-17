@@ -14,17 +14,17 @@ stages as (
     union all
     select 2, 'Original rules, label removed', 'documented', 3164040, 8197
     union all
-    select 3, 'Recalibrated: CRITICAL (review queue)', 'computed',
+    select 3, 'Revised Rules: CRITICAL (review queue)', 'computed',
         sum(case when aml_risk_score >= 55 then 1 else 0 end),
         sum(case when aml_risk_score >= 55 then is_fraud else 0 end)
     from r
     union all
-    select 4, 'Recalibrated: HIGH', 'computed',
+    select 4, 'Revised Rules: HIGH', 'computed',
         sum(case when aml_risk_score >= 35 and aml_risk_score < 55 then 1 else 0 end),
         sum(case when aml_risk_score >= 35 and aml_risk_score < 55 then is_fraud else 0 end)
     from r
     union all
-    select 5, 'Recalibrated: all alerts', 'computed',
+    select 5, 'Revised Rules: all alerts', 'computed',
         sum(case when aml_risk_score >= 35 then 1 else 0 end),
         sum(case when aml_risk_score >= 35 then is_fraud else 0 end)
     from r

@@ -48,7 +48,7 @@ A method for building, calibrating and honestly evaluating rule-based AML transa
 
 Balance Depletion alone catches 97.7% of PaySim fraud. That reflects how PaySim generates fraud (drain-the-account transfers). It is not a claim about real-world precision.
 
-- **Time instability.** Out-of-time check (steps 1-372 vs 373 onward): CRITICAL fraud rate 1.412% vs 7.024%, HIGH 0.232% vs 1.062%. This is documented as time instability in the synthetic data. Thresholds were not retuned.
+- **Time instability.** Temporal stability split (steps 1-372 vs 373 onward): CRITICAL fraud rate 1.412% vs 7.024%, HIGH 0.232% vs 1.062%. This is documented as time instability in the synthetic data. Thresholds were not retuned.
 - **Structuring.** 3 or more outbound transactions to one beneficiary in a simulated day, each under AED 40,000, with an aggregate of AED 40,000 or more: 5 flagged of 177,081 eligible beneficiary-days.
 
 ## Units
@@ -62,7 +62,7 @@ PaySim amounts are kept in raw units for all rule thresholds. AED figures are an
 | 1. Executive AML Overview | Monitored transactions, alerts, review queue, AED exposure, critical rate, alerts by risk level, rule concentration |
 | 2. Detection & Investigation | Rule performance vs fraud label, risk heatmap, multi-transaction beneficiary-days with flagged markers, dormant / PF-proxy records |
 | 3. ML & Anomaly Intelligence | ML tier distribution (IEEE-CIS), average score by tier, velocity anomalies, model governance notes |
-| 4. Regulatory & Compliance Readiness | Review queue by transaction type, alert funnel (Original vs Recalibrated), out-of-time stability, framework notes |
+| 4. Regulatory & Compliance Readiness | Review queue by transaction type, alert funnel (Original vs Revised Rules), out-of-time stability, framework notes |
 
 ### Dashboard preview
 
@@ -121,7 +121,7 @@ Requires Power BI Desktop and PostgreSQL with `aml_db` / `dbt_dev` built as abov
 - The method is demonstrated on **synthetic PaySim data**. Volumes, rates and typologies do not represent real UAE activity or real-world precision.
 - The PaySim fraud label is used for evaluation only. The drain pattern reflects how PaySim injects fraud.
 - Thresholds are project-defined. The high-priority review queue is **not** an STR filing population and is not a finding of suspicious activity.
-- Out-of-time fraud rates differ strongly between halves of the timeline (time instability); thresholds were not retuned.
+- Temporal split fraud rates differ strongly between halves of the timeline (time instability); thresholds were not retuned.
 - Report dates are simulated (1-31 Aug 2026, from the PaySim `step` field).
 - PaySim originator IDs are mostly single-use, so repeat-account logic groups by beneficiary.
 - Dormant reactivation uses a seven-simulated-day gap; the proliferation-financing proxy is a heuristic subset of it, not confirmed proliferation financing.

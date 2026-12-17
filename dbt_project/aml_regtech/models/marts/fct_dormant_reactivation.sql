@@ -26,6 +26,6 @@ select
              and (step - prev_step) / 24 >= 7
              and amount_aed >= 250000
         then true else false
-    end as proliferation_financing_red_flag
+    end as high_value_dormant_reactivation_flag
 from ordered_txns
 where prev_step is not null

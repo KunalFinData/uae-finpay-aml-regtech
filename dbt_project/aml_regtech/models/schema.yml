@@ -123,7 +123,7 @@ models:
     description: "Before/after alert funnel: documented original reference rows and computed recalibrated rows."
 
   - name: fct_out_of_time_stability
-    description: "Out-of-time stability: alert tiers and PaySim fraud rate in steps 1-372 versus 373+ (evaluation only). Thresholds are not retuned per period."
+    description: "Temporal stability split: alert tiers and PaySim fraud rate in steps 1-372 versus 373+ (evaluation only). Thresholds are not retuned per period."
     columns:
       - name: period
         tests:

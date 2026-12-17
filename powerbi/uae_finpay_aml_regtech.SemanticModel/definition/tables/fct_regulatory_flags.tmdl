@@ -5,7 +5,7 @@ table fct_regulatory_flags
 		formatString: 0
 		lineageTag: 3e9e319d-88fd-4037-a80e-016c825d193e
 
-	measure 'Regulatory Exposure AED' = SUMX(fct_regulatory_flags, fct_regulatory_flags[amount] * 3.67)
+	measure 'Review-Queue Transaction Value' = SUMX(fct_regulatory_flags, fct_regulatory_flags[amount] * 3.67)
 		lineageTag: 6ab09719-a979-40f2-ba92-e0bc9042592a
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}

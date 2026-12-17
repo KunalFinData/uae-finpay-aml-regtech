@@ -42,7 +42,7 @@ UAE FinPay is a **fictional company** created for this portfolio. The project de
 | High-priority review queue | `fct_regulatory_flags` | 157,979 | Prioritised review population |
 | Rule performance | `fct_rule_performance` | 8 rows | Evaluation against the fraud label |
 | Alert funnel | `fct_alert_funnel` | 6 rows | Evaluation only |
-| Out-of-time stability | `fct_out_of_time_stability` | 6 rows (2 periods x 3 tiers) | Evaluation only |
+| Temporal stability split | `fct_out_of_time_stability` | 6 rows (2 periods x 3 tiers) | Evaluation only |
 | Structuring | `fct_structuring_alerts` | 177,081 eligible; 5 flagged | Rule-based |
 | Velocity anomalies | `fct_velocity_anomalies` | 2,534 of 4,679,385 | Statistical flag (z-score 3 or more) |
 | Dormant reactivation | `fct_dormant_reactivation` | 75,383 of 2,260,844 records (73,535 distinct beneficiaries) | Heuristic |

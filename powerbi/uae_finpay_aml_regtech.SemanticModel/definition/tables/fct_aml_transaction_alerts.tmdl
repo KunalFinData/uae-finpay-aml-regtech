@@ -5,7 +5,7 @@ table fct_aml_transaction_alerts
 		formatString: 0
 		lineageTag: e8c8b949-935f-4b8d-ba49-15cb347749a2
 
-	measure 'Total AED Exposure' = SUMX(fct_aml_transaction_alerts, fct_aml_transaction_alerts[amount] * 3.67)
+	measure 'Alerted Transaction Value' = SUMX(fct_aml_transaction_alerts, fct_aml_transaction_alerts[amount] * 3.67)
 		formatString: "AED"#,0.00;-"AED"#,0.00;"AED"#,0.00
 		lineageTag: 4fab1cea-32db-4b88-87d4-3c64bedf63de
 

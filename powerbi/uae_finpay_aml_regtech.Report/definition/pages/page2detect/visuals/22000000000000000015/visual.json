@@ -23,11 +23,11 @@
                       "Entity": "fct_aml_transaction_alerts"
                     }
                   },
-                  "Property": "Total AED Exposure"
+                  "Property": "Alerted Transaction Value"
                 }
               },
-              "nativeQueryRef": "Total AED Exposure",
-              "queryRef": "fct_aml_transaction_alerts.Total AED Exposure"
+              "nativeQueryRef": "Alerted Transaction Value",
+              "queryRef": "fct_aml_transaction_alerts.Alerted Transaction Value"
             }
           ]
         }
@@ -89,7 +89,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":0,\"transform\":[{\"calculate\":\"isValid(datum['Total AED Exposure']) ? 'AED ' + format(datum['Total AED Exposure'] / 1e12, '.2f') + 'T' : '-'\",\"as\":\"v\"}],\"layer\":[{\"mark\":{\"type\":\"rect\",\"color\":\"#0D9488\"},\"encoding\":{\"x\":{\"value\":0},\"x2\":{\"value\":{\"expr\":\"max(3, 6*sc)\"}},\"y\":{\"value\":0},\"y2\":{\"value\":{\"expr\":\"height\"}}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 12*sc)\"},\"fontWeight\":600,\"color\":\"#4B5A70\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"14*sc\"}},\"text\":{\"value\":\"Total Exposure\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 28*sc)\"},\"fontWeight\":600,\"color\":\"#047857\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"36*sc\"}},\"text\":{\"field\":\"v\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"bottom\",\"fontSize\":{\"expr\":\"max(7, 11*sc)\"},\"color\":\"#6B7280\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"height - 14*sc\"}},\"text\":{\"value\":\"Linked to alerts\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"},\"params\":[{\"name\":\"sc\",\"expr\":\"height/104\"}]}'"
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":0,\"transform\":[{\"calculate\":\"isValid(datum['Alerted Transaction Value']) ? 'AED ' + format(datum['Alerted Transaction Value'] / 1e12, '.2f') + 'T' : '-'\",\"as\":\"v\"}],\"layer\":[{\"mark\":{\"type\":\"rect\",\"color\":\"#0D9488\"},\"encoding\":{\"x\":{\"value\":0},\"x2\":{\"value\":{\"expr\":\"max(3, 6*sc)\"}},\"y\":{\"value\":0},\"y2\":{\"value\":{\"expr\":\"height\"}}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 12*sc)\"},\"fontWeight\":600,\"color\":\"#4B5A70\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"14*sc\"}},\"text\":{\"value\":\"Total Exposure\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 28*sc)\"},\"fontWeight\":600,\"color\":\"#047857\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"36*sc\"}},\"text\":{\"field\":\"v\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"bottom\",\"fontSize\":{\"expr\":\"max(7, 11*sc)\"},\"color\":\"#6B7280\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"height - 14*sc\"}},\"text\":{\"value\":\"Linked to alerts\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"},\"params\":[{\"name\":\"sc\",\"expr\":\"height/104\"}]}'"
                 }
               }
             },

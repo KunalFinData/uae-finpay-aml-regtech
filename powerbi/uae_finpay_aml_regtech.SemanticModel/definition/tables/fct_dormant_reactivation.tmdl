@@ -1,7 +1,7 @@
 table fct_dormant_reactivation
 	lineageTag: a329975d-2c76-4330-ad48-3622a801070e
 
-	measure 'Proliferation Financing Flags' = CALCULATE(COUNTROWS(fct_dormant_reactivation), fct_dormant_reactivation[proliferation_financing_red_flag] = TRUE)
+	measure 'High-Value Dormant Reactivations' = CALCULATE(COUNTROWS(fct_dormant_reactivation), fct_dormant_reactivation[high_value_dormant_reactivation_flag] = TRUE)
 		formatString: 0
 		lineageTag: 75da6610-fc2f-4d2d-b175-ebac1dedf8e2
 
@@ -66,12 +66,12 @@ table fct_dormant_reactivation
 
 		annotation SummarizationSetBy = Automatic
 
-	column proliferation_financing_red_flag
+	column high_value_dormant_reactivation_flag
 		dataType: boolean
 		formatString: """TRUE"";""TRUE"";""FALSE"""
 		lineageTag: bd2eec9c-e354-4781-be5f-5badc16d3146
 		summarizeBy: none
-		sourceColumn: proliferation_financing_red_flag
+		sourceColumn: high_value_dormant_reactivation_flag
 
 		annotation SummarizationSetBy = Automatic
 

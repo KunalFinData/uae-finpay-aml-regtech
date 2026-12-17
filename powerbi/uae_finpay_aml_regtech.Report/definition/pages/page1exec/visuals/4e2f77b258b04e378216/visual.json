@@ -23,11 +23,11 @@
                       "Entity": "fct_aml_transaction_alerts"
                     }
                   },
-                  "Property": "Total AED Exposure"
+                  "Property": "Alerted Transaction Value"
                 }
               },
-              "queryRef": "fct_aml_transaction_alerts.Total AED Exposure",
-              "nativeQueryRef": "Total AED Exposure"
+              "queryRef": "fct_aml_transaction_alerts.Alerted Transaction Value",
+              "nativeQueryRef": "Alerted Transaction Value"
             }
           ]
         }
@@ -54,7 +54,7 @@
             "jsonSpec": {
               "expr": {
                 "Literal": {
-                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":0,\"transform\":[{\"calculate\":\"isValid(datum[\\\"Total AED Exposure\\\"]) ? \\\"AED \\\" + format(datum[\\\"Total AED Exposure\\\"] / 1e12, \\\".2f\\\") + \\\"T\\\" : \\\"-\\\"\",\"as\":\"v\"}],\"layer\":[{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 13*sc)\"},\"fontWeight\":600,\"color\":\"#4B5A70\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"14*sc\"}},\"text\":{\"value\":\"AED Exposure\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 36*sc)\"},\"fontWeight\":600,\"color\":\"#0F2747\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"42*sc\"}},\"text\":{\"field\":\"v\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"},\"params\":[{\"name\":\"sc\",\"expr\":\"height/100\"}]}'"
+                  "Value": "'{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"data\":{\"name\":\"dataset\"},\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"},\"padding\":0,\"transform\":[{\"calculate\":\"isValid(datum[\\\"Alerted Transaction Value\\\"]) ? \\\"AED \\\" + format(datum[\\\"Alerted Transaction Value\\\"] / 1e12, \\\".2f\\\") + \\\"T\\\" : \\\"-\\\"\",\"as\":\"v\"}],\"layer\":[{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 13*sc)\"},\"fontWeight\":600,\"color\":\"#4B5A70\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"14*sc\"}},\"text\":{\"value\":\"AED Exposure\"}}},{\"mark\":{\"type\":\"text\",\"align\":\"left\",\"baseline\":\"top\",\"fontSize\":{\"expr\":\"max(7, 36*sc)\"},\"fontWeight\":600,\"color\":\"#0F2747\",\"font\":\"Segoe UI\"},\"encoding\":{\"x\":{\"value\":{\"expr\":\"24*sc\"}},\"y\":{\"value\":{\"expr\":\"42*sc\"}},\"text\":{\"field\":\"v\"}}}],\"config\":{\"view\":{\"stroke\":null},\"font\":\"Segoe UI\"},\"params\":[{\"name\":\"sc\",\"expr\":\"height/100\"}]}'"
                 }
               }
             },

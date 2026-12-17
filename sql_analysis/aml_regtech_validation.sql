@@ -15,7 +15,7 @@ UNION ALL SELECT 'A. Data quality', 'IEEE duplicate transaction_id values', (SEL
 UNION ALL SELECT 'A. Data quality', 'ML scores outside 0 to 1', (SELECT SUM(CASE WHEN ml_fraud_score < 0 OR ml_fraud_score > 1 THEN 1 ELSE 0 END) FROM dbt_dev.fct_ml_aml_scores), 0, 0
 UNION ALL SELECT 'A. Data quality', 'ML scored transactions missing from IEEE staging', (SELECT COUNT(*) FROM dbt_dev.fct_ml_aml_scores m WHERE NOT EXISTS (SELECT 1 FROM dbt_dev.stg_ieee_fraud_transactions s WHERE s.transaction_id = m.transaction_id)), 0, 0
 UNION ALL SELECT 'B. Business rules', 'Dormant flag rows breaking the 7-day / AED 100,000 rule', (SELECT SUM(CASE WHEN is_dormant_reactivation_flag = true AND (days_since_prior_txn < 7 OR amount_aed < 100000) THEN 1 ELSE 0 END) FROM dbt_dev.fct_dormant_reactivation), 0, 0
-UNION ALL SELECT 'B. Business rules', 'PF proxy rows outside the dormant flag', (SELECT SUM(CASE WHEN proliferation_financing_red_flag = true AND is_dormant_reactivation_flag = false THEN 1 ELSE 0 END) FROM dbt_dev.fct_dormant_reactivation), 0, 0
+UNION ALL SELECT 'B. Business rules', 'PF proxy rows outside the dormant flag', (SELECT SUM(CASE WHEN high_value_dormant_reactivation_flag = true AND is_dormant_reactivation_flag = false THEN 1 ELSE 0 END) FROM dbt_dev.fct_dormant_reactivation), 0, 0
 UNION ALL SELECT 'B. Business rules', 'Structuring flag rows breaking the rule (3+ txns, each under AED 40,000, total AED 40,000 or more)', (SELECT SUM(CASE WHEN is_structuring_flag = true AND (txn_count < 3 OR max_txn_aed >= 40000 OR total_aed < 40000) THEN 1 ELSE 0 END) FROM dbt_dev.fct_structuring_alerts), 0, 0
 UNION ALL SELECT 'B. Business rules', 'Structuring pattern rows that are not flagged (rule must be exhaustive)', (SELECT SUM(CASE WHEN is_structuring_flag = false AND txn_count >= 3 AND max_txn_aed < 40000 AND total_aed >= 40000 THEN 1 ELSE 0 END) FROM dbt_dev.fct_structuring_alerts), 0, 0
 UNION ALL SELECT 'B. Business rules', 'Structuring-eligible rows with fewer than 3 transactions', (SELECT SUM(CASE WHEN txn_count < 3 THEN 1 ELSE 0 END) FROM dbt_dev.fct_structuring_alerts), 0, 0
@@ -56,18 +56,18 @@ UNION ALL SELECT 'C. Reconciliation', 'Velocity beneficiary-day rows', (SELECT C
 UNION ALL SELECT 'C. Reconciliation', 'Velocity anomalies flagged', (SELECT SUM(CASE WHEN is_velocity_anomaly = true THEN 1 ELSE 0 END) FROM dbt_dev.fct_velocity_anomalies), 2534, 0
 UNION ALL SELECT 'C. Reconciliation', 'Dormant-reactivation records', (SELECT COUNT(*) FROM dbt_dev.fct_dormant_reactivation), 2260844, 0
 UNION ALL SELECT 'C. Reconciliation', 'Dormant flag records', (SELECT SUM(CASE WHEN is_dormant_reactivation_flag = true THEN 1 ELSE 0 END) FROM dbt_dev.fct_dormant_reactivation), 75383, 0
-UNION ALL SELECT 'C. Reconciliation', 'PF proxy records', (SELECT SUM(CASE WHEN proliferation_financing_red_flag = true THEN 1 ELSE 0 END) FROM dbt_dev.fct_dormant_reactivation), 64403, 0
+UNION ALL SELECT 'C. Reconciliation', 'PF proxy records', (SELECT SUM(CASE WHEN high_value_dormant_reactivation_flag = true THEN 1 ELSE 0 END) FROM dbt_dev.fct_dormant_reactivation), 64403, 0
 UNION ALL SELECT 'C. Reconciliation', 'Distinct dormant beneficiaries', (SELECT COUNT(DISTINCT CASE WHEN is_dormant_reactivation_flag = true THEN beneficiary_account END) FROM dbt_dev.fct_dormant_reactivation), 73535, 0
-UNION ALL SELECT 'C. Reconciliation', 'Distinct PF proxy beneficiaries', (SELECT COUNT(DISTINCT CASE WHEN proliferation_financing_red_flag = true THEN beneficiary_account END) FROM dbt_dev.fct_dormant_reactivation), 63023, 0
+UNION ALL SELECT 'C. Reconciliation', 'Distinct PF proxy beneficiaries', (SELECT COUNT(DISTINCT CASE WHEN high_value_dormant_reactivation_flag = true THEN beneficiary_account END) FROM dbt_dev.fct_dormant_reactivation), 63023, 0
 UNION ALL SELECT 'C. Reconciliation', 'ML scored transactions', (SELECT COUNT(*) FROM dbt_dev.fct_ml_aml_scores), 590540, 0
 UNION ALL SELECT 'C. Reconciliation', 'ML High tier', (SELECT SUM(CASE WHEN ml_risk_tier = 'High' THEN 1 ELSE 0 END) FROM dbt_dev.fct_ml_aml_scores), 38942, 0
 UNION ALL SELECT 'C. Reconciliation', 'ML Medium tier', (SELECT SUM(CASE WHEN ml_risk_tier = 'Medium' THEN 1 ELSE 0 END) FROM dbt_dev.fct_ml_aml_scores), 178316, 0
 UNION ALL SELECT 'C. Reconciliation', 'ML Low tier', (SELECT SUM(CASE WHEN ml_risk_tier = 'Low' THEN 1 ELSE 0 END) FROM dbt_dev.fct_ml_aml_scores), 373282, 0
-UNION ALL SELECT 'C. Reconciliation', 'Out-of-time stability rows (2 periods x 3 tiers)', (SELECT COUNT(*) FROM dbt_dev.fct_out_of_time_stability), 6, 0
-UNION ALL SELECT 'C. Reconciliation', 'Out-of-time Critical rows, steps 1-372', (SELECT SUM(CASE WHEN period = 'first_half' AND tier = 'CRITICAL' THEN n ELSE 0 END) FROM dbt_dev.fct_out_of_time_stability), 131596, 0
-UNION ALL SELECT 'C. Reconciliation', 'Out-of-time Critical fraud rows, steps 1-372 (evaluation only)', (SELECT SUM(CASE WHEN period = 'first_half' AND tier = 'CRITICAL' THEN fraud ELSE 0 END) FROM dbt_dev.fct_out_of_time_stability), 1858, 0
-UNION ALL SELECT 'C. Reconciliation', 'Out-of-time Critical rows, steps 373+', (SELECT SUM(CASE WHEN period = 'second_half' AND tier = 'CRITICAL' THEN n ELSE 0 END) FROM dbt_dev.fct_out_of_time_stability), 26383, 0
-UNION ALL SELECT 'C. Reconciliation', 'Out-of-time Critical fraud rows, steps 373+ (evaluation only)', (SELECT SUM(CASE WHEN period = 'second_half' AND tier = 'CRITICAL' THEN fraud ELSE 0 END) FROM dbt_dev.fct_out_of_time_stability), 1853, 0
+UNION ALL SELECT 'C. Reconciliation', 'Temporal stability split rows (2 periods x 3 tiers)', (SELECT COUNT(*) FROM dbt_dev.fct_out_of_time_stability), 6, 0
+UNION ALL SELECT 'C. Reconciliation', 'Temporal split Critical rows, steps 1-372', (SELECT SUM(CASE WHEN period = 'first_half' AND tier = 'CRITICAL' THEN n ELSE 0 END) FROM dbt_dev.fct_out_of_time_stability), 131596, 0
+UNION ALL SELECT 'C. Reconciliation', 'Temporal split Critical fraud rows, steps 1-372 (evaluation only)', (SELECT SUM(CASE WHEN period = 'first_half' AND tier = 'CRITICAL' THEN fraud ELSE 0 END) FROM dbt_dev.fct_out_of_time_stability), 1858, 0
+UNION ALL SELECT 'C. Reconciliation', 'Temporal split Critical rows, steps 373+', (SELECT SUM(CASE WHEN period = 'second_half' AND tier = 'CRITICAL' THEN n ELSE 0 END) FROM dbt_dev.fct_out_of_time_stability), 26383, 0
+UNION ALL SELECT 'C. Reconciliation', 'Temporal split Critical fraud rows, steps 373+ (evaluation only)', (SELECT SUM(CASE WHEN period = 'second_half' AND tier = 'CRITICAL' THEN fraud ELSE 0 END) FROM dbt_dev.fct_out_of_time_stability), 1853, 0
 )
 SELECT check_group, check_name, observed, expected,
  CASE WHEN ABS(observed - expected) <= tolerance THEN 'PASS' ELSE 'FAIL' END AS status
